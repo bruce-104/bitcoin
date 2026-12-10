@@ -1935,17 +1935,14 @@ static RPCMethod getchaintxstats()
 template<typename T>
 static T CalculateTruncatedMedian(std::vector<T>& scores)
 {
-    size_t size = scores.size();
-    if (size == 0) {
-        return 0;
-    }
+    if (scores.empty()) return 0;
 
-    std::sort(scores.begin(), scores.end());
-    if (size % 2 == 0) {
-        return (scores[size / 2 - 1] + scores[size / 2]) / 2;
-    } else {
-        return scores[size / 2];
-    }
+    const auto middle = scores.begin() + scores.size() / 2;
+    std::nth_element(scores.begin(), middle, scores.end());
+    if (scores.size() % 2 != 0) return *middle;
+
+    const auto lower = std::max_element(scores.begin(), middle);
+    return (*lower + *middle) / 2;
 }
 
 void CalculatePercentilesByWeight(CAmount result[NUM_GETBLOCKSTATS_PERCENTILES], std::vector<std::pair<CAmount, int64_t>>& scores, int64_t total_weight)
