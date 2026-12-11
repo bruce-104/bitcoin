@@ -2,23 +2,29 @@
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
+#include <consensus/amount.h>
 #include <core_io.h>
 #include <interfaces/chain.h>
+#include <kernel/cs_main.h>
 #include <node/context.h>
+#include <primitives/transaction.h>
 #include <rpc/blockchain.h>
 #include <rpc/client.h>
 #include <rpc/server.h>
 #include <rpc/util.h>
+#include <script/solver.h>
+#include <sync.h>
 #include <test/util/common.h>
 #include <test/util/setup_common.h>
 #include <test/util/time.h>
+#include <txmempool.h>
 #include <univalue.h>
 #include <util/time.h>
 
+#include <boost/test/unit_test.hpp>
+
 #include <any>
 #include <string_view>
-
-#include <boost/test/unit_test.hpp>
 
 using util::SplitString;
 
@@ -86,6 +92,53 @@ UniValue RPCTestingSetup::CallRPC(std::string args)
 
 
 BOOST_FIXTURE_TEST_SUITE(rpc_tests, RPCTestingSetup)
+
+BOOST_FIXTURE_TEST_CASE(package_rpc_chainstate_lock, TestChain100Setup)
+{
+    const CScript script{GetScriptForRawPubKey(coinbaseKey.GetPubKey())};
+    const CAmount fee{10000};
+    const auto parent{MakeTransactionRef(CreateValidMempoolTransaction(
+        m_coinbase_txns[0], /*input_vout=*/0, /*input_height=*/1, coinbaseKey, script,
+        m_coinbase_txns[0]->vout[0].nValue - fee, /*submit=*/false))};
+    const auto child{MakeTransactionRef(CreateValidMempoolTransaction(
+        parent, /*input_vout=*/0, /*input_height=*/101, coinbaseKey, script,
+        parent->vout[0].nValue - fee, /*submit=*/false))};
+
+    UniValue package{UniValue::VARR};
+    package.push_back(EncodeHexTx(*parent));
+    package.push_back(EncodeHexTx(*child));
+    JSONRPCRequest request;
+    request.context = &m_node;
+    request.params = UniValue::VARR;
+    request.params.push_back(std::move(package));
+    if (RPCIsInWarmup(nullptr)) SetRPCWarmupFinished();
+
+    auto call = [&](const char* method) {
+        request.strMethod = method;
+#ifdef DEBUG_LOCKORDER_TESTS
+        ScopedLockObservation observation{::cs_main};
+#endif
+        auto result{tableRPC.execute(request)};
+#ifdef DEBUG_LOCKORDER_TESTS
+        BOOST_TEST_CONTEXT(method)
+        {
+            BOOST_CHECK_MESSAGE(observation.HeldAtStart(), "cs_main must be held when the RPC selects the chainstate");
+            BOOST_CHECK_MESSAGE(observation.HeldThroughFinish(), "cs_main must stay held until package validation");
+        }
+#endif
+        return result;
+    };
+
+    const auto tested{call("testmempoolaccept")};
+    BOOST_REQUIRE_EQUAL(tested.size(), 2U);
+    for (const auto& tx : tested.getValues()) BOOST_CHECK(tx["allowed"].get_bool());
+    BOOST_CHECK_EQUAL(m_node.mempool->size(), 0U);
+
+    const auto submitted{call("submitpackage")};
+    BOOST_CHECK_EQUAL(submitted["package_msg"].get_str(), "success");
+    BOOST_CHECK(m_node.mempool->exists(parent->GetHash()));
+    BOOST_CHECK(m_node.mempool->exists(child->GetHash()));
+}
 
 BOOST_AUTO_TEST_CASE(rpc_namedparams)
 {

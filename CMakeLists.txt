@@ -293,6 +293,7 @@ include(TryAppendLinkerFlag)
 target_compile_definitions(core_interface_debug INTERFACE
   DEBUG
   DEBUG_LOCKORDER
+  $<$<BOOL:${BUILD_TESTS}>:DEBUG_LOCKORDER_TESTS>
   DEBUG_LOCKCONTENTION
   RPC_DOC_CHECK
   ABORT_ON_FAILED_ASSUME

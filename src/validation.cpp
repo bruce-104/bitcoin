@@ -1799,6 +1799,9 @@ PackageMempoolAcceptResult ProcessNewPackage(Chainstate& active_chainstate, CTxM
                                                    const Package& package, bool test_accept, const std::optional<CFeeRate>& client_maxfeerate)
 {
     AssertLockHeld(cs_main);
+#ifdef DEBUG_LOCKORDER_TESTS
+    ScopedLockObservation::Finish(cs_main);
+#endif
     assert(!package.empty());
     assert(std::all_of(package.cbegin(), package.cend(), [](const auto& tx){return tx != nullptr;}));
 
@@ -6180,6 +6183,10 @@ SnapshotCompletionResult ChainstateManager::MaybeValidateSnapshot(Chainstate& va
 
 Chainstate& ChainstateManager::ActiveChainstate() const
 {
+#ifdef DEBUG_LOCKORDER_TESTS
+    // Observe the caller's lock state before this accessor acquires its own lock.
+    ScopedLockObservation::Start(::cs_main);
+#endif
     LOCK(::cs_main);
     return CurrentChainstate();
 }

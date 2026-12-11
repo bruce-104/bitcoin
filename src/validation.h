@@ -1137,6 +1137,9 @@ public:
     //! Return current chainstate targeting the most-work, network tip.
     Chainstate& CurrentChainstate() const EXCLUSIVE_LOCKS_REQUIRED(GetMutex())
     {
+#ifdef DEBUG_LOCKORDER_TESTS
+        ScopedLockObservation::Start(::cs_main);
+#endif
         for (auto& cs : m_chainstates) {
             if (cs && cs->m_assumeutxo != Assumeutxo::INVALID && !cs->TargetBlockHash()) return *cs;
         }

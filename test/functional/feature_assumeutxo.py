@@ -370,6 +370,32 @@ class AssumeutxoTest(BitcoinTestFramework):
         self.log.info("Snapshot node should reorg to the most-work chain without the snapshot block")
         self.sync_blocks(nodes=(snapshot_node, forking_node))
 
+    def test_snapshot_package(self, node, background_height):
+        wallet = MiniWallet(node)
+        coins = wallet.get_utxos(confirmed_only=True, mark_as_spent=False)
+        snapshot_coins = [coin for coin in coins if not coin["coinbase"] and coin["height"] > background_height]
+        assert snapshot_coins, "Expected a confirmed MiniWallet output above the background tip"
+        parent, child, grandchild = wallet.create_self_transfer_chain(chain_length=3, utxo_to_spend=snapshot_coins[0])
+        before = set(node.getrawmempool())
+
+        # The descendants alone have a missing parent.
+        descendants = [child["hex"], grandchild["hex"]]
+        assert_equal(node.testmempoolaccept(descendants)[0]["reject-reason"], "missing-inputs")
+        assert_equal(set(node.getrawmempool()), before)
+        rejected = node.submitpackage(descendants)
+        assert_equal(rejected["tx-results"][child["wtxid"]]["error"], "bad-txns-inputs-missingorspent")
+        assert_equal(set(node.getrawmempool()), before)
+        template = node.getblocktemplate({"rules": ["segwit"]})
+        assert_equal(template["previousblockhash"], node.getbestblockhash())
+        assert {child["txid"], grandchild["txid"]}.isdisjoint(tx["txid"] for tx in template["transactions"])
+
+        # The parent and its child spend a coin known only to the snapshot chainstate.
+        package = [parent["hex"], child["hex"]]
+        assert_equal([r["allowed"] for r in node.testmempoolaccept(package)], [True, True])
+        assert_equal(set(node.getrawmempool()), before)
+        assert_equal(node.submitpackage(package)["package_msg"], "success")
+        assert_equal(set(node.getrawmempool()), before | {parent["txid"], child["txid"]})
+
     def assert_only_network_limited_service(self, node):
         node_services = node.getnetworkinfo()['localservicesnames']
         assert 'NETWORK' not in node_services
@@ -652,6 +678,9 @@ class AssumeutxoTest(BitcoinTestFramework):
         n1.sendrawtransaction(signed_tx)
         assert signed_txid in n1.getrawmempool()
         assert not n1.gettxout(prev_tx['txid'], 0)
+
+        self.log.info("Check package RPCs with a snapshot-only coin")
+        self.test_snapshot_package(n1, normal["blocks"])
 
         PAUSE_HEIGHT = FINAL_HEIGHT - 40
 

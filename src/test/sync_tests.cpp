@@ -73,6 +73,28 @@ void TestInconsistentLockOrderDetected(MutexType& mutex1, MutexType& mutex2)
 
 BOOST_AUTO_TEST_SUITE(sync_tests)
 
+#ifdef DEBUG_LOCKORDER_TESTS
+BOOST_AUTO_TEST_CASE(observe_recursive_lock_lifetime)
+{
+    RecursiveMutex mutex;
+    {
+        ScopedLockObservation observation{mutex};
+        LOCK(mutex);
+        WITH_LOCK(mutex, ScopedLockObservation::Start(mutex));
+        ScopedLockObservation::Finish(mutex);
+        BOOST_CHECK(observation.HeldThroughFinish());
+    }
+    {
+        ScopedLockObservation observation{mutex};
+        BOOST_CHECK(!observation.HeldThroughFinish());
+        WITH_LOCK(mutex, ScopedLockObservation::Start(mutex));
+        WITH_LOCK(mutex, ScopedLockObservation::Finish(mutex));
+        BOOST_CHECK(observation.HeldAtStart());
+        BOOST_CHECK(!observation.HeldThroughFinish());
+    }
+}
+#endif
+
 BOOST_AUTO_TEST_CASE(potential_deadlock_detected)
 {
     #ifdef DEBUG_LOCKORDER

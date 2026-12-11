@@ -72,6 +72,11 @@ struct CLockLocation {
         return mutexName;
     }
 
+#ifdef DEBUG_LOCKORDER_TESTS
+    //! Assigned only if a unit test observes this acquisition.
+    uint64_t m_observation_id{0};
+#endif
+
 private:
     bool fTry;
     std::string mutexName;
@@ -280,6 +285,51 @@ static bool LockHeld(void* mutex)
 
     return false;
 }
+
+#ifdef DEBUG_LOCKORDER_TESTS
+thread_local ScopedLockObservation* ScopedLockObservation::s_current{nullptr};
+
+//! Identify the outermost active acquisition. Popping it invalidates the ID even
+//! if the same thread immediately reacquires the mutex at the same stack depth.
+static uint64_t ObservedLockId(RecursiveMutex& mutex)
+{
+    LockData& data{GetLockData()};
+    STDLOCK(data.dd_mutex);
+    auto stack{data.m_lock_stacks.find(std::this_thread::get_id())};
+    if (stack == data.m_lock_stacks.end()) return 0;
+    for (auto& [held_mutex, location] : stack->second) {
+        if (held_mutex != &mutex) continue;
+        static thread_local uint64_t last_id{0};
+        if (location.m_observation_id == 0) location.m_observation_id = ++last_id;
+        return location.m_observation_id;
+    }
+    return 0;
+}
+
+ScopedLockObservation::ScopedLockObservation(RecursiveMutex& mutex)
+    : m_mutex{mutex}, m_previous{std::exchange(s_current, this)}
+{
+}
+
+ScopedLockObservation::~ScopedLockObservation()
+{
+    s_current = m_previous;
+}
+
+void ScopedLockObservation::Start(RecursiveMutex& mutex)
+{
+    if (auto* scope{s_current}; scope && &scope->m_mutex == &mutex && !scope->m_start && !scope->m_finish) {
+        scope->m_start = ObservedLockId(mutex);
+    }
+}
+
+void ScopedLockObservation::Finish(RecursiveMutex& mutex)
+{
+    if (auto* scope{s_current}; scope && &scope->m_mutex == &mutex && !scope->m_finish) {
+        scope->m_finish = ObservedLockId(mutex);
+    }
+}
+#endif // DEBUG_LOCKORDER_TESTS
 
 template <typename MutexType>
 void AssertLockHeldInternal(const char* pszName, const char* pszFile, int nLine, MutexType* cs)

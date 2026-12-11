@@ -13,7 +13,9 @@
 
 #include <cassert>
 #include <condition_variable>
+#include <cstdint>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <thread>
 
@@ -126,6 +128,31 @@ public:
  * TODO: We should move away from using the recursive lock by default.
  */
 using RecursiveMutex = AnnotatedMixin<std::recursive_mutex>;
+
+#ifdef DEBUG_LOCKORDER_TESTS
+//! Test whether the calling thread keeps a mutex across two marked operations.
+class ScopedLockObservation
+{
+public:
+    explicit ScopedLockObservation(RecursiveMutex& mutex);
+    ~ScopedLockObservation();
+    ScopedLockObservation(const ScopedLockObservation&) = delete;
+    ScopedLockObservation& operator=(const ScopedLockObservation&) = delete;
+
+    static void Start(RecursiveMutex& mutex);
+    static void Finish(RecursiveMutex& mutex);
+    bool HeldAtStart() const { return m_start.value_or(0) != 0; }
+    bool HeldThroughFinish() const { return HeldAtStart() && m_start == m_finish; }
+
+private:
+    static thread_local ScopedLockObservation* s_current;
+    RecursiveMutex& m_mutex;
+    ScopedLockObservation* const m_previous;
+    //! An empty optional means the marker was never reached. Zero means unlocked.
+    std::optional<uint64_t> m_start;
+    std::optional<uint64_t> m_finish;
+};
+#endif
 
 /** Wrapped mutex: supports waiting but not recursive locking */
 using Mutex = AnnotatedMixin<std::mutex>;
