@@ -77,17 +77,22 @@ BOOST_AUTO_TEST_SUITE(sync_tests)
 BOOST_AUTO_TEST_CASE(observe_recursive_lock_lifetime)
 {
     RecursiveMutex mutex;
+    // Exercise recursive locking across calls, as in TestDoubleLock2.
+    const auto mark_start_with_lock = [&] {
+        LOCK(mutex);
+        ScopedLockObservation::Start(mutex);
+    };
     {
         ScopedLockObservation observation{mutex};
         LOCK(mutex);
-        WITH_LOCK(mutex, ScopedLockObservation::Start(mutex));
+        mark_start_with_lock();
         ScopedLockObservation::Finish(mutex);
         BOOST_CHECK(observation.HeldThroughFinish());
     }
     {
         ScopedLockObservation observation{mutex};
         BOOST_CHECK(!observation.HeldThroughFinish());
-        WITH_LOCK(mutex, ScopedLockObservation::Start(mutex));
+        mark_start_with_lock();
         WITH_LOCK(mutex, ScopedLockObservation::Finish(mutex));
         BOOST_CHECK(observation.HeldAtStart());
         BOOST_CHECK(!observation.HeldThroughFinish());
