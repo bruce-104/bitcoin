@@ -1951,7 +1951,10 @@ void CalculatePercentilesByWeight(CAmount result[NUM_GETBLOCKSTATS_PERCENTILES],
         return;
     }
 
-    std::sort(scores.begin(), scores.end());
+    // The order within a group of equal feerates cannot affect the percentiles.
+    std::sort(scores.begin(), scores.end(), [](const auto& a, const auto& b) {
+        return a.first < b.first;
+    });
 
     // 10th, 25th, 50th, 75th, and 90th percentile weight units.
     const double weights[NUM_GETBLOCKSTATS_PERCENTILES] = {
