@@ -722,6 +722,50 @@ BOOST_FIXTURE_TEST_CASE(invalidate_block_and_reconsider_fork, TestChain100Setup)
     }
 }
 
+BOOST_FIXTURE_TEST_CASE(chainstatemanager_reconsider_historical_candidates, SnapshotTestSetup)
+{
+    auto [background, snapshot] = SetupSnapshot();
+    CBlockIndex* const base{WITH_LOCK(::cs_main, return background->m_chain.Tip())};
+    CBlockIndex* const block{base->pprev};
+    CBlockIndex* const above_base{WITH_LOCK(::cs_main, return snapshot->m_chain[base->nHeight + 1])};
+    BOOST_REQUIRE(above_base);
+    BlockValidationState state;
+
+    // Rewind background validation below the block while retaining undo data for the snapshot base.
+    {
+        LOCK2(::cs_main, background->MempoolMutex());
+        BOOST_REQUIRE(background->DisconnectTip(state, nullptr));
+        BOOST_REQUIRE(background->DisconnectTip(state, nullptr));
+        background->PopulateBlockIndexCandidates();
+        BOOST_REQUIRE(background->setBlockIndexCandidates.contains(block));
+        BOOST_REQUIRE(background->setBlockIndexCandidates.contains(base));
+    }
+
+    // Let background validation discard the invalidated block and its descendants.
+    BOOST_REQUIRE(snapshot->InvalidateBlock(state, block));
+    BOOST_REQUIRE(background->ActivateBestChain(state));
+    {
+        LOCK(::cs_main);
+        BOOST_REQUIRE(!background->setBlockIndexCandidates.contains(block));
+        BOOST_REQUIRE(!background->setBlockIndexCandidates.contains(base));
+
+        snapshot->ResetBlockFailureFlags(block);
+        m_node.chainman->RecalculateBestHeader();
+
+        // Only the snapshot chainstate should consider blocks beyond the snapshot base.
+        BOOST_CHECK(snapshot->setBlockIndexCandidates.contains(above_base));
+        BOOST_CHECK(background->setBlockIndexCandidates.contains(block));
+        BOOST_REQUIRE(background->setBlockIndexCandidates.contains(base));
+        BOOST_CHECK(!background->setBlockIndexCandidates.contains(above_base));
+    }
+
+    BOOST_REQUIRE(snapshot->ActivateBestChain(state));
+    BOOST_REQUIRE(background->ActivateBestChain(state));
+    LOCK(::cs_main);
+    BOOST_CHECK_EQUAL(background->m_chain.Tip(), base);
+    BOOST_CHECK(snapshot->m_assumeutxo == Assumeutxo::VALIDATED);
+}
+
 //! Ensure that snapshot chainstate can be loaded when found on disk after a
 //! restart, and that new blocks can be connected to both chainstates.
 BOOST_FIXTURE_TEST_CASE(chainstatemanager_snapshot_init, SnapshotTestSetup)
