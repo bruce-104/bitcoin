@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>getblockstats · Pull request draft</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#172934;font:16px/1.5 system-ui,sans-serif}
+main{max-width:880px;padding:clamp(16px,4vw,40px);margin:auto}
+header,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header{color:#426170;font-weight:600;font-size:14px}
+header span{display:flex;align-items:center;gap:7px;color:#18644e}
+header span:before{content:"";width:8px;height:8px;border-radius:100%;background:#208869}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.1;letter-spacing:-.035em;margin:24px 0 12px}
+p,aside{color:#4b6170;font-size:14px}
+section{background:white;border:1px solid #d7e0e7;border-radius:12px;padding:clamp(12px,3vw,24px);margin:20px 0}
+label{font-weight:650;font-size:14px;display:block;margin-bottom:6px}
+textarea{font:inherit;background:#fcfdff;resize:vertical;padding:10px 12px;color:#132836;border:1px solid #bccbd5;border-radius:7px;width:100%;display:block;margin:0 0 16px}
+textarea:focus{outline:3px solid #8bc7bd;outline-offset:1px}
+#description{font:15px/1.6 ui-monospace,monospace;height:clamp(300px,45vh,580px)}
+button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #bdcad3;border-radius:8px;background:white;color:#172934;padding:10px 16px}
+button:hover{background:#f2f6fa}button:focus-visible{outline:3px solid #75b6e8}
+#save{background:#135f51;color:white;border-color:#135f51}
+#save:hover{background:#0b4239}
+#state{margin:12px 0 0;font-size:13px;color:#516778}
+code{overflow-wrap:anywhere;font-size:13px;color:#2f4b62}
+aside p{margin:8px 0}
+@media(max-width:600px){button{flex:1 1 100%}#description{font-size:16px}nav{gap:8px}}
+</style></head>
+<body><main>
+<header>bitcoin/bitcoin<span>Local draft</span></header>
+<h1>Pull request draft</h1>
+<p>From <code>bruce-104:rpc/select-block-statistic-medians</code><br>Into <code>bitcoin:master</code></p>
+<section>
+<label for="subject">Title</label>
+<textarea id="subject" rows="2" spellcheck="false">rpc: Avoid fully sorting fees and transaction sizes in `getblockstats`</textarea>
+<label for="description">Description in Markdown</label>
+<textarea id="description" spellcheck="false">Hi everyone,\
+\
+I was interested in exploring whether avoiding two full sorts per block would noticeably reduce the runtime of \`getblockstats\`.\
+\
+Take a block with 5,100 transactions, excluding the coinbase. By default, \`getblockstats\` sorts 5,100 fees and 5,100 transaction sizes. But to calculate \`medianfee\` and \`mediantxsize\`, it only needs the 2,550th and 2,551st values from each sorted list.\
+\
+In this example, \`std::nth_element\` puts the 2,551st value in place. The values to its left can be in \*any order\*, so the value immediately before it isn&#x27;t necessarily the 2,550th smallest. That&#x27;s why the change uses \`std::max_element\` to find the largest value in the lower half.\
+\
+The two middle values are averaged using the same integer division as before. For an odd number of values, \`std::nth_element\` gives the median directly. Empty inputs still return zero.\
+\&lt;/br&gt;\
+\
+\### Benchmarks\
+The table shows the reduction in elapsed time for the full default \`getblockstats\` call on regtest. Transaction counts exclude the coinbase.\
+\&lt;/br&gt;\
+\
+\&lt;!--StartFragment--&gt;\
+Block | First run | Repeat\
+\-- | -- | --\
+1,556 transactions, replaying fees and sizes from block 413567 | 2.21% | 2.28%\
+5,100 transactions, average across three varied blocks | 2.95% | 3.44%\
+5,100 transactions, ordered by fee rate | 3.78% | 3.16%\
+8,400 transactions, four distinct sizes | 3.24% | 3.02%\
+\
+\&lt;!--EndFragment--&gt;\
+\
+On the three varied blocks with 5,100 transactions each, the median saving was \*\*0.21 ms per call\*\* in the first run and \*\*0.25 ms\*\* in the repeat. There was no clear saving on the 64-transaction block or the block with identical fees and sizes.\
+\
+The saving on a single call is small. In a separate test querying ten consecutive regtest blocks, \*\*the median time saving across all ten calls was 1.84%\*\*.\
+\
+I also wanted to see how much time the two median calculations took on their own. Using the same three varied blocks, the estimated combined time for \`medianfee\` and \`mediantxsize\` fell from 104.34 µs to 31.18 µs, a reduction of about \*\*70%\*\*. The benchmark timed the two calculations separately.\
+\&lt;/br&gt;\
+\
+\### Testing\
+\
+\`test/functional/rpc_getblockstats.py\` passed on both [f313699]\(https\://github.com/bitcoin/bitcoin/commit/f3136990412781b6d7e95ee34d405712fe6559a8) and [f6880c4]\(https\://github.com/bruce-104/bitcoin/commit/f6880c4c3ab4558037798bbabc0074b092ddb0e0) with seeds \`37190\` and \`9027\`. Both seeds use the same stored blocks.\
+\
+In a separate check, both implementations matched a fully sorted reference in all 491,456 cases. This included 171,269 cases where the average of the two middle values had to be rounded down.\
+\
+\&lt;details&gt;\
+\&lt;summary&gt;Benchmark setup and how to check the results\&lt;/summary&gt;\
+\
+Codex ran the benchmarks on Debian 13 x86-64 with GCC 14.2, libstdc++ and \`-O2\`. One client sent sequential requests to two local regtest nodes with warm caches. It checked every timed response byte for byte.\
+\
+Each table entry is the median percentage reduction over 24 paired rounds. For the three varied blocks, the benchmark averaged the three timings for each build before comparing the builds in each round. The repeat used different CPU cores. The ten-block test used 48 paired rounds, with one request per height in each pass.\
+\
+The standalone median check also passed under ASan and UBSan with leak detection disabled.\
+\
+The scripts, raw timings and test logs are in \`getblockstats-test-results.zip\`. To check the figures without running a node, run these commands from the extracted \`getblockstats\` directory.\
+\
+\`\`\`sh\
+sha256sum -c SHA256SUMS\
+cd results\
+python3 ../verification.py\
+\`\`\`\
+\
+The script checks the RPC results and prints the isolated timings from \`results/unit/fixture.csv\`.\
+The README explains how to build both revisions and repeat the benchmarks.\
+\
+\&lt;/details&gt;\
+\
+\&lt;/br&gt;\
+\
+\*\*AI Disclosure\*\* - I used OpenAI Codex to write &amp; run the benchmark tests, collate the results &amp; write the Benchmark setup instructions.\
+\
+\
+Thanks,\
+Bruce\
+\&lt;/br&gt;\
+\
+Download the test results and files to reproduce;\
+[getblockstats-test-results.zip]\(https\://github.com/user-attachments/files/36267089/getblockstats.zip)</textarea>
+<nav><button id="save" type="button">Save a copy</button>
+<button id="open" type="button">Open prefilled GitHub form ↗</button></nav>
+<p id="state" aria-live="polite">Save a copy after editing. Reopen the downloaded HTML file to continue.</p>
+<noscript>Open this file in a browser with JavaScript enabled to use the buttons. You can also copy the text by hand.</noscript>
+</section>
+<aside>
+<p><strong>Before opening GitHub</strong> · The form link contains the title and description. Opening it sends that text to GitHub and may leave it in browser history. Keep the link private.</p>
+<p>GitHub still requires you to create the PR. Attach <code>getblockstats-test-results.zip</code> separately. If GitHub rejects a long link, <a href="https://github.com/bitcoin/bitcoin/compare/master...bruce-104:rpc/select-block-statistic-medians?quick_pull=1" rel="noreferrer noopener" target="_blank">open the comparison</a> and copy the text above.</p>
+</aside></main>
+<script>
+const subject=document.querySelector('#subject'), description=document.querySelector('#description'), note=document.querySelector('#state');
+const initial=note.textContent;
+for(const field of [subject,description]) field.addEventListener('input',()=>{note.textContent='Unsaved edits. Save a copy before closing this page.'});
+document.querySelector('#save').addEventListener('click',()=>{
+  const copy=document.documentElement.cloneNode(true);
+  for(const el of [subject,description]) copy.querySelector('#'+el.id).textContent=el.value;
+  copy.querySelector('#state').textContent=initial;
+  const file=new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=UTF-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(file); a.download='getblockstats-draft.html';
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  note.textContent='Check your downloads for the new copy before closing this page.';
+});
+document.querySelector('#open').addEventListener('click',()=>{
+  const url=new URL(document.querySelector('aside a').href);
+  url.searchParams.set('title',subject.value.replace(/[\r\n]+/g,' ').trim());
+  url.searchParams.set('body',description.value);
+  window.open(url.href,'_blank','noopener,noreferrer');
+});
+</script></body></html>
