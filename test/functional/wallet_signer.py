@@ -117,9 +117,19 @@ class WalletSignerTest(BitcoinTestFramework):
         assert_equal(address_info['hdkeypath'], "m/86h/1h/0h/0/0")
 
         self.log.info('Test walletdisplayaddress')
-        for address in [address1, address2, address3]:
+        for address in [address1, address2, address3, address4]:
             result = hww.walletdisplayaddress(address)
             assert_equal(result, {"address": address})
+
+        # For the next address, the signer returns the requested Taproot output key encoded for testnet.
+        taproot_address = hww.getnewaddress(address_type="bech32m")
+        assert_equal(taproot_address, "bcrt1p74hnq82yazy0hxu8za33k7z5p2aseud5ntffsy448dgrk93arakq3n3ggv")
+        assert_raises_rpc_error(
+            -1,
+            "Signer echoed unexpected address tb1p74hnq82yazy0hxu8za33k7z5p2aseud5ntffsy448dgrk93arakqu2mwak",
+            hww.walletdisplayaddress,
+            taproot_address,
+        )
 
         assert_raises_rpc_error(
             -4,
