@@ -7,13 +7,17 @@
 This is meant to be documentation as much as functional tests, so it is kept as simple and readable as possible.
 """
 
+from decimal import Decimal
+
 from test_framework.test_framework import BitcoinTestFramework
 from test_framework.util import (
-    assert_approx,
     assert_equal,
+    assert_fee_amount,
 )
 
 from test_framework.descriptors import descsum_create
+
+FEE_RATE = Decimal("0.00010")  # BTC/kvB
 
 
 class WalletMultisigDescriptorPSBTTest(BitcoinTestFramework):
@@ -37,7 +41,7 @@ class WalletMultisigDescriptorPSBTTest(BitcoinTestFramework):
 
     @staticmethod
     def _check_psbt(psbt, to, value, multisig):
-        """Helper function for any of the N participants to check the psbt with decodepsbt and verify it is OK before signing."""
+        """Check the payment, change and fee rate before signing. Return the fee decoded from the PSBT."""
         decoded = multisig.decodepsbt(psbt)
         amount = 0
         for psbt_out in decoded["outputs"]:
@@ -45,7 +49,10 @@ class WalletMultisigDescriptorPSBTTest(BitcoinTestFramework):
             assert_equal(multisig.getaddressinfo(address)["ischange"], address != to)
             if address == to:
                 amount += psbt_out["amount"]
-        assert_approx(amount, float(value), vspan=0.001)
+        assert_equal(amount, value)
+        estimated_vsize = multisig.analyzepsbt(psbt)["estimated_vsize"]
+        assert_fee_amount(decoded["fee"], estimated_vsize, FEE_RATE)
+        return decoded["fee"]
 
     def participants_create_multisigs(self, xpubs):
         """The multisig is created by importing the following descriptors. The resulting wallet is watch-only and every participant can do this."""
@@ -99,25 +106,27 @@ class WalletMultisigDescriptorPSBTTest(BitcoinTestFramework):
         coordinator_wallet = participants["signers"][0]
         self.generatetoaddress(self.node, 101, coordinator_wallet.getnewaddress())
 
-        deposit_amount = 6.15
+        deposit_amount = Decimal("6.15")
         multisig_receiving_address = participants["multisigs"][0].getnewaddress()
         self.log.info("Send funds to the resulting multisig receiving address...")
         coordinator_wallet.sendtoaddress(multisig_receiving_address, deposit_amount)
         self.generate(self.node, 1)
         for participant in participants["multisigs"]:
-            assert_approx(participant.getbalance(), deposit_amount, vspan=0.001)
+            assert_equal(participant.getbalance(), deposit_amount)
 
         self.log.info("Send a transaction from the multisig!")
         to = participants["signers"][self.N - 1].getnewaddress()
         value = 1
         self.log.info("First, make a sending transaction, created using `walletcreatefundedpsbt` (anyone can initiate this)...")
-        psbt = participants["multisigs"][0].walletcreatefundedpsbt(inputs=[], outputs={to: value}, feeRate=0.00010)
+        psbt = participants["multisigs"][0].walletcreatefundedpsbt(inputs=[], outputs={to: value}, feeRate=FEE_RATE)
+        funded_fee = psbt["fee"]
 
         psbts = []
         self.log.info("Now at least M users check the psbt with decodepsbt and (if OK) signs it with walletprocesspsbt...")
         for m in range(self.M):
             signers_multisig = participants["multisigs"][m]
-            self._check_psbt(psbt["psbt"], to, value, signers_multisig)
+            decoded_fee = self._check_psbt(psbt["psbt"], to, value, signers_multisig)
+            assert_equal(decoded_fee, funded_fee)
             signing_wallet = participants["signers"][m]
             partially_signed_psbt = signing_wallet.walletprocesspsbt(psbt["psbt"])
             psbts.append(partially_signed_psbt["psbt"])
@@ -130,14 +139,17 @@ class WalletMultisigDescriptorPSBTTest(BitcoinTestFramework):
 
         self.log.info("Check that balances are correct after the transaction has been included in a block.")
         self.generate(self.node, 1)
-        assert_approx(participants["multisigs"][0].getbalance(), deposit_amount - value, vspan=0.001)
+        expected_balance = deposit_amount - value - funded_fee
+        assert_equal(participants["multisigs"][0].getbalance(), expected_balance)
         assert_equal(participants["signers"][self.N - 1].getbalance(), value)
 
         self.log.info("Send another transaction from the multisig, this time with a daisy chained signing flow (one after another in series)!")
-        psbt = participants["multisigs"][0].walletcreatefundedpsbt(inputs=[], outputs={to: value}, feeRate=0.00010)
+        psbt = participants["multisigs"][0].walletcreatefundedpsbt(inputs=[], outputs={to: value}, feeRate=FEE_RATE)
+        funded_fee = psbt["fee"]
         for m in range(self.M):
             signers_multisig = participants["multisigs"][m]
-            self._check_psbt(psbt["psbt"], to, value, signers_multisig)
+            decoded_fee = self._check_psbt(psbt["psbt"], to, value, signers_multisig)
+            assert_equal(decoded_fee, funded_fee)
             signing_wallet = participants["signers"][m]
             psbt = signing_wallet.walletprocesspsbt(psbt["psbt"])
             assert_equal(psbt["complete"], m == self.M - 1)
@@ -145,7 +157,8 @@ class WalletMultisigDescriptorPSBTTest(BitcoinTestFramework):
 
         self.log.info("Check that balances are correct after the transaction has been included in a block.")
         self.generate(self.node, 1)
-        assert_approx(participants["multisigs"][0].getbalance(), deposit_amount - (value * 2), vspan=0.001)
+        expected_balance -= value + funded_fee
+        assert_equal(participants["multisigs"][0].getbalance(), expected_balance)
         assert_equal(participants["signers"][self.N - 1].getbalance(), value * 2)
 
 
