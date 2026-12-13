@@ -1826,6 +1826,8 @@ RPCMethod walletcreatefundedpsbt()
     UniValue options{request.params[3].isNull() ? UniValue::VOBJ : request.params[3]};
 
     CCoinControl coin_control;
+    coin_control.m_avoid_address_reuse = wallet.IsWalletFlagSet(WALLET_FLAG_AVOID_REUSE);
+    coin_control.m_avoid_partial_spends |= coin_control.m_avoid_address_reuse;
     coin_control.m_version = self.Arg<uint32_t>("version");
 
     const UniValue &replaceable_arg = options["replaceable"];

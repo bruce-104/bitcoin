@@ -211,6 +211,11 @@ class AvoidReuseTest(BitcoinTestFramework):
         # getbalances should show 10 used, 5 btc trusted
         assert_balances(self.nodes[1], mine={"used": 10, "trusted": 5})
 
+        # Only a reused input could cover 10 BTC. Automatic PSBT funding should skip it.
+        for version in (0, 2):
+            assert_raises_rpc_error(-4, "Insufficient funds", self.nodes[1].walletcreatefundedpsbt,
+                                    inputs=[], outputs={retaddr: 10}, psbt_version=version)
+
         self.nodes[1].sendtoaddress(address=retaddr, amount=10, avoid_reuse=False)
 
         # listunspent should show 1 total outputs (5 btc), unused
@@ -305,6 +310,9 @@ class AvoidReuseTest(BitcoinTestFramework):
 
         # Sending a transaction that is smaller than each one of the
         # available outputs
+        funded = self.nodes[1].walletcreatefundedpsbt(inputs=[], outputs={ret_addr: 0.5})
+        assert_equal(len(self.nodes[1].decodepsbt(funded["psbt"])["inputs"]), 100)
+
         txid = self.nodes[1].sendtoaddress(address=ret_addr, amount=0.5)
         inputs = self.nodes[1].getrawtransaction(txid, 1)["vin"]
 
