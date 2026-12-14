@@ -12,7 +12,7 @@ def main():
     rows=[]
     md=['# Sustained mainnet comparisons','',
         'Each row compares two independent 288-block replays from the same closed fixture. Order is chronological within the pair. Positive savings mean lower values with the candidate. Guest residency refers to the original table files at the start of the measured interval. A few KiB of reads can round to zero. Full integer counters and exact times are in runs.csv. These rows are single pairs. The first 36 blocks are included in the total.','',
-        '| Cache MiB | State | Control → candidate, in run order | Stock s | Test s | Saved s | Time saved | Process GB, stock → test | Read saved | CPU saved | RSS saved |',
+        '| Cache MiB | State | Run order | Stock s | Test s | Saved s | Time saved | Process GB, stock → test | Read saved | CPU saved | RSS saved |',
         '|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     def key(k):
         c,t,b,tag,n=k

@@ -30,4 +30,5 @@ for cell in 64:warm default:cold 256:cold 512:warm 1024:cold 2048:warm 256:warm 
   if ! test -f "lab/results/result-$n.json";then cp "data/steady/result-$n.json" lab/results/; fi
   python3 lab/src/audit.py
   python3 lab/src/summarize.py
+  python3 lab/src/overview.py
 done

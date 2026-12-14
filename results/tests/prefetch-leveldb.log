@@ -1,0 +1,61 @@
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/work/ldb-base
+ninja: Entering directory `ldb-base'
+[1/41] Building CXX object CMakeFiles/leveldb.dir/db/c.cc.o
+[2/41] Building CXX object CMakeFiles/leveldb.dir/db/builder.cc.o
+[3/41] Building CXX object CMakeFiles/leveldb.dir/db/db_iter.cc.o
+[4/41] Building CXX object CMakeFiles/leveldb.dir/db/db_impl.cc.o
+[5/41] Building CXX object CMakeFiles/leveldb.dir/db/dumpfile.cc.o
+[6/41] Building CXX object CMakeFiles/leveldb.dir/db/filename.cc.o
+[7/41] Building CXX object CMakeFiles/leveldb.dir/db/log_reader.cc.o
+[8/41] Building CXX object CMakeFiles/leveldb.dir/db/log_writer.cc.o
+[9/41] Building CXX object CMakeFiles/leveldb.dir/db/memtable.cc.o
+[10/41] Building CXX object CMakeFiles/leveldb.dir/db/table_cache.cc.o
+[11/41] Building CXX object CMakeFiles/leveldb.dir/db/repair.cc.o
+[12/41] Building CXX object CMakeFiles/leveldb.dir/table/format.cc.o
+[13/41] Building CXX object CMakeFiles/leveldb.dir/table/table_builder.cc.o
+[14/41] Building CXX object CMakeFiles/leveldb.dir/db/version_set.cc.o
+[15/41] Building CXX object CMakeFiles/leveldb.dir/table/table.cc.o
+[16/41] Building CXX object CMakeFiles/leveldb.dir/util/env.cc.o
+[17/41] Building CXX object CMakeFiles/leveldb.dir/util/options.cc.o
+[18/41] Building CXX object CMakeFiles/leveldb.dir/util/logging.cc.o
+[19/41] Building CXX object CMakeFiles/leveldb.dir/helpers/memenv/memenv.cc.o
+[20/41] Building CXX object CMakeFiles/leveldb.dir/util/env_posix.cc.o
+[21/41] Linking CXX static library libleveldb.a
+[22/41] Building CXX object CMakeFiles/fault_injection_test.dir/util/testutil.cc.o
+[23/41] Building CXX object CMakeFiles/fault_injection_test.dir/util/testharness.cc.o
+[24/41] Building CXX object CMakeFiles/db_test.dir/util/testharness.cc.o
+[25/41] Building CXX object CMakeFiles/db_test.dir/util/testutil.cc.o
+[26/41] Building CXX object CMakeFiles/fault_injection_test.dir/db/fault_injection_test.cc.o
+[27/41] Building CXX object CMakeFiles/recovery_test.dir/util/testharness.cc.o
+[28/41] Building CXX object CMakeFiles/recovery_test.dir/util/testutil.cc.o
+[29/41] Building CXX object CMakeFiles/recovery_test.dir/db/recovery_test.cc.o
+[30/41] Building CXX object CMakeFiles/table_test.dir/util/testharness.cc.o
+[31/41] Building CXX object CMakeFiles/db_test.dir/db/db_test.cc.o
+[32/41] Building CXX object CMakeFiles/table_test.dir/util/testutil.cc.o
+[33/41] Building CXX object CMakeFiles/env_posix_test.dir/util/testharness.cc.o
+[34/41] Building CXX object CMakeFiles/env_posix_test.dir/util/testutil.cc.o
+[35/41] Building CXX object CMakeFiles/table_test.dir/table/table_test.cc.o
+[36/41] Linking CXX executable fault_injection_test
+[37/41] Linking CXX executable db_test
+[38/41] Linking CXX executable recovery_test
+[39/41] Linking CXX executable table_test
+[40/41] Building CXX object CMakeFiles/env_posix_test.dir/util/env_posix_test.cc.o
+[41/41] Linking CXX executable env_posix_test
+Internal ctest changing into directory: /workspace/work/ldb-base
+Test project /workspace/work/ldb-base
+    Start  2: fault_injection_test
+1/5 Test  #2: fault_injection_test .............   Passed    0.38 sec
+    Start 11: db_test
+2/5 Test #11: db_test ..........................   Passed   53.90 sec
+    Start 15: recovery_test
+3/5 Test #15: recovery_test ....................   Passed    0.04 sec
+    Start 22: table_test
+4/5 Test #22: table_test .......................   Passed    0.56 sec
+    Start 30: env_posix_test
+5/5 Test #30: env_posix_test ...................   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  54.93 sec
