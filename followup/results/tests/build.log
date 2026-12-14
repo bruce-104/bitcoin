@@ -1,0 +1,92 @@
+ src/ipc/capnp/protocol.cpp           |  6 +++++-
+ test/functional/interface_ipc_cli.py | 10 ++++++++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
+Switched to a new branch 'research/leveldb-selective'
+9cbb313207efe4cb5a72134e82daa72c2477633a Merge bitcoin/bitcoin#37036: ipc: Stop logging IPC request and response values
+ninja: Entering directory `build'
+[1/27] Generating bitcoin-build-info.h
+[2/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/builder.cc.o
+[3/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/filename.cc.o
+[4/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_iter.cc.o
+[5/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/log_reader.cc.o
+[6/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/log_writer.cc.o
+[7/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/memtable.cc.o
+[8/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/table_cache.cc.o
+[9/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_impl.cc.o
+[10/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/repair.cc.o
+[11/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/format.cc.o
+[12/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table.cc.o
+[13/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table_builder.cc.o
+[14/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env.cc.o
+[15/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/options.cc.o
+[16/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/logging.cc.o
+[17/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/version_set.cc.o
+[18/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[19/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/helpers/memenv/memenv.cc.o
+[20/27] Linking CXX static library src/libleveldb.a
+[21/27] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[22/27] Linking CXX static library lib/libbitcoin_clientversion.a
+[23/27] Linking CXX executable bin/bitcoin-cli
+[24/27] Building CXX object src/CMakeFiles/bitcoin_node.dir/dbwrapper.cpp.o
+[25/27] Linking CXX static library lib/libbitcoin_node.a
+[26/27] Linking CXX executable bin/bitcoind
+[27/27] Linking CXX executable bin/test_bitcoin
+67fda2619823d2d5a7689bad94f7e67f100d2b2fc7415193831c114ead30dce2  latest/bin/bitcoind
+f72a460fcee26f6fbd9fb01bb3b8461f8ddd9e7ad174969d6f97bb116832d35e  latest/libleveldb.a
+Applying: prefetch the data block of a point lookup
+68df0982e77cb40cb1a6a1cf582a20af48d635a9 prefetch the data block of a point lookup
+ninja: Entering directory `build'
+[1/27] Generating bitcoin-build-info.h
+[2/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/filename.cc.o
+[3/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/builder.cc.o
+[4/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_iter.cc.o
+[5/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/log_reader.cc.o
+[6/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/log_writer.cc.o
+[7/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/memtable.cc.o
+[8/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/table_cache.cc.o
+[9/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_impl.cc.o
+[10/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/format.cc.o
+[11/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/repair.cc.o
+[12/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table.cc.o
+[13/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env.cc.o
+[14/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table_builder.cc.o
+[15/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/options.cc.o
+[16/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/version_set.cc.o
+[17/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/logging.cc.o
+[18/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[19/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/helpers/memenv/memenv.cc.o
+[20/27] Linking CXX static library src/libleveldb.a
+[21/27] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[22/27] Linking CXX static library lib/libbitcoin_clientversion.a
+[23/27] Linking CXX executable bin/bitcoin-cli
+[24/27] Building CXX object src/CMakeFiles/bitcoin_node.dir/dbwrapper.cpp.o
+[25/27] Linking CXX static library lib/libbitcoin_node.a
+[26/27] Linking CXX executable bin/bitcoind
+[27/27] Linking CXX executable bin/test_bitcoin
+4d9f4a24fdfd86957ff13a3d73d8e6753ed7f6d546015518fb454f8347a2145d  point/bin/bitcoind
+9b0b5665b4beeee317f4cca9031b6f610ad93a7d90deca49048809cf42e69dc7  point/libleveldb.a
+[research/leveldb-selective 48f5aa6] leveldb: limit mapped point prefetch to periods of observed page eviction
+ 1 file changed, 24 insertions(+)
+48f5aa6a3757a09bb0aae6e7376805d4e1da2322 leveldb: limit mapped point prefetch to periods of observed page eviction
+ninja: Entering directory `build'
+[1/8] Generating bitcoin-build-info.h
+[2/8] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[3/8] Linking CXX static library lib/libbitcoin_clientversion.a
+[4/8] Linking CXX executable bin/bitcoin-cli
+[5/8] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[6/8] Linking CXX static library src/libleveldb.a
+[7/8] Linking CXX executable bin/bitcoind
+[8/8] Linking CXX executable bin/test_bitcoin
+30764575d06e3ed43a77c4efb15511c245421d54678e1e7d2f89744a9ba802f1  guard/bin/bitcoind
+2c1b0d797136095a39b3450d0ad9a29e6140a56b7d2e0a3015d0ea995cf3a1b5  guard/libleveldb.a
+ src/leveldb/db/db_test.cc          | 51 +++++++++++++++++++++++++++++++++++---
+ src/leveldb/include/leveldb/env.h  |  7 ++++++
+ src/leveldb/table/table.cc         | 11 +++++++-
+ src/leveldb/util/env_posix.cc      | 41 ++++++++++++++++++++++++++++++
+ src/leveldb/util/env_posix_test.cc | 27 ++++++++++++++++++++
+ 5 files changed, 133 insertions(+), 4 deletions(-)
+48	3	src/leveldb/db/db_test.cc
+7	0	src/leveldb/include/leveldb/env.h
+10	1	src/leveldb/table/table.cc
+41	0	src/leveldb/util/env_posix.cc
+27	0	src/leveldb/util/env_posix_test.cc

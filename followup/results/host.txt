@@ -1,0 +1,36 @@
+Mon Dec 14 17:47:28 UTC 2026
+Linux 6.18.64 x86_64 GNU/Linux
+4096
+Architecture:                            x86_64
+CPU(s):                                  5
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Thread(s) per core:                      1
+Core(s) per socket:                      5
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+NUMA node0 CPU(s):                       0-4
+Filesystem     Type    1K-blocks     Used Available Use% Mounted on
+overlay        overlay  32978704 22586812   8697788  73% /workspace
+/sys/fs/cgroup/memory.max 17179869184
+/sys/fs/cgroup/memory.high max
+/sys/fs/cgroup/memory.swap.max max
+/sys/fs/cgroup/cpu.max 400000 100000
+/sys/block/vda/queue/logical_block_size 512
+/sys/block/vda/queue/physical_block_size 512
+/sys/block/vda/queue/read_ahead_kb 8192
+/sys/block/vda/queue/rotational 1
+/sys/block/vda/queue/scheduler [none] 
+/sys/block/vda/queue/max_sectors_kb 4096
+MemTotal:       18440076 kB
+SwapTotal:             0 kB
+16384
+e629b12820bcf8a4820773abc65c5c0b062c6fb8 2026-12-14 16:01:49 +0000 prefetch the data block of a point lookup
+2ac65fe73e8b0360e6f311058b9ef936a23b67a4
+## research/leveldb-readahead
+Python 3.12.14
+g++ (Debian 14.2.0-19) 14.2.0
+cmake version 3.31.6
+1.13.2.git.kitware.jobserver-pipe-1
+1db34c5e2fecc9719defb9b69b90d087132afae51022b4afa26963a9dcc5785e  build/bin/bitcoind
+5bf18341c6ddbdb80d9cd4f868966ec7bc8801e81080263ab7b08eecb475d7d2  instruments/bitcoind-meter

@@ -1,0 +1,40 @@
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -253,6 +253,26 @@
+         static_cast<size_t>(::sysconf(_SC_PAGESIZE));
+     const size_t off = static_cast<size_t>(offset);
+     const size_t start = off - off % page_size;
++    // A first touch says little about eviction. Occasionally check a page
++    // sampled on an earlier point lookup in this same mapping instead.
++    static thread_local unsigned lookups = 0;
++    static thread_local unsigned budget = 0;
++    if (lookups++ % 16 == 0) {
++      const size_t prior =
++          probe_offset_.exchange(start, std::memory_order_relaxed);
++      unsigned char resident;
++      if (prior < length_ &&
++          ::mincore(mmap_base_ + prior, 1, &resident) == 0 &&
++          !(resident & 1)) {
++        // Bound the response. Stop issuing hints when the sampled pages
++        // stay resident, even if the next lookups use different tables.
++        budget = 2048;
++      }
++    }
++    if (budget == 0) {
++      return;
++    }
++    --budget;
+     const size_t end = off + std::min(n, length_ - off);
+     // The kernel reads these pages and nothing around them. The page fault
+     // that follows finds them in the page cache, so it reads nothing more.
+@@ -265,6 +285,10 @@
+  private:
+   char* const mmap_base_;
+   const size_t length_;
++#if defined(__linux__)
++  // Only an offset is shared. The sentinel excludes the first sample.
++  mutable std::atomic<size_t> probe_offset_{length_};
++#endif
+   Limiter* const mmap_limiter_;
+   const std::string filename_;
+ };
