@@ -26,7 +26,7 @@ def transition(d,f):
     assert 0<=p['post']['fraction']<=1
     mask=islands.verify(f.parent,json.loads((root.parent/'results/steady-fixture.json').read_text()),p)
     assert mask['pages']==d['post']['pages']
-    row=dict(id=d['id'],tag=d['id'].split('-')[0],arm=d['arm'],utc=p['utc'],
+    row=dict(id=d['id'],pid=p['pid'],start_pos=start,end_pos=end,tag=d['id'].split('-')[0],arm=d['arm'],utc=p['utc'],
              wall_s=p['wall_s'],pre=mask['resident']/mask['pages'],post=p['post']['fraction'],
              missing_source_bytes=mask['missing_bytes'],missing_spans=mask['missing_spans'],
              short_spans=mask['short_spans'],max_span_pages=mask['max_span_pages'],
