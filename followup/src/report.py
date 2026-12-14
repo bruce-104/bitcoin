@@ -67,6 +67,8 @@ def collect(file):
                    through_stop_write_bytes=d['guest_stopped']['device_write_bytes']-d['guest_before_start']['device_write_bytes'])
     else:
         assert '-dbcache=64' in d['args']
+        row['resident_pages_start']=d['pre']['resident']
+        row['resident_pages_end']=d['post']['resident']
         with gzip.open(file.parent/'debug.log.gz','rt') as f:assert 'Shutdown done' in f.read()
         if mode=='lookup':
             assert d['query_sha256']==ref['query_sha256'] and d['answer_sha256']==ref['answer_sha256']
@@ -75,6 +77,8 @@ def collect(file):
                        median_batch_ms=st.median(d['batches_s'])*1e3,p95_batch_ms=sorted(d['batches_s'])[121]*1e3)
         else:
             u=d['utxo']
+            row['nonresident_start_B']=4096*(d['pre']['pages']-d['pre']['resident'])
+            row['read_minus_nonresident_start_B']=delta['read_bytes']-row['nonresident_start_B']
             assert mode in ('none','scan')
             for k in ('height','bestblock','txouts','transactions','bogosize','total_amount'):
                 assert u[k]==stats[k],(file,k,u[k])

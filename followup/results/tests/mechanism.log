@@ -1,0 +1,5 @@
+Five guard test passes
+Five resident test passes
+point incremental thread CPU ns per point 244.27418518066406 263.59010314941406 284.1720848083496
+guard incremental thread CPU ns per point 24.495929718017578 37.45419692993164 41.38386154174805
+resident incremental thread CPU ns per point 7.962825775146484 18.60942840576172 24.46204376220703
