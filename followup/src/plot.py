@@ -4,7 +4,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-import matplotlib.lines as ml
 out=Path(__file__).resolve().parents[1]/'results'
 with (out/'progress.csv').open() as f: data=list(csv.DictReader(f))
 def trace(tag,arm,n):
@@ -41,9 +40,13 @@ for ax,n,yticks,xticks,title in [
     if n==288:
         skip=draw('observe','skip',grey,'-',4.3)
         guard=draw('observe','guardcount',orange,(0,(5,4)),2.5)
-        hint=draw('observe','hint',teal)
+        hint=draw('backtrace','hint',teal)
         resident=draw('backtrace','residentcount',blue,(0,(3,1.6)))
-        ax.text(280,11.84,'Skip and guard',ha='right',color=ink,weight='bold',size=10)
+        ax.text(280,11.84,'Skip and guard',ha='right',color=ink,weight='bold',size=10,
+                bbox=dict(facecolor='white',edgecolor='none',pad=1))
+        ax.plot(121,resident[121],'o',color=blue,markersize=4)
+        ax.annotate('First skipped hints',xy=(121,resident[121]),xytext=(138,1.24),
+                    arrowprops=dict(arrowstyle='-',color=blue),color=blue,size=10)
         ax.text(285,hint[-1]-.87,'Point',ha='right',color=teal,weight='bold',size=10)
         i=min(range(25,n-18),key=lambda j:abs(resident[j]-7))
         ax.annotate('Backoff',xy=(i,resident[i]),xytext=(max(18,i-78),7.75),

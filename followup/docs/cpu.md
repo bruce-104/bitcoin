@@ -43,6 +43,21 @@ With 8 GiB of added pressure, the eviction trigger saw 237 nonresident samples o
 
 The single-executable pair is useful because its binary layout is identical. The additional diagnostic calls, counters and block checkpoints perturb timing. The result estimates the whole I/O policy change, including its effect on subsequent faults and cache state. The sampled 7.82 µs average submission time in the enabled cold run includes elapsed waits. It cannot be added to CPU time or used to infer storage completion latency.
 
+## How a hot streak can undo read suppression
+
+The backtrace diagnostic group pairs the new target-residency counter build with the original point control. These two builds have different code layouts. Their shared mainnet inputs and the exact request-count match through block 120 provide a way to locate the divergence. The independent native replay reached the same high final read volume.
+
+| Blocks replayed | Hints withheld relative to point | Point reads GB | Backoff reads GB | Extra GB |
+|---:|---:|---:|---:|---:|
+| 120 | 0 | 3.366 | 3.366 | <0.001 |
+| 121 | 63 | 3.374 | 3.663 | 0.289 |
+| 147 | 256 | 3.846 | 4.685 | 0.839 |
+| 200 | 1,024 | 4.351 | 7.147 | 2.796 |
+| 240 | 16,872 | 4.554 | 11.224 | 6.670 |
+| 288 | 122,549 | 5.024 | 11.368 | 6.344 |
+
+At 965,121 the first skipped requests coincided with an extra 289 MB. Only 16,872 hints had been withheld by block 240, yet almost the whole table set had been read. A plausible explanation is feedback. An unhinted miss can pull in neighbouring pages. More resident pages make subsequent samples look hotter, encouraging further omissions. These request-boundary samples cannot attribute a particular kernel read to an individual call. The practical result is clear. The policy paid for 598,976 submissions and still gave up the read savings. The final native test also used 655,737 guest requests, above even the unmodified point patch in that round.
+
 ## Synthetic hot-file control
 
 The native library does the same mapped reads with and without the Prefetch call. Each reported value is the paired difference in thread CPU time per operation. A negative result would be retained. The alternating order, all [60 raw passes](../results/hot.csv) and [30 differences](../results/hot-pairs.csv) can be checked directly.
