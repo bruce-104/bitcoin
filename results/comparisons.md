@@ -788,6 +788,86 @@ Pilot only. An independent Core regression test was active. Excluded from the qu
 | Compactions through stop | 1.000 [1.000–1.000] | 1.000 [1.000–1.000] | 0.000 | +0.00% | +0.00% |
 | Full-lifetime guest GB read | 11.372 [11.372–11.375] | 1.047 [1.047–1.048] | 10.325 | +90.79% | +90.79% |
 
+## reversepressure · 36 blocks · dbcache 64 · cold · 8192 MiB ballast
+
+| Run | Replay s | Process GB | Guest GB | CPU s | Peak MiB | Major faults | DB Gets | Table MB | Read amplification |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| reversepressure-36-64-cold-01-stock | 74.060 | 212.0491 | 212.0522 | 119.06 | 1016.9 | 55,011 | — | — | — |
+| reversepressure-36-64-cold-01-random | 12.913 | 1.0460 | 1.0460 | 32.49 | 1717.7 | 256,026 | 110733 | 814.4 | 1.284× |
+| reversepressure-36-64-cold-01-prefetch | 9.427 | 2.0239 | 2.0239 | 24.16 | 2096.9 | 335 | — | — | — |
+
+| Metric | stock | prefetch | Saved | Savings | Paired savings |
+|---|---:|---:|---:|---:|---:|
+| Wall s | 74.060 | 9.427 | 64.633 | +87.27% | +87.27% |
+| Connect s | 71.454 | 7.002 | 64.452 | +90.20% | +90.20% |
+| Process read GB | 212.0 | 2.024 | 210.0 | +99.05% | +99.05% |
+| Guest read GB | 212.1 | 2.024 | 210.0 | +99.05% | +99.05% |
+| Guest read requests | 815,474.0 | 81,160.0 | 734,314.0 | +90.05% | +90.05% |
+| Process write MB | 65.585 | 65.094 | 0.492 | +0.75% | +0.75% |
+| Guest write MB | 67.953 | 0.000 | 67.953 | +100.00% | +100.00% |
+| CPU s | 119.1 | 24.160 | 94.900 | +79.71% | +79.71% |
+| System CPU s | 84.060 | 3.270 | 80.790 | +96.11% | +96.11% |
+| Peak RSS MiB | 1,016.9 | 2,096.9 | -1,080.0 | -106.20% | -106.20% |
+| End anon MiB | 572.9 | 575.4 | -2.434 | -0.42% | -0.42% |
+| Major faults | 55,011.0 | 335.0 | 54,676.0 | +99.39% | +99.39% |
+| Minor faults | 252,870.0 | 188,742.0 | 64,128.0 | +25.36% | +25.36% |
+| File refaults, cgroup | 48,997,096.0 | 7.000 | 48,997,089.0 | +100.00% | +100.00% |
+| End resident % | 65.384 | 17.831 | 47.553 | +72.73% | +72.73% |
+| Startup s | 6.560 | 6.501 | 0.059 | +0.89% | +0.89% |
+| Stop s | 1.029 | 0.717 | 0.312 | +30.33% | +30.33% |
+| DB growth MB | 22.432 | 22.432 | 0.000 | +0.00% | +0.00% |
+| Compactions completed | 0.000 | 0.000 | 0.000 | — | — |
+| Compactions through stop | 1.000 | 1.000 | 0.000 | +0.00% | +0.00% |
+| Full-lifetime guest GB read | 212.1 | 2.028 | 210.0 | +99.04% | +99.04% |
+
+| Metric | stock | random | Saved | Savings | Paired savings |
+|---|---:|---:|---:|---:|---:|
+| Wall s | 74.060 | 12.913 | 61.147 | +82.56% | +82.56% |
+| Connect s | 71.454 | 10.221 | 61.233 | +85.70% | +85.70% |
+| Process read GB | 212.0 | 1.046 | 211.0 | +99.51% | +99.51% |
+| Guest read GB | 212.1 | 1.046 | 211.0 | +99.51% | +99.51% |
+| Guest read requests | 815,474.0 | 255,366.0 | 560,108.0 | +68.68% | +68.68% |
+| Process write MB | 65.585 | 65.122 | 0.463 | +0.71% | +0.71% |
+| Guest write MB | 67.953 | 0.000 | 67.953 | +100.00% | +100.00% |
+| CPU s | 119.1 | 32.490 | 86.570 | +72.71% | +72.71% |
+| System CPU s | 84.060 | 5.480 | 78.580 | +93.48% | +93.48% |
+| Peak RSS MiB | 1,016.9 | 1,717.7 | -700.8 | -68.92% | -68.92% |
+| End anon MiB | 572.9 | 571.8 | 1.109 | +0.19% | +0.19% |
+| Major faults | 55,011.0 | 256,026.0 | -201,015.0 | -365.41% | -365.41% |
+| Minor faults | 252,870.0 | 94,559.0 | 158,311.0 | +62.61% | +62.61% |
+| File refaults, cgroup | 48,997,096.0 | 3.000 | 48,997,093.0 | +100.00% | +100.00% |
+| End resident % | 65.384 | 9.205 | 56.179 | +85.92% | +85.92% |
+| Startup s | 6.560 | 9.955 | -3.395 | -51.76% | -51.76% |
+| Stop s | 1.029 | 0.969 | 0.061 | +5.91% | +5.91% |
+| DB growth MB | 22.432 | 22.432 | 0.000 | +0.00% | +0.00% |
+| Compactions completed | 0.000 | 0.000 | 0.000 | — | — |
+| Compactions through stop | 1.000 | 1.000 | 0.000 | +0.00% | +0.00% |
+| Full-lifetime guest GB read | 212.1 | 1.175 | 210.9 | +99.45% | +99.45% |
+
+| Metric | random | prefetch | Saved | Savings | Paired savings |
+|---|---:|---:|---:|---:|---:|
+| Wall s | 12.913 | 9.427 | 3.486 | +26.99% | +26.99% |
+| Connect s | 10.221 | 7.002 | 3.219 | +31.49% | +31.49% |
+| Process read GB | 1.046 | 2.024 | -0.978 | -93.49% | -93.49% |
+| Guest read GB | 1.046 | 2.024 | -0.978 | -93.49% | -93.49% |
+| Guest read requests | 255,366.0 | 81,160.0 | 174,206.0 | +68.22% | +68.22% |
+| Process write MB | 65.122 | 65.094 | 0.029 | +0.04% | +0.04% |
+| Guest write MB | 0.000 | 0.000 | 0.000 | — | — |
+| CPU s | 32.490 | 24.160 | 8.330 | +25.64% | +25.64% |
+| System CPU s | 5.480 | 3.270 | 2.210 | +40.33% | +40.33% |
+| Peak RSS MiB | 1,717.7 | 2,096.9 | -379.2 | -22.07% | -22.07% |
+| End anon MiB | 571.8 | 575.4 | -3.543 | -0.62% | -0.62% |
+| Major faults | 256,026.0 | 335.0 | 255,691.0 | +99.87% | +99.87% |
+| Minor faults | 94,559.0 | 188,742.0 | -94,183.0 | -99.60% | -99.60% |
+| File refaults, cgroup | 3.000 | 7.000 | -4.000 | -133.33% | -133.33% |
+| End resident % | 9.205 | 17.831 | -8.626 | -93.70% | -93.70% |
+| Startup s | 9.955 | 6.501 | 3.454 | +34.69% | +34.69% |
+| Stop s | 0.969 | 0.717 | 0.251 | +25.95% | +25.95% |
+| DB growth MB | 22.432 | 22.432 | 0.000 | +0.00% | +0.00% |
+| Compactions completed | 0.000 | 0.000 | 0.000 | — | — |
+| Compactions through stop | 1.000 | 1.000 | 0.000 | +0.00% | +0.00% |
+| Full-lifetime guest GB read | 1.175 | 2.028 | -0.853 | -72.56% | -72.56% |
+
 ## squeeze · 36 blocks · dbcache 64 · cold · 8192 MiB ballast
 
 Pilot only. An independent Core regression test was active. Excluded from the quiet series.

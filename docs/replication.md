@@ -45,7 +45,7 @@ No measured 36-block loop in the five rounds completed a compaction. Each throug
 
 ## Pressure as a separate variable
 
-The first quiet stress triplet used 8 GiB of competing anonymous memory in the controller, which ran outside the node. The guest had no swap. The additional usage remained resident for the complete measured run. The same setting was used in the second quiet comparison with native prefetch.
+The first quiet stress triplet used 8 GiB of competing anonymous memory in the controller, which ran outside the node. The guest had no swap. The additional usage remained resident for the complete measured run. The same setting was used for two quiet comparisons with native prefetch, once with stock last and once with stock first.
 
 | Comparison | Build | Elapsed s | Process GB | Guest GB | CPU s | Peak RSS MiB |
 |---|---|---:|---:|---:|---:|---:|
@@ -55,7 +55,12 @@ The first quiet stress triplet used 8 GiB of competing anonymous memory in the c
 | Second | Stock | 65.73 | 216.009 | 216.010 | 117.26 | 1,068 |
 | Second | Random | 11.72 | 1.046 | 1.046 | 27.65 | 1,717 |
 | Second | Native point prefetch | 8.74 | 2.024 | 2.024 | 21.68 | 2,093 |
+| Reversed | Stock | 74.06 | 212.049 | 212.052 | 119.06 | 1,017 |
+| Reversed | Random | 12.91 | 1.046 | 1.046 | 32.49 | 1,718 |
+| Reversed | Native point prefetch | 9.43 | 2.024 | 2.024 | 24.16 | 2,097 |
 
-The first meter saw 795.23 MB of mapped requests, a 271.31× process read ratio. Random advice saw 813.35 MB at 1.29×. In the second triplet native prefetch reduced process reads by 213.98 GB (99.06%) and elapsed time by 56.98 s (86.70%) against its control. Peak RSS increased by about 1,025 MiB, mainly file-backed memory. Endpoint anonymous memory went from 571.3 to 572.3 MiB. The RSS target fails under this condition. Both quiet pressure comparisons ended with stock last. Their magnitude is persuasive on this VM but more reversed trials are needed. The separate noisy pilot also saw large savings with stock first.
+The first meter saw 795.23 MB of mapped requests, a 271.31× process read ratio. Random advice saw 813.35 MB at 1.29×. In the second triplet native prefetch reduced process reads by 213.98 GB (99.06%) and elapsed time by 56.98 s (86.70%) against its control. Peak RSS increased by about 1,025 MiB, mainly file-backed memory. Endpoint anonymous memory went from 571.3 to 572.3 MiB. The RSS target fails under this condition. Stock ran last in the first two quiet triplets and ran first in the final pressure comparison. The earlier noisy pilot also ran random before stock. It remains excluded from the quiet results.
+
+Comparing just the two opposite-order native triplets, median time was 69.893 s for stock, 12.317 s for random and 9.085 s for point prefetch. Comparing the native and stock medians gives a 60.81 s reduction (87.00%). Median process storage reads were 214.029, 1.046 and 2.024 GB respectively, for a native saving of 212.005 GB (99.05%). CPU fell from 118.16 to 22.92 s. Peak RSS rose from 1,043 to 2,095 MiB. Endpoint anonymous RSS increased from 572.1 to 573.8 MiB. Median cgroup file refaults went from 49,480,292 to 5.5. Two pairs support the sign of the effect under this pressure condition. More replicates are needed for a precise estimate.
 
 The evidence supports substantial amplification and a pressure-dependent time effect. It does not reproduce 322.93 s as an ordinary 36-block baseline or imply an 89% IBD gain. See measurement.md for counter definitions, mechanisms.md for controls and results/comparisons.md for every absolute, relative and paired comparison.
