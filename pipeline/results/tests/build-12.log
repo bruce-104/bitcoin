@@ -1,0 +1,25 @@
+Switched to a new branch 'research/pipeline12'
+[research/pipeline12 8623e34] research: allow up to 12 in-flight point lookups per prevout worker
+ 3 files changed, 71 insertions(+), 1 deletion(-)
+ create mode 100644 src/leveldb/include/leveldb/point_window.h
+8623e34711a54b2434ab08ad9c05127377985099
+14	0	src/coins.cpp
+48	3	src/leveldb/db/db_test.cc
+7	0	src/leveldb/include/leveldb/env.h
+50	0	src/leveldb/include/leveldb/point_window.h
+10	1	src/leveldb/table/table.cc
+23	0	src/leveldb/util/env_posix.cc
+27	0	src/leveldb/util/env_posix_test.cc
+ninja: Entering directory `build'
+[1/10] Generating bitcoin-build-info.h
+[2/10] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[3/10] Linking CXX static library lib/libbitcoin_clientversion.a
+[4/10] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[5/10] Linking CXX static library src/libleveldb.a
+[6/10] Building CXX object src/CMakeFiles/bitcoin_common.dir/coins.cpp.o
+[7/10] Linking CXX static library lib/libbitcoin_common.a
+[8/10] Linking CXX executable bin/bitcoin-cli
+[9/10] Linking CXX executable bin/bitcoind
+[10/10] Linking CXX executable bin/test_bitcoin
+849f8295fe7d384c1bfe2ea61f258d53c6aea40a63c5dc8d4e8b445bf98738a0  pipeline12/bin/bitcoind
+129a599c1f32e4eac33f8ba061454ba171eef4d9f54c18ec72b9ff15cd6a6573  pipeline12/libleveldb.a

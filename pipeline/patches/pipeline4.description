@@ -1,0 +1,5 @@
+research: allow up to 4 in-flight point lookups per prevout worker
+
+Test bounded overlap after a successful mapped prefetch, within the same
+block and without repeating the index or filter search. Keep ordinary
+reads, ready flags, task completion and cancellation. Linux research only.

@@ -1,0 +1,115 @@
+diff --git a/src/coins.cpp b/src/coins.cpp
+index 0a40564..90caec9 100644
+--- a/src/coins.cpp
++++ b/src/coins.cpp
+@@ -5,6 +5,9 @@
+ #include <coins.h>
+ 
+ #include <consensus/consensus.h>
++#if defined(__linux__)
++#include <leveldb/include/leveldb/point_window.h>
++#endif
+ #include <primitives/block.h>
+ #include <random.h>
+ #include <uint256.h>
+@@ -395,7 +398,18 @@ CCoinsViewCache::ResetGuard CoinsViewOverlay::StartFetching(const CBlock& block
+         // Only submit tasks if we have something to fetch.
+         if (m_inputs.size()) {
+             std::vector<std::function<void()>> tasks(workers_count, [this] {
++#if defined(__linux__)
++                // Keep each table pinned by its normal Get. Claim additional
++                // inputs only after submitting a mapped point hint.
++                leveldb::PointWindow window{this, [](void* ptr) noexcept {
++                    return static_cast<CoinsViewOverlay*>(ptr)->ProcessInput();
++                }};
++                do {
++                    window.Begin(/*extra=*/3);
++                } while (ProcessInput());
++#else
+                 while (ProcessInput()) {}
++#endif
+             });
+             if (auto futures{m_thread_pool->Submit(std::move(tasks))}) {
+                 m_futures = std::move(*futures);
+diff --git a/src/leveldb/include/leveldb/point_window.h b/src/leveldb/include/leveldb/point_window.h
+new file mode 100644
+index 0000000..61ef8a4
+--- /dev/null
++++ b/src/leveldb/include/leveldb/point_window.h
+@@ -0,0 +1,50 @@
++// Copyright (c) 2026 The Bitcoin Core developers
++// Distributed under the MIT software license, see the accompanying
++// file COPYING or http://www.opensource.org/licenses/mit-license.php.
++
++#ifndef STORAGE_LEVELDB_INCLUDE_POINT_WINDOW_H_
++#define STORAGE_LEVELDB_INCLUDE_POINT_WINDOW_H_
++
++namespace leveldb {
++
++// Experimental. The issuing thread may do bounded, reentrant work after
++// submitting a hint, before it touches the requested bytes. A step must
++// respect the lifetime of every outer Get and may not wait on those Gets.
++class PointWindow {
++ public:
++  using Step = bool (*)(void*) noexcept;
++
++  PointWindow(void* state, Step step) noexcept
++      : previous_(active_), state_(state), step_(step) {
++    active_ = this;
++  }
++  PointWindow(const PointWindow&) = delete;
++  PointWindow& operator=(const PointWindow&) = delete;
++  ~PointWindow() { active_ = previous_; }
++
++  // Called once per top-level lookup. Cache hits also spend a slot.
++  void Begin(unsigned extra) noexcept { left_ = extra; }
++
++  static void Issued() noexcept {
++    PointWindow* w = active_;
++    if (!w) return;
++    while (w->left_ != 0) {
++      --w->left_;  // Charge before reentry. All nested hints share the budget.
++      if (!w->step_(w->state_)) {
++        w->left_ = 0;
++        return;
++      }
++    }
++  }
++
++ private:
++  static inline thread_local PointWindow* active_ = nullptr;
++  PointWindow* const previous_;
++  void* const state_;
++  const Step step_;
++  unsigned left_ = 0;
++};
++
++}  // namespace leveldb
++
++#endif  // STORAGE_LEVELDB_INCLUDE_POINT_WINDOW_H_
+diff --git a/src/leveldb/util/env_posix.cc b/src/leveldb/util/env_posix.cc
+index 10c54fe..9186ed6 100644
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -29,6 +29,9 @@
+ #include <utility>
+ 
+ #include "leveldb/env.h"
++#if defined(__linux__)
++#include "leveldb/point_window.h"
++#endif
+ #include "leveldb/slice.h"
+ #include "leveldb/status.h"
+ #include "port/port.h"
+@@ -256,7 +259,10 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+     const size_t end = off + std::min(n, length_ - off);
+     // The kernel reads these pages and nothing around them. The page fault
+     // that follows finds them in the page cache, so it reads nothing more.
+-    ::posix_madvise(mmap_base_ + start, end - start, POSIX_MADV_WILLNEED);
++    if (::posix_madvise(mmap_base_ + start, end - start,
++                        POSIX_MADV_WILLNEED) == 0) {
++      PointWindow::Issued();
++    }
+   }
+ #endif
+ 

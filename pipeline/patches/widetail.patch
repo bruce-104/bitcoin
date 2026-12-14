@@ -1,0 +1,64 @@
+--- a/src/leveldb/db/table_cache.h
++++ b/src/leveldb/db/table_cache.h
+@@ -45,7 +45,8 @@
+   void Evict(uint64_t file_number);
+ 
+  private:
+-  Status FindTable(uint64_t file_number, uint64_t file_size, Cache::Handle**);
++  Status FindTable(uint64_t file_number, uint64_t file_size,
++                   Cache::Handle**, bool for_point);
+ 
+   Env* const env_;
+   const std::string dbname_;
+--- a/src/leveldb/db/table_cache.cc
++++ b/src/leveldb/db/table_cache.cc
+@@ -3,6 +3,8 @@
+ // found in the LICENSE file. See the AUTHORS file for names of contributors.
+ 
+ #include "db/table_cache.h"
++
++#include <algorithm>
+ 
+ #include "db/filename.h"
+ #include "leveldb/env.h"
+@@ -39,7 +41,7 @@
+ TableCache::~TableCache() { delete cache_; }
+ 
+ Status TableCache::FindTable(uint64_t file_number, uint64_t file_size,
+-                             Cache::Handle** handle) {
++                             Cache::Handle** handle, bool for_point) {
+   Status s;
+   char buf[sizeof(file_number)];
+   EncodeFixed64(buf, file_number);
+@@ -57,6 +59,13 @@
+       }
+     }
+     if (s.ok()) {
++      // Opening a table touches its footer first. Limit the initial
++      // window on point opens only. Iterators retain the normal policy.
++      if (for_point) {
++        const size_t tail = static_cast<size_t>(
++            std::min<uint64_t>(file_size / 5, 6656U << 10));
++        if (tail) file->Prefetch(file_size - tail, tail);
++      }
+       s = Table::Open(options_, file, file_size, &table);
+     }
+ 
+@@ -83,7 +92,7 @@
+   }
+ 
+   Cache::Handle* handle = nullptr;
+-  Status s = FindTable(file_number, file_size, &handle);
++  Status s = FindTable(file_number, file_size, &handle, /*for_point=*/false);
+   if (!s.ok()) {
+     return NewErrorIterator(s);
+   }
+@@ -102,7 +111,7 @@
+                        void (*handle_result)(void*, const Slice&,
+                                              const Slice&)) {
+   Cache::Handle* handle = nullptr;
+-  Status s = FindTable(file_number, file_size, &handle);
++  Status s = FindTable(file_number, file_size, &handle, /*for_point=*/true);
+   if (s.ok()) {
+     Table* t = reinterpret_cast<TableAndFile*>(cache_->Value(handle))->table;
+     s = t->InternalGet(options, k, arg, handle_result);

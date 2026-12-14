@@ -1,0 +1,1 @@
+leveldb: test a 1.25 MiB metadata window on opens for Get

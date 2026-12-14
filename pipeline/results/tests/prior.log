@@ -1,0 +1,21 @@
+13 dedicated read-only runs checked
+288 blocks: 27 checked. End state ('00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 165542149, '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 20078798.00862205)
+36 blocks: 35 checked. End state ('00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7', 165732866, 'e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3', 20078010.50887175)
+Excluded, no result: ['pilot-36-64-cold-01-stock']
+180 synthetic controls passed CRC comparison
+Offline checks complete.
+Verified mainnet workloads: {'lookup': 18, 'none': 4, 'replay': 27, 'scan': 15}
+Diagnostic block samples: 1548
+point hot incremental CPU ns, min / median / max: 244.274 263.59 284.172
+guard hot incremental CPU ns, min / median / max: 24.496 37.454 41.384
+resident hot incremental CPU ns, min / median / max: 7.963 18.609 24.462
+Preserved the initial LevelDB failure, the matched panel and the stock reproduction.
+64 named mainnet measurements, three native regression suites and final fixture rehash verified.
+All follow-up checks passed.
+Checked {'replay': 29, 'lookup': 14, 'scan': 6} against source binaries and original mainnet commitments.
+49 runs in recorded order. Verified fixture digest, file count and lengths.
+Trace checked. 721525 hints, 2982501845 data block bytes including trailers, 1449240 page references.
+Compaction reproduction checked. Counter({('latest', 'pass'): 80, ('point', 'pass'): 80, ('defer', 'pass'): 80})
+Checked hot-file passes, semantic tests and upstream suites.
+20 offset passes with identical checksums and checked model spans.
+Point-cost evidence checks passed.
