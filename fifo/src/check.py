@@ -21,11 +21,12 @@ def runfiles():
     oldcontrols={b['arm']:b for b in records(project.parent/'pipeline/results/builds.csv')}
     expected={'latest':(0,0),'point':(34,1),'defer':(43,1),'pipeline12':(104,1),
               'pipeline12defer':(113,1),'fifo12':(351,57),'fifo48':(351,57),
-              'fifoserial':(351,57),'fifo12defer':(360,57)}
+              'fifoserial':(351,57),'fifo12defer':(360,57),'fifo12tidy':(362,57)}
     assert set(arms)==set(expected) and len(set(arms.values()))==len(arms)
     trees=(res/'tests/trees.log').read_text()
     point=oldcontrols['point']['commit']
     first=next(b['commit'] for b in records(bfile) if b['arm']=='fifo12')
+    delay=next(b['commit'] for b in records(bfile) if b['arm']=='fifo12defer')
     from plan import plan
     planned=dict(plan())
     for b in records(bfile):
@@ -33,7 +34,7 @@ def runfiles():
         assert (int(b['added']),int(b['removed']))==expected[arm]
         if arm in oldcontrols:assert b==oldcontrols[arm]
         else:
-            assert b['parent']==(point if arm=='fifo12' else first)
+            assert b['parent']==(point if arm=='fifo12' else delay if arm=='fifo12tidy' else first)
             assert (int(b['test_added']),int(b['test_removed']))==(130,3)
             assert (project/f'patches/{arm}.mbox').read_text().startswith('From '+b['commit']+' ')
             assert b['commit']+' refs/heads/research/'+arm in trees
@@ -118,7 +119,7 @@ def roles(d,r):
 
 def focused():
     tests=res/'tests'
-    for arm in ['fifo12','fifo48','fifoserial','fifo12defer']:
+    for arm in ['fifo12','fifo48','fifoserial','fifo12defer','fifo12tidy']:
         report=(tests/(arm+'-probe.log')).read_text().splitlines()
         label='serial' if arm=='fifoserial' else arm
         assert len(report)==5 and all(s.startswith('PASS '+label+', 35 ordered probes, 4 failure controls') and
@@ -128,7 +129,10 @@ def focused():
     assert san.count('PASS fifo12defer, 35 ordered probes')==5 and not re.search('AddressSanitizer:|runtime error:',san)
     threshold=(tests/'fifo12defer-threshold.log').read_text().splitlines()
     assert len(threshold)==10 and all(s.startswith('PASS defer size=') and '8 readers and correct data' in s for s in threshold)
-    for arm in ('fifo12','fifo12defer'):
+    assert (tests/'original-compile.log').read_text().count('warning:')==2
+    assert (tests/'tidy-compile.log').read_text().strip()=='exit code 0'
+    assert 'warning:' not in (tests/'build-fifo12tidy.log').read_text()
+    for arm in ('fifo12','fifo12defer','fifo12tidy'):
         assert '852 test cases out of 852 passed' in (tests/(arm+'-unit.log')).read_text()
         for typ,n in [('functional',10),('extra',8)]:
             f=(tests/f'{arm}-{typ}.log').read_text()
@@ -136,12 +140,12 @@ def focused():
         log=(tests/(arm+'-leveldb.log')).read_text()
         assert '100% tests passed, 0 tests failed out of 5' in log
         assert all(x in log for x in ('fault_injection_test','db_test','env_posix_test','recovery_test','table_test'))
-    crash=(tests/'fifo12defer-crash.log').read_text()
+    crash=(tests/'fifo12tidy-crash.log').read_text()
     assert list(map(int,re.findall(r'Iteration (\d+), generating 2500 transactions',crash)))==list(range(40))
     assert 'Tests successful' in crash and 'PRNG seed is: 4712510583798965244' in crash
     m=re.search(r'Restarted nodes: \[(\d+), (\d+), (\d+)\]; crashes on restart: (\d+)',crash)
     assert m and sum(map(int,m.groups()[:3]))>0 and int(m.group(4))>0
-    print('Verified the two complete suites and 40 rounds of interrupted writes and recovery.')
+    print('Verified the three complete suites and 40 rounds of interrupted writes and recovery.')
     frames=records(res/'frames.csv')
     assert all(any(k in f['function'] and int(f['frame_bytes'])>0 for f in frames)
                for k in ['CoinsViewOverlay::ProcessInput','CCoinsViewDB::PeekCoins','CDBWrapper::ReadBatch',

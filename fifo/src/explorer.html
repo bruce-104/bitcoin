@@ -47,7 +47,7 @@ td:first-child,th:first-child{text-align:left}a{color:#126e68;text-underline-off
 </main>
 <script>
 const rows=@@ROWS@@;
-const labels={latest:'Master',point:'Precise',pipeline12defer:'Nested + delay',fifoserial:'Grouped serial',fifo12:'Ordered 12',fifo48:'Ordered 48',fifo12defer:'Ordered 12 + delay'};
+const labels={latest:'Master',point:'Precise',pipeline12defer:'Nested + delay',fifoserial:'Grouped serial',fifo12:'Ordered 12',fifo48:'Ordered 48',fifo12defer:'Ordered 12 + delay',fifo12tidy:'Ordered + fix'};
 const metrics={cpu_s:['Total CPU · s',1,2],system_s:['Kernel CPU · s',1,2],wall_s:['Elapsed · s',1,2],read_bytes:['Process reads · GB',1e9,3],device_reads:['Guest read requests',1,0],device_read_bytes:['Guest reads · GB',1e9,3],guest_mean_read_B:['Mean guest read · KiB',1024,2],write_bytes:['Process writes · MB',1e6,2],pre:['Table pages resident at start · %',0.01,2],post:['Table pages resident at end · %',0.01,2],peak_MiB:['Peak RSS · MiB',1,0],anon_end_MiB:['Final anonymous RSS · MiB',1,0],major:['Major faults',1,0],minor:['Minor faults',1,0],cg_workingset_refault_file:['Cgroup file refaults',1,0]};
 const workerMetrics={prevout_cpu_s:['Prevout CPU · s',1,2],role_prevout_voluntary:['Worker switches · voluntary',1,0],first36_s:['First 36 blocks · s',1,3]};
 const afterMetrics={missing_spans:['Uncached spans before scan',1,0],short_spans:['Spans of 1–4 pages',1,0],combined_wall_s:['Validation + scan · s',1,2],combined_cpu_s:['Validation + scan CPU · s',1,2],combined_read_bytes:['Validation + scan reads · GB',1e9,3],combined_device_reads:['Validation + scan requests',1,0]};

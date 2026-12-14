@@ -1,7 +1,7 @@
 #!/bin/bash
 # Regtest crash/reorg regression. Always use a new private test directory.
 source lab/fifo/src/env.sh
-name=fifo12defer
+name=fifo12tidy
 cmp "$name/bin/bitcoind" build/bin/bitcoind
 test "$(git -C bitcoin rev-parse HEAD)" = "$(cat "$name/commit")"
 parent=$(mktemp -d "$TMPDIR/crash-fifo.XXXXXX")

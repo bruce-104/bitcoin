@@ -26,3 +26,5 @@ flags="-O1 -g1 -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitiz
   done
 ) >"$log/$name-sanitized.log" 2>&1
 echo "Independent threshold checks, compiler frames and sanitized probes passed."
+# Continue with a separate warning-cleanup build after the diagnostics in this tree.
+bash "$project/src/tidy.sh"

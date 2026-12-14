@@ -33,13 +33,13 @@ def git(*a,**kw):return sp.check_output(['git','-C','bitcoin',*a],**kw).decode()
 with (project/'results/builds.csv').open('w') as f:
     out=csv.writer(f,lineterminator='\n')
     out.writerow(['arm','commit','parent','binary','archive','added','removed','test_added','test_removed'])
-    for arm in 'latest point defer pipeline12 pipeline12defer fifo12 fifoserial fifo48 fifo12defer'.split():
+    for arm in 'latest point defer pipeline12 pipeline12defer fifo12 fifoserial fifo48 fifo12defer fifo12tidy'.split():
         commit=Path(arm,'commit').read_text().strip()
         parent=git('rev-parse',commit+'^')
         if arm!='latest':
             ref={'point':'research/leveldb-point','defer':'research/point-defer'}.get(arm,'research/'+arm)
             assert git('rev-parse',ref)==commit
-            assert parent==Path('latest' if arm=='point' else 'point' if arm in ['defer','pipeline12','pipeline12defer','fifo12'] else 'fifo12','commit').read_text().strip()
+            assert parent==Path('latest' if arm=='point' else 'point' if arm in ['defer','pipeline12','pipeline12defer','fifo12'] else 'fifo12defer' if arm=='fifo12tidy' else 'fifo12','commit').read_text().strip()
         base=Path('latest/commit').read_text().strip()
         git('diff','--check',base,commit)
         n=[0,0,0,0]
