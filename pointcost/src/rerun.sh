@@ -26,6 +26,8 @@ python3 "$run" full scan latest point defer
 python3 "$run" back scan defer point latest
 python3 "$run" workers16 replay latest defer point --workers 16
 python3 "$project/src/offsets.py" --depth
+python3 "$run" lookup2 lookup latest point defer --condition warm
+python3 "$run" lookup2 lookup once3 defer point latest
 bash "$project/src/tests.sh" defer
 bash "$lab2/src/extra-tests.sh" defer >"$project/results/tests/defer-extra.log" 2>&1
 python3 lab/src/manifest.py data/steady >"$project/results/fixture-after.log"

@@ -65,6 +65,8 @@ def inventory(rows):
     plan('full','latest point defer','scan')
     plan('back','defer point latest','scan')
     plan('workers16','latest defer point')
+    plan('lookup2','latest point defer','lookup','warm')
+    plan('lookup2','once3 defer point latest','lookup')
     names=[r['id'] for r in rows]
     assert names==expect,(set(expect)-set(names),set(names)-set(expect))
     assert not list(res.glob('*/*/state.json')) and not list(res.glob('*/*/check.json'))
