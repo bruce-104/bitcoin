@@ -1,0 +1,42 @@
+--- a/src/leveldb/table/table.cc
++++ b/src/leveldb/table/table.cc
+@@ -42,6 +42,9 @@
+     return Status::Corruption("file is too short to be an sstable");
+   }
+ 
++  // Opening a table first touches the footer and the metadata it points to.
++  // Avoid speculative reads of the data blocks preceding each range.
++  file->Prefetch(size - Footer::kEncodedLength, Footer::kEncodedLength);
+   char footer_space[Footer::kEncodedLength];
+   Slice footer_input;
+   Status s = file->Read(size - Footer::kEncodedLength, Footer::kEncodedLength,
+@@ -59,6 +62,9 @@
+     if (options.paranoid_checks) {
+       opt.verify_checksums = true;
+     }
++    file->Prefetch(footer.index_handle().offset(),
++                   static_cast<size_t>(footer.index_handle().size()) +
++                       kBlockTrailerSize);
+     s = ReadBlock(file, opt, footer.index_handle(), &index_block_contents);
+   }
+ 
+@@ -93,6 +99,9 @@
+     opt.verify_checksums = true;
+   }
+   BlockContents contents;
++  rep_->file->Prefetch(footer.metaindex_handle().offset(),
++                       static_cast<size_t>(footer.metaindex_handle().size()) +
++                           kBlockTrailerSize);
+   if (!ReadBlock(rep_->file, opt, footer.metaindex_handle(), &contents).ok()) {
+     // Do not propagate errors since meta info is not needed for operation
+     return;
+@@ -124,6 +133,9 @@
+     opt.verify_checksums = true;
+   }
+   BlockContents block;
++  rep_->file->Prefetch(filter_handle.offset(),
++                       static_cast<size_t>(filter_handle.size()) +
++                           kBlockTrailerSize);
+   if (!ReadBlock(rep_->file, opt, filter_handle, &block).ok()) {
+     return;
+   }

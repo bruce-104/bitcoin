@@ -45,6 +45,7 @@ def main():
         if 'meter' in g and 'random' in g:pairs.append(('meter','random'))
         for arm in ('prefetch','metadata'):
             if arm in g and 'random' in g:pairs.append(('random',arm))
+        if 'prefetch' in g and 'metadata' in g:pairs.append(('prefetch','metadata'))
         for a,z in pairs:
             if a not in g:continue
             left={p['trial']:project(p) for p in g[a]}
