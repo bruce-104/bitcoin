@@ -58,3 +58,35 @@ This separate screening group uses the existing two-worker option for each chain
 | Window 12 | 65.128 | 157.74 | 11.19 | 28.35 | 93,723 | 5.024 | 489,380 |
 
 Window 12 saved 23.623 elapsed seconds (26.6%) and 13.54 CPU seconds (7.91%) relative to precise. The worker group used 8.45 fewer CPU seconds. Kernel CPU across all threads fell by 3.45 seconds. The guest request difference was only 151 (0.03%). Versus master it still took 6.567 seconds longer (+11.2%) and spent 14.31 more CPU seconds (+10.0%). This provides evidence that the original parallel queue was already hiding some latency at eight workers. It does not establish that changing the default worker count would improve performance.
+
+## Isolating overlap on the previous best request policy
+
+The earlier delay-only build and the new twelve-input window with delay use exactly the same widening threshold and length rule. The first matched pair ran delay-only first. The second reversed the order. Both are cold 288-block groups with the default cache and worker count.
+
+| Execution order | Wall s | CPU s | Kernel CPU s | Process GB | Guest reads | Prevout voluntary switches |
+|---|---:|---:|---:|---:|---:|---:|
+| First · Earlier delay | 61.107 | 160.07 | 14.75 | 5.5842 | 466,588 | 461,450 |
+| First · Window 12 + delay | 59.050 | 152.21 | 12.01 | 5.5844 | 466,427 | 95,080 |
+| Second · Window 12 + delay | 60.212 | 155.31 | 11.57 | 5.5810 | 466,486 | 95,253 |
+| Second · Earlier delay | 68.421 | 175.95 | 17.32 | 5.5837 | 466,924 | 460,644 |
+
+The earlier delay medians were 64.764 seconds elapsed, 168.01 seconds total CPU and 16.035 seconds kernel CPU. The corresponding medians with overlap were 59.631, 153.76 and 11.79 seconds. Differences were −5.133 seconds elapsed (−7.93%), −14.25 CPU seconds (−8.48%) and −4.245 kernel CPU seconds (−26.47%). Both pairs favored overlap on these three measures. Process reads differed by 0.022% and guest requests by 0.064% at the medians. The policy does not select the same triggering offset every time, since the 512th call depends on scheduling. The few hundred requests of difference provide little evidence of a separate request-count win.
+
+Prevout CPU fell from 36.46 seconds to 27.815 seconds (−23.71%) and voluntary switches fell 79.36%. Script worker CPU fell from 80.77 to 75.23 seconds in the first order and from 84.74 to 76.60 in the second. Treat the observed change in elapsed and total CPU as provisional. These two comparisons do not share a simultaneous master or precise control. Their own medians should only be compared within the group.
+
+## All cold default-worker observations
+
+This broader table includes all 22 runs at eight workers and the default cache, including extra controls run at different times. It helps quantify run-to-run variation. Use the controlled pairs above and the [main comparison](../README.md) for direct conclusions.
+
+| Build | N | Elapsed median s | CPU median s | Kernel s | Read GB | Guest reads | Peak RSS MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Master | 3 | 60.097 | 138.08 | 3.61 | 11.361 | 4,926 | 11,453 |
+| Precise | 6 | 62.571 | 160.88 | 15.12 | 5.024 | 489,718.5 | 5,659 |
+| Earlier delay | 3 | 61.107 | 160.07 | 14.75 | 5.584 | 466,924 | 6,155 |
+| Window 4 | 2 | 62.346 | 161.80 | 14.55 | 5.024 | 489,724.5 | 5,674 |
+| Window 12 | 2 | 63.369 | 161.41 | 12.89 | 5.024 | 489,534 | 5,659 |
+| Small tail | 1 | 61.425 | 156.35 | 15.27 | 4.427 | 535,956 | 5,107 |
+| Large tail | 1 | 61.733 | 158.26 | 14.56 | 5.568 | 447,554 | 6,152 |
+| Window 12 + delay | 4 | 60.356 | 154.75 | 11.95 | 5.583 | 466,456.5 | 6,155 |
+
+Here the combined median used 12.07% more total CPU than master and 3.81% less than precise. Its near tie in elapsed time versus the broader master median (+0.43%) looks better than its matched comparison (+4.40%). This is one reason to retain the ordered results and avoid selecting favorable runs.

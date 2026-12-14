@@ -55,9 +55,14 @@ with (project/'results/builds.csv').open('w') as f:
             # Apply in a fresh, temporary index and match the committed tree.
             with tempfile.TemporaryDirectory(dir='tmp') as temp:
                 e=dict(os.environ,GIT_INDEX_FILE=str(Path(temp,'index').resolve()))
-                git('read-tree',parent,env=e)
-                git('apply','--cached',str(patch),env=e)
-                assert git('write-tree',env=e)==git('rev-parse',commit+'^{tree}')
+                def verify_patch(ancestor,path):
+                    git('read-tree',ancestor,env=e)
+                    git('apply','--cached',str(path),env=e)
+                    assert git('write-tree',env=e)==git('rev-parse',commit+'^{tree}')
+                verify_patch(parent,patch)
+                verify_patch(parent,patch.with_suffix('.mbox'))
+                if arm in ('pipeline12','pipeline12defer'):
+                    verify_patch(base,patch.with_name(arm+'-master.patch'))
         lib=Path(arm,'libleveldb.a')
         out.writerow([arm,commit,parent,sha(Path(arm,'bin/bitcoind')),sha(lib) if lib.exists() else '',*n])
         print('checked',arm,commit,*n)

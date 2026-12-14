@@ -59,13 +59,15 @@ do
 done
 bash "$project/src/suites.sh" pipeline12
 bash "$project/src/suites.sh" pipeline12defer
+python3 "$project/src/frames.py"
 bash "$project/src/replay-series.sh"
 bash "$project/src/pressure.sh"
 bash "$project/src/queries.sh"
 bash "$project/src/compare-delay.sh"
+bash "$project/src/crash.sh"
 ```
 
-The suite scripts require the QA file identified by [qa.txt](../results/tests/qa.txt) and a standalone LevelDB test build with its dependencies. They compare saved binaries with the freshly linked variants. The targeted aggregate unit tests are independent of the wrapper tests. The latter alone inject advice failures. `tails.py` and `join.py` can regenerate specific diffs from the recorded sources. The bundle preserves the exact commits.
+Retain the recorded QA checksum in the new results/tests directory. The suite scripts require the QA file identified by [qa.txt](../results/tests/qa.txt) and a standalone LevelDB test build with its dependencies. They compare saved binaries with the freshly linked variants. The regression script now places its framework cache in the private test directory. The original run used the default cache in the local test tree. The targeted aggregate unit tests are independent of the wrapper tests. The latter alone inject advice failures. `tails.py` and `join.py` can regenerate specific diffs from the recorded sources. The bundle preserves the exact commits.
 
 For a shorter new study, run the following commands in a separate working copy from the common parent. Each group finishes the stock restart checks before returning. The driver uses the previous verified protocols and captures optional task counters at the two boundaries.
 

@@ -1,0 +1,21 @@
+qa/script_assets_test.json: OK
+checked latest 9cbb313207efe4cb5a72134e82daa72c2477633a 0 0 0 0
+checked point 68df0982e77cb40cb1a6a1cf582a20af48d635a9 34 1 75 3
+checked defer 849b7e24fd0cbacc675098cbe825034d129f63d5 43 1 75 3
+checked pipeline4 23c382d49f381fcc838e1c26e39ca46879f75907 104 1 75 3
+checked pipeline12 8623e34711a54b2434ab08ad9c05127377985099 104 1 75 3
+checked tighttail ee743b728364289b305d79ca324a8daafeca1e00 48 5 75 3
+checked widetail 0844a2d10f237bf113314249955b531d78e6118b 48 5 75 3
+checked pipeline12defer 9cbce835a457ebc31c6a165e0b202e4adadc0507 113 1 75 3
+/workspace/work/lab/pipeline/patches/point-pipeline.bundle is okay
+The bundle contains these 7 refs:
+68df0982e77cb40cb1a6a1cf582a20af48d635a9 refs/heads/research/leveldb-point
+849b7e24fd0cbacc675098cbe825034d129f63d5 refs/heads/research/point-defer
+23c382d49f381fcc838e1c26e39ca46879f75907 refs/heads/research/pipeline4
+8623e34711a54b2434ab08ad9c05127377985099 refs/heads/research/pipeline12
+ee743b728364289b305d79ca324a8daafeca1e00 refs/heads/research/tighttail
+0844a2d10f237bf113314249955b531d78e6118b refs/heads/research/widetail
+9cbce835a457ebc31c6a165e0b202e4adadc0507 refs/heads/research/pipeline12defer
+The bundle requires this ref:
+9cbb313207efe4cb5a72134e82daa72c2477633a 
+The bundle uses this hash algorithm: sha1

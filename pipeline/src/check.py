@@ -16,6 +16,21 @@ def runfiles():
     bfile=res/'builds.csv'
     arms={b['arm']:b['binary'] for b in records(bfile)}
     for arm in ('latest','point'):assert old.binaries[arm]==arms[arm]
+    oldcontrols={b['arm']:b for b in records(project.parent/'pointcost/results/builds.csv')}
+    expected={'latest':(0,0),'point':(34,1),'defer':(43,1),'pipeline4':(104,1),'pipeline12':(104,1),
+              'pipeline12defer':(113,1),'tighttail':(48,5),'widetail':(48,5)}
+    assert set(arms)==set(expected) and len(set(arms.values()))==len(arms)
+    trees=(res/'tests/trees.log').read_text()
+    point=oldcontrols['point']['commit']
+    for b in records(bfile):
+        arm=b['arm']
+        assert (int(b['added']),int(b['removed']))==expected[arm]
+        if arm in ('latest','point','defer'):assert b==oldcontrols[arm]
+        else:
+            assert b['parent']==point
+            assert (project/f'patches/{arm}.mbox').read_text().startswith('From '+b['commit']+' ')
+            assert b['commit']+' refs/heads/research/'+arm in trees
+        assert ('checked '+arm+' '+b['commit']+' ') in trees
     old.binaries.update(arms)
     rows=[]
     for f in sorted(res.glob('*/*/result.json')):
@@ -123,6 +138,12 @@ def focused():
         log=(tests/(arm+'-leveldb.log')).read_text()
         assert '100% tests passed, 0 tests failed out of 5' in log
         assert all(x in log for x in ('fault_injection_test','db_test','env_posix_test','recovery_test','table_test'))
+    crash=(tests/'pipeline12defer-crash.log').read_text()
+    assert list(map(int,re.findall(r'Iteration (\d+), generating 2500 transactions',crash)))==list(range(40))
+    assert 'Tests successful' in crash and 'PRNG seed is: 4712510583798965244' in crash
+    m=re.search(r'Restarted nodes: \[(\d+), (\d+), (\d+)\]; crashes on restart: (\d+)',crash)
+    assert m and sum(map(int,m.groups()[:3]))>0 and int(m.group(4))>0
+    print('Verified the two complete suites and 40 rounds of interrupted writes and recovery.')
     frames=records(res/'frames.csv')
     assert all(any(k in f['function'] and int(f['frame_bytes'])>0 for f in frames)
                for k in ['CoinsViewOverlay::ProcessInput','CCoinsViewDB::GetCoin','CDBWrapper::ReadImpl','DBImpl::Get(',
