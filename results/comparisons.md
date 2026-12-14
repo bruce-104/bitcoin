@@ -2,6 +2,68 @@
 
 Every row represents a checked, restarted database. Each cohort lists medians and ranges. Savings use (reference − comparison) / reference, so a negative value denotes an increase. Pairwise percentages use the median of matched per-round savings. Guest counters include other activity. GB and MB are decimal. RSS includes file-backed pages. The raw CSV and per-trial JSON preserve integer counters.
 
+## grid1024cold · 288 blocks · dbcache 1024 · cold · 0 MiB ballast
+
+| Run | Replay s | Process GB | Guest GB | CPU s | Peak MiB | Major faults | DB Gets | Table MB | Read amplification |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| grid1024cold-288-1024-cold-02-prefetch | 61.283 | 5.0240 | 5.0240 | 158.83 | 5667.6 | 349 | — | — | — |
+| grid1024cold-288-1024-cold-02-stock | 61.099 | 11.3612 | 11.3626 | 148.31 | 11448.5 | 2,221 | — | — | — |
+
+| Metric | stock | prefetch | Saved | Savings | Paired savings |
+|---|---:|---:|---:|---:|---:|
+| Wall s | 61.099 | 61.283 | -0.184 | -0.30% | -0.30% |
+| Connect s | 47.952 | 46.281 | 1.671 | +3.48% | +3.48% |
+| Process read GB | 11.361 | 5.024 | 6.337 | +55.78% | +55.78% |
+| Guest read GB | 11.363 | 5.024 | 6.339 | +55.79% | +55.79% |
+| Guest read requests | 6,012.0 | 489,383.0 | -483,371.0 | -8040.10% | -8040.10% |
+| Process write MB | 538.2 | 538.1 | 0.090 | +0.02% | +0.02% |
+| Guest write MB | 463.8 | 462.8 | 0.971 | +0.21% | +0.21% |
+| CPU s | 148.3 | 158.8 | -10.520 | -7.09% | -7.09% |
+| System CPU s | 3.820 | 15.060 | -11.240 | -294.24% | -294.24% |
+| Peak RSS MiB | 11,448.5 | 5,667.6 | 5,780.9 | +50.49% | +50.49% |
+| End anon MiB | 758.2 | 768.2 | -9.930 | -1.31% | -1.31% |
+| Major faults | 2,221.0 | 349.0 | 1,872.0 | +84.29% | +84.29% |
+| Minor faults | 448,168.0 | 830,872.0 | -382,704.0 | -85.39% | -85.39% |
+| File refaults, cgroup | 401.0 | 16.000 | 385.0 | +96.01% | +96.01% |
+| End resident % | 99.999 | 44.208 | 55.791 | +55.79% | +55.79% |
+| Startup s | 8.166 | 6.836 | 1.331 | +16.30% | +16.30% |
+| Stop s | 3.281 | 3.088 | 0.193 | +5.89% | +5.89% |
+| DB growth MB | 91.299 | 91.299 | 0.000 | +0.00% | +0.00% |
+| Compactions completed | 0.000 | 0.000 | 0.000 | — | — |
+| Compactions through stop | 1.000 | 1.000 | 0.000 | +0.00% | +0.00% |
+| Full-lifetime guest GB read | 11.377 | 5.028 | 6.349 | +55.80% | +55.80% |
+
+## grid2048warm · 288 blocks · dbcache 2048 · warm · 0 MiB ballast
+
+| Run | Replay s | Process GB | Guest GB | CPU s | Peak MiB | Major faults | DB Gets | Table MB | Read amplification |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| grid2048warm-288-2048-warm-01-stock | 55.696 | 0.0000 | 0.0000 | 134.55 | 11469.9 | 1 | — | — | — |
+| grid2048warm-288-2048-warm-01-prefetch | 60.703 | 0.0000 | 0.0000 | 150.39 | 11463.0 | 1 | — | — | — |
+
+| Metric | stock | prefetch | Saved | Savings | Paired savings |
+|---|---:|---:|---:|---:|---:|
+| Wall s | 55.696 | 60.703 | -5.006 | -8.99% | -8.99% |
+| Connect s | 41.095 | 45.394 | -4.299 | -10.46% | -10.46% |
+| Process read GB | 0.000 | 0.000 | -0.000 | -66.67% | -66.67% |
+| Guest read GB | 0.000 | 0.000 | -0.000 | -66.67% | -66.67% |
+| Guest read requests | 6.000 | 10.000 | -4.000 | -66.67% | -66.67% |
+| Process write MB | 538.1 | 538.2 | -0.037 | -0.01% | -0.01% |
+| Guest write MB | 463.2 | 463.2 | 0.090 | +0.02% | +0.02% |
+| CPU s | 134.5 | 150.4 | -15.840 | -11.77% | -11.77% |
+| System CPU s | 4.350 | 5.040 | -0.690 | -15.86% | -15.86% |
+| Peak RSS MiB | 11,469.9 | 11,463.0 | 6.855 | +0.06% | +0.06% |
+| End anon MiB | 774.4 | 766.3 | 8.062 | +1.04% | +1.04% |
+| Major faults | 1.000 | 1.000 | 0.000 | +0.00% | +0.00% |
+| Minor faults | 438,280.0 | 447,934.0 | -9,654.0 | -2.20% | -2.20% |
+| File refaults, cgroup | 16.000 | 14.000 | 2.000 | +12.50% | +12.50% |
+| End resident % | 99.999 | 99.998 | 0.001 | +0.00% | +0.00% |
+| Startup s | 6.340 | 6.086 | 0.254 | +4.01% | +4.01% |
+| Stop s | 2.178 | 3.124 | -0.946 | -43.45% | -43.45% |
+| DB growth MB | 91.299 | 91.299 | 0.000 | +0.00% | +0.00% |
+| Compactions completed | 0.000 | 0.000 | 0.000 | — | — |
+| Compactions through stop | 1.000 | 1.000 | 0.000 | +0.00% | +0.00% |
+| Full-lifetime guest GB read | 0.000 | 0.000 | -0.000 | -10.71% | -10.71% |
+
 ## grid256cold · 288 blocks · dbcache 256 · cold · 0 MiB ballast
 
 | Run | Replay s | Process GB | Guest GB | CPU s | Peak MiB | Major faults | DB Gets | Table MB | Read amplification |
