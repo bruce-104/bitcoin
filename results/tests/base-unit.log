@@ -1,0 +1,7 @@
+Running 91 test cases...
+
+Test module "Bitcoin Core Test Suite" has passed with:
+  91 test cases out of 850 passed
+  759 test cases out of 850 skipped
+  8325619 assertions out of 8325619 passed
+

@@ -1,0 +1,17 @@
+STAGE pilot-36-64-cold-01-stock 2026-12-14 15:35:03.889289+00:00
+Traceback (most recent call last):
+  File "/workspace/work/lab/src/replay.py", line 195, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/work/lab/src/replay.py", line 194, in main
+    replay(opt,variant,db,condition,trial)
+  File "/workspace/work/lab/src/replay.py", line 82, in replay
+    p['pre']=cache(paths)
+             ^^^^^^^^^^^^
+  File "/workspace/work/lab/src/measure.py", line 24, in cache
+    with file.open('rb') as f,mmap.mmap(f.fileno(),0,access=mmap.ACCESS_COPY) as m:
+         ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/work/data/scratch-lqnxvixq/node/chainstate_snapshot/001697.ldb'

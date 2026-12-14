@@ -1,0 +1,12 @@
+Temporary test directory at /workspace/work/tmp/test_runner_₿_🏃_20261214_152944
+1/1 - feature_utxo_abort_on_error.py passed, Duration: 1 s
+WARNING! There is already a bitcoind process running on this system. Tests may fail unexpectedly due to resource contention!
+Remaining jobs: [feature_utxo_abort_on_error.py]
+
+TEST                           | STATUS    | DURATION
+
+feature_utxo_abort_on_error.py | ✓ Passed  | 1 s
+
+ALL                            | ✓ Passed  | 1 s (accumulated) 
+Runtime: 1 s
+

@@ -1,0 +1,3 @@
+65b5cbedd907457fc8ae0af7a7d91093c1d038ee2350ac84eeda9278e29bcb07  build/bin/bitcoind
+56baa1c68b48c61de722d5fec57e18c3eccb14faa6212c4bf02e122501242fa6  build/bin/test_bitcoin
+5bf18341c6ddbdb80d9cd4f868966ec7bc8801e81080263ab7b08eecb475d7d2  instruments/bitcoind-meter
