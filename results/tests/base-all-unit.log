@@ -1,0 +1,9 @@
+Running 850 test cases...
+Running 850 test cases...
+
+Test module "Bitcoin Core Test Suite" has passed with:
+  849 test cases out of 850 passed
+  1 test case out of 850 passed with warnings
+  26949077 assertions out of 26949077 passed
+  1 failed warning
+
