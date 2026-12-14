@@ -1,0 +1,218 @@
+{
+  "latest": {
+    "commit": "9cbb313207efe4cb5a72134e82daa72c2477633a",
+    "original_sha256": "67fda2619823d2d5a7689bad94f7e67f100d2b2fc7415193831c114ead30dce2",
+    "layout_sha256": "0c577aff69baaa1639647c6f59a557c045d3368cff6671248cbace3da19e7bf1",
+    "objects": {
+      "db_iter.cc.o": "b7599ad8bedac697717f6df28a9c9e3090d7617d23c3a4d4edb5e06a1a8c1ec0",
+      "iterator.cc.o": "588800058dae77d81d454fa547f6d90e16078dd8acdcadb9acb513820f6b6425",
+      "merger.cc.o": "7d7fce2c046eccea1289beef32457c1d9297f19774764edb8eb4cc63552d0867",
+      "block.cc.o": "4952cc70e30864838437f809ef2ece9193eab9b482f47ca03e0e7f62430d5ebf",
+      "two_level_iterator.cc.o": "8aef91f2b4a069b611d1c6a9beebe8a53fee2ffee36c646e678c5004e87317a1"
+    },
+    "original": {
+      "CCoinsViewDBCursor::Next()": {
+        "address": "00000000003f39f0",
+        "size": "00000000000000bb"
+      },
+      "::MergingIterator::Next()": {
+        "address": "000000000077ec70",
+        "size": "0000000000000386"
+      },
+      "::TwoLevelIterator::Next()": {
+        "address": "0000000000784140",
+        "size": "00000000000000d7"
+      },
+      "::DBIter::Next()": {
+        "address": "0000000000765f00",
+        "size": "000000000000047f"
+      },
+      "::Block::Iter::ParseNextKey()": {
+        "address": "0000000000793c20",
+        "size": "0000000000000350"
+      },
+      "::Block::Iter::Next()": {
+        "address": "00000000007940c0",
+        "size": "0000000000000084"
+      },
+      "CCoinsViewDBCursor::GetValue(Coin&) const": {
+        "address": "00000000003f67a0",
+        "size": "00000000000002fa"
+      }
+    },
+    "layout": {
+      "CCoinsViewDBCursor::Next()": {
+        "address": "00000000003f39f0",
+        "size": "00000000000000bb"
+      },
+      "::MergingIterator::Next()": {
+        "address": "000000000075ab50",
+        "size": "0000000000000386"
+      },
+      "::TwoLevelIterator::Next()": {
+        "address": "000000000075e5d0",
+        "size": "00000000000000d7"
+      },
+      "::DBIter::Next()": {
+        "address": "0000000000758860",
+        "size": "000000000000047f"
+      },
+      "::Block::Iter::ParseNextKey()": {
+        "address": "000000000075c1c0",
+        "size": "0000000000000350"
+      },
+      "::Block::Iter::Next()": {
+        "address": "000000000075c660",
+        "size": "0000000000000084"
+      },
+      "CCoinsViewDBCursor::GetValue(Coin&) const": {
+        "address": "00000000003f67a0",
+        "size": "00000000000002fa"
+      }
+    }
+  },
+  "point": {
+    "commit": "68df0982e77cb40cb1a6a1cf582a20af48d635a9",
+    "original_sha256": "4d9f4a24fdfd86957ff13a3d73d8e6753ed7f6d546015518fb454f8347a2145d",
+    "layout_sha256": "a99689d118ea2f38c775b05a5e0f5bd5b750063434ab27230bb7287b9b5bdd14",
+    "objects": {
+      "db_iter.cc.o": "b7599ad8bedac697717f6df28a9c9e3090d7617d23c3a4d4edb5e06a1a8c1ec0",
+      "iterator.cc.o": "588800058dae77d81d454fa547f6d90e16078dd8acdcadb9acb513820f6b6425",
+      "merger.cc.o": "7d7fce2c046eccea1289beef32457c1d9297f19774764edb8eb4cc63552d0867",
+      "block.cc.o": "4952cc70e30864838437f809ef2ece9193eab9b482f47ca03e0e7f62430d5ebf",
+      "two_level_iterator.cc.o": "8aef91f2b4a069b611d1c6a9beebe8a53fee2ffee36c646e678c5004e87317a1"
+    },
+    "original": {
+      "CCoinsViewDBCursor::Next()": {
+        "address": "00000000003f39f0",
+        "size": "00000000000000bb"
+      },
+      "::MergingIterator::Next()": {
+        "address": "000000000077ec70",
+        "size": "0000000000000386"
+      },
+      "::TwoLevelIterator::Next()": {
+        "address": "0000000000784180",
+        "size": "00000000000000d7"
+      },
+      "::DBIter::Next()": {
+        "address": "0000000000765f00",
+        "size": "000000000000047f"
+      },
+      "::Block::Iter::ParseNextKey()": {
+        "address": "0000000000793d20",
+        "size": "0000000000000350"
+      },
+      "::Block::Iter::Next()": {
+        "address": "00000000007941c0",
+        "size": "0000000000000084"
+      },
+      "CCoinsViewDBCursor::GetValue(Coin&) const": {
+        "address": "00000000003f67a0",
+        "size": "00000000000002fa"
+      }
+    },
+    "layout": {
+      "CCoinsViewDBCursor::Next()": {
+        "address": "00000000003f39f0",
+        "size": "00000000000000bb"
+      },
+      "::MergingIterator::Next()": {
+        "address": "000000000075ab50",
+        "size": "0000000000000386"
+      },
+      "::TwoLevelIterator::Next()": {
+        "address": "000000000075e5d0",
+        "size": "00000000000000d7"
+      },
+      "::DBIter::Next()": {
+        "address": "0000000000758860",
+        "size": "000000000000047f"
+      },
+      "::Block::Iter::ParseNextKey()": {
+        "address": "000000000075c1c0",
+        "size": "0000000000000350"
+      },
+      "::Block::Iter::Next()": {
+        "address": "000000000075c660",
+        "size": "0000000000000084"
+      },
+      "CCoinsViewDBCursor::GetValue(Coin&) const": {
+        "address": "00000000003f67a0",
+        "size": "00000000000002fa"
+      }
+    }
+  },
+  "guard": {
+    "commit": "48f5aa6a3757a09bb0aae6e7376805d4e1da2322",
+    "original_sha256": "30764575d06e3ed43a77c4efb15511c245421d54678e1e7d2f89744a9ba802f1",
+    "layout_sha256": "527970ab0b653ca8cabcb38001167012216858a92086efc41f4650cdf117302e",
+    "objects": {
+      "db_iter.cc.o": "b7599ad8bedac697717f6df28a9c9e3090d7617d23c3a4d4edb5e06a1a8c1ec0",
+      "iterator.cc.o": "588800058dae77d81d454fa547f6d90e16078dd8acdcadb9acb513820f6b6425",
+      "merger.cc.o": "7d7fce2c046eccea1289beef32457c1d9297f19774764edb8eb4cc63552d0867",
+      "block.cc.o": "4952cc70e30864838437f809ef2ece9193eab9b482f47ca03e0e7f62430d5ebf",
+      "two_level_iterator.cc.o": "8aef91f2b4a069b611d1c6a9beebe8a53fee2ffee36c646e678c5004e87317a1"
+    },
+    "original": {
+      "CCoinsViewDBCursor::Next()": {
+        "address": "00000000003f39f0",
+        "size": "00000000000000bb"
+      },
+      "::MergingIterator::Next()": {
+        "address": "000000000077ec70",
+        "size": "0000000000000386"
+      },
+      "::TwoLevelIterator::Next()": {
+        "address": "0000000000784180",
+        "size": "00000000000000d7"
+      },
+      "::DBIter::Next()": {
+        "address": "0000000000765f00",
+        "size": "000000000000047f"
+      },
+      "::Block::Iter::ParseNextKey()": {
+        "address": "0000000000793de0",
+        "size": "0000000000000350"
+      },
+      "::Block::Iter::Next()": {
+        "address": "0000000000794280",
+        "size": "0000000000000084"
+      },
+      "CCoinsViewDBCursor::GetValue(Coin&) const": {
+        "address": "00000000003f67a0",
+        "size": "00000000000002fa"
+      }
+    },
+    "layout": {
+      "CCoinsViewDBCursor::Next()": {
+        "address": "00000000003f39f0",
+        "size": "00000000000000bb"
+      },
+      "::MergingIterator::Next()": {
+        "address": "000000000075ab50",
+        "size": "0000000000000386"
+      },
+      "::TwoLevelIterator::Next()": {
+        "address": "000000000075e5d0",
+        "size": "00000000000000d7"
+      },
+      "::DBIter::Next()": {
+        "address": "0000000000758860",
+        "size": "000000000000047f"
+      },
+      "::Block::Iter::ParseNextKey()": {
+        "address": "000000000075c1c0",
+        "size": "0000000000000350"
+      },
+      "::Block::Iter::Next()": {
+        "address": "000000000075c660",
+        "size": "0000000000000084"
+      },
+      "CCoinsViewDBCursor::GetValue(Coin&) const": {
+        "address": "00000000003f67a0",
+        "size": "00000000000002fa"
+      }
+    }
+  }
+}
