@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitcoin Core · Read-ahead results</title>
+<style>
+:root{color:#142e42;background:#f2f4f6;--teal:#137566;--muted:#506579;--edge:#d5dfe6}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,sans-serif}
+header{background:#122f43;color:white;padding:36px max(6vw,20px)}
+header p{margin:8px 0;max-width:830px;color:#c7d6df}
+.kicker{color:#8ae1ce;font-size:12px;letter-spacing:2px;font-weight:700}
+h1{margin:.25em 0;font-size:clamp(28px,4vw,40px);letter-spacing:-1px;line-height:1.14}
+main{max-width:1360px;margin:24px auto;padding:0 max(3vw,15px) 40px}
+form,section{background:white;padding:22px;border:1px solid var(--edge);border-radius:12px;margin-bottom:16px}
+form{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr))}
+label{display:block;font-weight:640;font-size:13px}
+select{display:block;margin-top:6px;width:100%;font:inherit;font-size:15px;color:inherit;padding:10px 7px;background:white;border:1px solid #91a6b6;border-radius:6px}
+h2{font-size:20px;margin:0 0 7px}p{max-width:900px;margin:8px 0 16px}
+small,.notes{color:var(--muted);font-size:13px}
+#summary{display:grid;gap:14px;margin:20px 0;font-variant-numeric:tabular-nums}
+.item{display:grid;align-items:center;grid-template-columns:170px 1fr minmax(135px,19%) 100px;gap:14px}
+.track{height:23px;background:#eef2f6;border-radius:4px;position:relative}
+.bar{border-radius:4px;background:#227c73;height:100%}.ref{background:#47617e}
+.spread{position:absolute;top:9px;border:1px solid #1b2d41;height:5px;background:#fff;border-radius:3px}
+.amount,.delta,td{text-align:right}.delta{font-weight:600;color:#36495f}
+.amount small{display:block}
+.scroll{overflow:auto;max-height:620px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 11px;border-bottom:1px solid #e3e9ed;text-align:right}
+th{position:sticky;top:0;background:#edf2f5;color:#34506a}
+td:first-child,th:first-child{text-align:left}a{color:#126e68;text-underline-offset:3px}
+@media(max-width:730px){.item{grid-template-columns:1fr auto auto;gap:6px}
+.track{grid-row:2;grid-column:1/-1}.amount small{display:none}.delta{min-width:70px}form,section{padding:16px}}
+</style>
+<header><div class="kicker">BITCOIN CORE &nbsp; / &nbsp; LEVELDB RESEARCH</div>
+<h1>What does a smaller read cost?</h1>
+<p>Explore CPU time, guest requests and bytes across the same mainnet inputs. Each observation links to the checked raw record. Storage counts reflect one Linux VM.</p></header>
+<main>
+<form><label>Comparison<select id="group"></select></label><label>Measure<select id="metric"></select></label><label>Baseline<select id="base"></select></label></form>
+<section aria-live="polite"><h2 id="headline"></h2><p id="detail"></p>
+<div id="summary"></div>
+<p class="notes">Bars show group medians from zero. The white mark spans the minimum and maximum for repeated runs. Percentages compare medians against the selected baseline. A single observation gives no estimate of variability.</p></section>
+<section><h2>Individual runs</h2>
+<p class="notes">Rows appear in execution order. GB uses decimal units. Peak RSS includes mapped file pages. The optional thread sampler runs outside the RPC timer.</p>
+<div class="scroll"><table><thead><tr><th>Run · raw JSON</th><th>Wall s</th><th>CPU s</th><th>Kernel s</th><th>Read GB</th><th>Guest reads</th><th>RSS MiB</th><th>Worker CPU s</th><th>Worker switches¹</th></tr></thead><tbody id="runs"></tbody></table></div>
+<p class="notes">¹ Voluntary context switches on threads from both prevout pools. They can have several causes. Dashes indicate missing task samples.</p>
+<a href="results/runs.csv">Full CSV</a> &nbsp; · &nbsp; <a href="results/roles.csv">Thread counters</a> &nbsp; · &nbsp; <a href="README.md">Study notes</a></section>
+</main>
+<script>
+const rows=@@ROWS@@;
+const labels={latest:'Master',point:'Precise',defer:'Delayed',pipeline4:'Window 4',pipeline12:'Window 12',pipeline12defer:'Window 12 + delay',tighttail:'Small tail',widetail:'Large tail'};
+const metrics={cpu_s:['Total CPU · s',1,2],system_s:['Kernel CPU · s',1,2],wall_s:['Elapsed · s',1,2],read_bytes:['Process reads · GB',1e9,3],device_reads:['Guest read requests',1,0],device_read_bytes:['Guest reads · GB',1e9,3],peak_MiB:['Peak RSS · MiB',1,0],anon_end_MiB:['Final anonymous RSS · MiB',1,0],major:['Major faults',1,0],minor:['Minor faults',1,0],cg_workingset_refault_file:['Cgroup file refaults',1,0]};
+const groups={
+ joined:['Window with delay · 288 blocks',r=>['join','confirm'].includes(r.tag),'Reversed cold comparisons against master and precise at eight workers.'],
+ depth:['Window depth · 288 blocks',r=>['overlap','reverse'].includes(r.tag),'Reversed cold comparisons at eight workers. Each window bounds the number of active inputs per worker.'],
+ tail:['Table openings · 288 blocks',r=>r.tag==='tails','Single screening runs with the same precise data hints. Only the first read of a table differs.'],
+ prior:['Earlier policies · 288 blocks',r=>r.tag==='control','Fresh cold controls including one wider hint on the 512th lookup.'],
+ low:['Two workers · 288 blocks',r=>r.tag==='workers2','Lower concurrency on all three binaries.'],
+ pressure:['Memory pressure · 36 blocks',r=>+r.blocks===36,'64 MiB database cache and an external 8 GiB anonymous allocation.'],
+ warm:['Warm · 288 blocks',r=>r.condition==='warm'&&r.mode==='replay','Table pages warmed before node launch.'],
+ scan:['Full UTXO scan',r=>r.mode==='scan','Cold full hash of 165,734,792 starting coins at 64 MiB database cache.'],
+ lookup:['Cold prevout queries',r=>r.mode==='lookup'&&r.condition==='cold','16,384 genuine prevouts through the local RPC interface.']};
+const $=id=>document.getElementById(id);
+function options(id,pairs,start){$(id).replaceChildren(...pairs.map(([v,t])=>new Option(t,v))); if(pairs.some(p=>p[0]===start))$(id).value=start}
+function entries(){return rows.filter(groups[$('group').value][1])}
+function regroup(){
+ const keys=new Set(entries().map(r=>r.arm));
+ options('base',Object.entries(labels).filter(([k])=>keys.has(k)),'point');
+ draw()
+}
+function fmt(n,d){return Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function draw(){
+ const rs=entries(), m=$('metric').value, [title,unit,d]=metrics[m],b=$('base').value;
+ const series=Object.keys(labels).map(k=>{
+ const a=rs.filter(r=>r.arm===k&&r[m]!=='').map(r=>+r[m]/unit).sort((x,y)=>x-y);
+ const n=a.length;return {k,n,lo:a[0],hi:a[n-1],mid:(a[Math.floor(n/2)]+a[Math.floor((n-1)/2)])/2}
+ }).filter(s=>s.n);
+ const ref=series.find(s=>s.k===b)?.mid, max=Math.max(...series.map(x=>x.hi),1e-9);
+ $('headline').textContent=title;
+ $('detail').textContent=groups[$('group').value][2];
+ $('summary').innerHTML=series.map(s=>{
+ const change=s.k===b?'Baseline':ref>0?((s.mid>ref?'+':'')+fmt((s.mid/ref-1)*100,2)+'%'):'—';
+ const mark=s.n>1?'<div class="spread" style="left:'+s.lo/max*100+'%;width:'+(s.hi-s.lo)/max*100+'%"></div>':'';
+ const range=s.n>1?'<small>'+fmt(s.lo,d)+' – '+fmt(s.hi,d)+'</small>':'';
+ return '<div class="item"><div>'+labels[s.k]+' <small>×'+s.n+'</small></div><div class="track"><div class="bar '+(s.k===b?'ref':'')+'" style="width:'+s.mid/max*100+'%"></div>'+mark+'</div><div class="amount">'+fmt(s.mid,d)+range+'</div><div class="delta">'+change+'</div></div>'
+ }).join('');
+ $('runs').innerHTML=rs.map(r=>{
+ const dir=r.mode==='replay'?'replays':'scans';
+ const link='<a href="results/'+dir+'/'+r.id+'/result.json">'+r.tag+' · '+labels[r.arm]+'</a>';
+ return '<tr><td>'+[link,fmt(r.wall_s,2),fmt(r.cpu_s,2),fmt(r.system_s,2),fmt(r.read_bytes/1e9,3),fmt(r.device_reads,0),fmt(r.peak_MiB,0),r.prevout_cpu_s?fmt(r.prevout_cpu_s,2):'—',r.role_prevout_voluntary?fmt(r.role_prevout_voluntary,0):'—'].join('</td><td>')+'</td></tr>'
+ }).join('')
+}
+options('group',Object.entries(groups).filter(([_,g])=>rows.some(g[1])).map(([k,g])=>[k,g[0]]),'joined');
+options('metric',Object.entries(metrics).map(([k,m])=>[k,m[0]]),'cpu_s');
+$('group').onchange=regroup;$('metric').onchange=draw;$('base').onchange=draw;regroup()
+</script></html>

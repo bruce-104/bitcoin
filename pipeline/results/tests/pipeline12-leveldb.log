@@ -1,0 +1,32 @@
+-- Configuring done (0.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: /workspace/work/ldb-base
+ninja: Entering directory `ldb-base'
+[1/12] Building CXX object CMakeFiles/leveldb.dir/db/builder.cc.o
+[2/12] Building CXX object CMakeFiles/leveldb.dir/db/db_impl.cc.o
+[3/12] Building CXX object CMakeFiles/leveldb.dir/db/repair.cc.o
+[4/12] Building CXX object CMakeFiles/leveldb.dir/db/table_cache.cc.o
+[5/12] Building CXX object CMakeFiles/leveldb.dir/db/version_set.cc.o
+[6/12] Building CXX object CMakeFiles/leveldb.dir/util/env_posix.cc.o
+[7/12] Linking CXX static library libleveldb.a
+[8/12] Linking CXX executable fault_injection_test
+[9/12] Linking CXX executable recovery_test
+[10/12] Linking CXX executable db_test
+[11/12] Linking CXX executable table_test
+[12/12] Linking CXX executable env_posix_test
+Internal ctest changing into directory: /workspace/work/ldb-base
+Test project /workspace/work/ldb-base
+    Start  2: fault_injection_test
+1/5 Test  #2: fault_injection_test .............   Passed    0.74 sec
+    Start 11: db_test
+2/5 Test #11: db_test ..........................   Passed   55.02 sec
+    Start 15: recovery_test
+3/5 Test #15: recovery_test ....................   Passed    0.05 sec
+    Start 22: table_test
+4/5 Test #22: table_test .......................   Passed    0.69 sec
+    Start 30: env_posix_test
+5/5 Test #30: env_posix_test ...................   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  56.55 sec

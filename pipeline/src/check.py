@@ -57,7 +57,15 @@ def inventory(rows):
     plan('join','latest point pipeline12defer')
     plan('workers2','latest point pipeline12')
     plan('confirm','pipeline12defer point latest')
-    # SCHEDULE
+    plan('pressure','latest point pipeline12defer',blocks=36)
+    plan('alternatives','tighttail pipeline12 widetail',blocks=36)
+    plan('flipped','pipeline12defer point latest',blocks=36)
+    plan('warm','latest pipeline12defer point',condition='warm')
+    plan('sparse','latest tighttail point widetail pipeline12defer','lookup')
+    plan('again','pipeline12defer widetail point tighttail latest','lookup')
+    plan('full','latest point pipeline12defer','scan')
+    plan('tailscan','tighttail widetail','scan')
+    plan('backward','pipeline12defer point latest','scan')
     names=[r['id'] for r in rows]
     assert names==expect,(set(expect)-set(names),set(names)-set(expect))
     assert not list(res.glob('*/*/state.json')) and not list(res.glob('*/*/check.json'))
@@ -65,6 +73,14 @@ def inventory(rows):
         import datetime
         start=lambda r:datetime.datetime.fromisoformat(r['utc'])
         assert (start(b)-start(a)).total_seconds()>=a['wall_s']
+
+    manifest=project.parent/'results/steady-fixture.json'
+    files=read(manifest)
+    for when in ('before','after'):
+        report=res/f'fixture-{when}.log'
+        assert report.read_text().split()==[sha(manifest),str(len(files)),'files',str(sum(m['bytes'] for m in files.values())),'bytes']
+    assert (res/'fixture-before.log').read_bytes()==(res/'fixture-after.log').read_bytes()
+    print(len(names),'runs in recorded order. Verified fixture digest, file count and lengths.')
 
 role_rows=[]
 def roles(d,r):
@@ -97,6 +113,14 @@ def focused():
             assert line==f'PASS {arm}, {size} rows, point-open 1, data 3, hint failures 4, scan 0, verified CRCs'
     threshold=(tests/'pipeline12defer-threshold.log').read_text().splitlines()
     assert len(threshold)==10 and all(s.startswith('PASS defer size=') and '8 readers and correct data' in s for s in threshold)
+    for arm in ('pipeline12','pipeline12defer'):
+        assert '850 test cases out of 850 passed' in (tests/(arm+'-unit.log')).read_text()
+        for typ,n in [('functional',10),('extra',8)]:
+            f=(tests/f'{arm}-{typ}.log').read_text()
+            assert f.count('✓ Passed')==n+1 and 'ALL' in f and '✖' not in f
+        log=(tests/(arm+'-leveldb.log')).read_text()
+        assert '100% tests passed, 0 tests failed out of 5' in log
+        assert all(x in log for x in ('fault_injection_test','db_test','env_posix_test','recovery_test','table_test'))
     grid=records(res/'ranges.csv')
     assert len(grid)==468
     assert all(float(x['GB'])>=float(x['tail_GB']) and int(x['missing_runs'])>0 for x in grid)

@@ -1,6 +1,6 @@
 # What the experiments change
 
-All four branches fork the precise reference [at the PR 70 import](../../pointcost/docs/method.md). They do not stack on the previous delayed experiment or on each other. The only component under investigation is read-ahead. No write or disk I/O project is incorporated.
+The five new branches fork the precise reference [at the PR 70 import](../../pointcost/docs/method.md). One combines the earlier delayed policy with overlap. The remaining branches change one mechanism each. The only component under investigation is read-ahead. No write or disk I/O project is incorporated.
 
 ## Overlap inside one prevout worker
 
@@ -29,3 +29,7 @@ The [focused test](../src/tail_test.cc) checks the pre-open location and size, s
 [The simulator](../src/ranges.cc) uses the earlier 721,525 recorded file, offset and length triples from the same mainnet interval. It starts each file with the last N pages resident, counts each maximal missing span and retains all pages. It counts the bytes of the initial tail but omits its requests. It also evaluates pairs of pages and an optional one-time prefix at different lookup thresholds. The model assumes a common tail size in pages, clipped for short files. The native large tail instead uses a fractional cap and both native policies include page-alignment effects. The model omits failures, overlapping calls, eviction, kernel merging, splitting and non-table reads. See [all 468 output rows](../results/ranges.csv). The two horizons are the first 36 blocks of this trace and all 288. The short model does not simulate memory pressure.
 
 The results on these blocks are in-sample. The replay checks timing and storage behavior on the identical substrate used to select parameters. Independent hardware and chainstate layouts are needed to assess generality.
+
+## Follow-up after the first pair
+
+The twelve-input window reduced kernel CPU in both cold orders, while the number of storage requests remained very similar. The [combined patch](../patches/pipeline12defer.patch) applies the [previous delayed widening rule](../../pointcost/patches/defer.patch) to this window. A relaxed per-mapping counter widens a single point hint, on lookup 512, to at least one eighth of the file capped at 3 MiB. Larger actual data blocks keep their full length. Alignment and clipping follow the point implementation. The trigger counts attempts, including hot lookups. It is neither an eviction detector nor a general measure of memory pressure. This follow-up is still entirely within the read-ahead project. Reopening the table resets the count. The [focused threshold test](../../pointcost/src/test.cc) rechecks clipping, eight readers, reopening and failed hints on the combined archive.
