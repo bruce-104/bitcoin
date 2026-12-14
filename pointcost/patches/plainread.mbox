@@ -1,0 +1,25 @@
+From d847b1bbc932386fa680c70446cf69a553d68676 Mon Sep 17 00:00:00 2001
+From: Read-ahead lab <lab@localhost>
+Date: Mon, 14 Dec 2026 19:29:26 +0000
+Subject: [PATCH] leveldb: compare the ordinary positional reader on Linux
+
+---
+ src/leveldb/util/env_posix.cc | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/leveldb/util/env_posix.cc b/src/leveldb/util/env_posix.cc
+index 5d12ea1..cc6d070 100644
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -46,7 +46,11 @@ int g_open_read_only_file_limit = -1;
+ constexpr const int kDefaultMmapLimit = (sizeof(void*) >= 8) ? 1000 : 0;
+ 
+ // Can be set using EnvPosixTestHelper::SetReadOnlyMMapLimit().
++#if defined(__linux__)
++int g_mmap_limit = 0;
++#else
+ int g_mmap_limit = kDefaultMmapLimit;
++#endif
+ 
+ // Common flags defined for all posix open operations
+ #if HAVE_O_CLOEXEC

@@ -1,0 +1,31 @@
+From cef6bf7bed04378b2aee588d34c473ffaf21b540 Mon Sep 17 00:00:00 2001
+From: Read-ahead lab <lab@localhost>
+Date: Mon, 14 Dec 2026 19:29:23 +0000
+Subject: [PATCH] leveldb: round mapped point hints out to two-page boundaries
+
+---
+ src/leveldb/util/env_posix.cc | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/src/leveldb/util/env_posix.cc b/src/leveldb/util/env_posix.cc
+index 10c54fe..7ec1fee 100644
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -252,11 +252,13 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+     static const size_t page_size =
+         static_cast<size_t>(::sysconf(_SC_PAGESIZE));
+     const size_t off = static_cast<size_t>(offset);
+-    const size_t start = off - off % page_size;
++    const size_t unit = 2 * page_size;
++    const size_t start = off - off % unit;
+     const size_t end = off + std::min(n, length_ - off);
+-    // The kernel reads these pages and nothing around them. The page fault
+-    // that follows finds them in the page cache, so it reads nothing more.
+-    ::posix_madvise(mmap_base_ + start, end - start, POSIX_MADV_WILLNEED);
++    const size_t extra = (unit - end % unit) % unit;
++    const size_t stop = end + std::min(extra, length_ - end);
++    // One aligned extent for neighbours that share these pages.
++    ::posix_madvise(mmap_base_ + start, stop - start, POSIX_MADV_WILLNEED);
+   }
+ #endif
+ 

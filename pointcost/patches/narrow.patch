@@ -1,0 +1,15 @@
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -253,9 +253,9 @@
+         static_cast<size_t>(::sysconf(_SC_PAGESIZE));
+     const size_t off = static_cast<size_t>(offset);
+     const size_t start = off - off % page_size;
+-    const size_t end = off + std::min(n, length_ - off);
+-    // The kernel reads these pages and nothing around them. The page fault
+-    // that follows finds them in the page cache, so it reads nothing more.
++    const size_t end = std::max(off + std::min(n, length_ - off),
++                                start + std::min(3 * page_size, length_ - start));
++    // Allow a small amount of spatial locality with a bounded hint.
+     ::posix_madvise(mmap_base_ + start, end - start, POSIX_MADV_WILLNEED);
+   }
+ #endif

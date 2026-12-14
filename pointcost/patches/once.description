@@ -1,0 +1,1 @@
+leveldb: bound one wider read to the first point access per mapping

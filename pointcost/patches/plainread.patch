@@ -1,0 +1,14 @@
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -46,7 +46,11 @@
+ constexpr const int kDefaultMmapLimit = (sizeof(void*) >= 8) ? 1000 : 0;
+ 
+ // Can be set using EnvPosixTestHelper::SetReadOnlyMMapLimit().
++#if defined(__linux__)
++int g_mmap_limit = 0;
++#else
+ int g_mmap_limit = kDefaultMmapLimit;
++#endif
+ 
+ // Common flags defined for all posix open operations
+ #if HAVE_O_CLOEXEC
