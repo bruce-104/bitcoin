@@ -33,6 +33,20 @@ GB is decimal. The process counter is Linux read_bytes for bitcoind. The separat
 * **Point lookups.** With 16,384 genuine previously unspent outputs, a cold batch of RPC queries fell from 6.87 to 4.63 s with point prefetch. The experimental additional metadata hints further reduced reads to 0.45 GB in this test. Those extra hints increased CPU and elapsed time over the smaller patch during block validation. [Lookup details](docs/lookup.md) separate batched RPC cost from native DB latency.
 * **Sequential access.** The point-only patch took 3.41% and 3.25% longer than stock to hash the full mainnet UTXO set in opposite orders. Both missed the 2% threshold. Whole-mapping random advice slowed the synthetic cold scan by about 18.5×. Ordinary pread already limited reads for the sparse synthetic trace. Advice on the file descriptor had little effect on mapped sparse reads. The [Linux controls](docs/mechanisms.md) are synthetic. Full 165.7-million-coin scans are separately identified by mode in [the read-only results](results/readonly.csv).
 
+## Findings against the research targets
+
+| Target | Outcome on this host |
+|---|---|
+| 50% fewer physical storage reads | Unknown. The initial cold 288-block pairs cut process reads 55.4–56.9%. No physical device counters were available. |
+| 20% faster IBD | Unestablished. The short pressure win did not extend to ordinary 288-block timing. The replays exclude network download and earlier history. |
+| Less than 5% extra memory | Missed for peak RSS under pressure. Median anonymous memory at the endpoint rose by 0.3%. Ordinary cold peak RSS fell substantially. |
+| Less than 5% extra CPU | Missed in all six primary cold sustained comparisons. CPU improved substantially in the pressure condition. |
+| Less than 2% scan regression | Missed in both orders. The full-scan median rose from 84.59 to 87.40 s. |
+| Matching validation outcomes | 62 of 62 restarted replay databases matched the expected endpoint. Five scans matched the starting commitment. Eight query runs agreed. |
+| Format and consensus unchanged | No changes to consensus, serialization, writes, sync or recovery code in the retained diff. |
+
+The native branch passed 850 Core unit cases, 18 functional test variants and five LevelDB suites, including interrupted writes and recovery. [Test details](docs/tests.md) include the exact UTXO hashes, retries, coverage limits and the 25 node restarts and 15 further crashes during recovery. The offline audit checks 180 additional synthetic file trials separately.
+
 ## What is in the local branch
 
 Both the requested SHA and master at the start of production work resolved to `65800c81b1aa85d1e5f4b0a9d515891d38cc1d15`. The Bitcoin checkout has an unchanged master and local branch `research/leveldb-readahead` at `e629b12820bcf8a4820773abc65c5c0b062c6fb8`. The independent lab has its own local Git history. Nothing was pushed, published, submitted or commented on. The other optimisation projects were not accessed or combined.

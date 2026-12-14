@@ -2,7 +2,14 @@
 
 ## Provenance
 
-The user supplied an earlier result of 322.93 s and approximately 498.43 GB guest reads for default Core, 35.97 s and 1.34 GB for a preload experiment, and a second modified time of 37.57 s. These are historical observations only. Their denominators included staging or unrelated I/O, and the single original control does not establish variance. The earlier five 288-block comparisons all used advice. None was used as a baseline here.
+| Earlier 36-block results provided by the user | Time s | Approximate guest GB |
+|---|---:|---:|
+| Original master | 322.93 | 498.43 |
+| Earlier preload experiment | 35.97 | 1.34 |
+| Earlier preload repeat | 37.57 | Unavailable |
+| Reported first-run reduction | 286.96 s (88.86%) | 497.09 GB (99.73%) |
+
+These are historical observations only. Their denominators included staging or unrelated I/O, and the single original control does not establish variance. The earlier five 288-block comparisons all used advice. None was used as a baseline here.
 
 The repeated personal Library URL resolved to an HTML page in this environment. The archive was absent from the available files. The prior restart8 README, advice.py, meter.c, mainnet.py, offline audit and original databases were unavailable. The implementation, audit and mainnet fixture in this repository are an independent reconstruction. They reproduce the described policy and inputs at the same Core commit. Differences from the earlier implementation, OS, table layout or instrumentation remain possible.
 

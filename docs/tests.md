@@ -10,7 +10,7 @@ The offline audit checks 35 completed 36-block replays and 27 completed 288-bloc
 | 965036 | 165,732,866 | `00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7` | `e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3` |
 | 965288 | 165,542,149 | `00000000000000000000091aa1717781c678617341250404a59a280fa168bc27` | `38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907` |
 
-Five isolated full-set scans reproduced the starting commitment. Eight batches of read-only workload trials returned the same set of answers for 16,384 genuine prevouts. After all measurements, a SHA-256 rehash of every one of the 360 files in the settled manifest matched the initial fixture, 11,774,103,093 bytes in aggregate.
+Five isolated full-set scans reproduced the starting commitment. Eight read-only lookup runs returned the same set of answers for 16,384 genuine prevouts. After all measurements, a SHA-256 rehash of every one of the 360 files in the settled manifest matched the initial fixture, 11,774,103,093 bytes in aggregate.
 
 ## Upstream coverage
 
@@ -24,6 +24,9 @@ The baseline is an untouched master build. The point-only column refers to the r
 | feature_assumeutxo, feature_reindex, feature_utxo_set_hash, feature_utxo_abort_on_error, rpc_blockchain on two transports, rpc_dumptxoutset, rpc_scantxoutset | 8/8 after retry | 8/8 | base-functional.log, retry-base.log, prefetch-functional.log |
 | rpc_invalidateblock | No separate run | Passed | prefetch-functional.log |
 | feature_assumevalid, feature_reindex_init, feature_reindex_readonly, mempool_reorg, p2p_ibd_stalling on two transports, p2p_ibd_txrelay, p2p_ping_ibd | No separate run | 8/8 | prefetch-extra.log |
+| feature_dbcrash, 40 rounds | Passed, 1,038 s | Passed, 638 s | base-functional.log, prefetch-dbcrash.log, prefetch-dbcrash-progress.log |
+
+The point-only build passed 850 unit cases, five standalone LevelDB suites and 18 Core functional variants, including the separate crash test. The unmodified crash test ran four nodes. Three nodes had 4, 8 and 16 MiB caches and deliberately interrupted writes. The reference node used normal writes. The native run recorded 17, 6 and 2 restarts respectively, 15 crashes during recovery and three block invalidations. The test compared full UTXO hashes with the reference and finished successfully. Its PRNG seed was 4712510583798965244. The saved progress log contains selected test framework messages. There is no timing comparison between regression suites because the test seeds and concurrent work differed.
 
 The baseline first ran a focused set of 91 unit cases. An early full pass reported a warning before the optional script validation assets were present. The final full pass used the checked QA file and passed all cases without that warning. The first baseline functional run skipped feature_utxo_abort_on_error for lack of plyvel. The separate retry with plyvel passed. Do not count a retry as an additional case.
 

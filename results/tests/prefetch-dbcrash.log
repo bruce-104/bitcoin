@@ -1,0 +1,11 @@
+Temporary test directory at /workspace/work/tmp/test_runner_₿_🏃_20261214_172539
+1/1 - feature_dbcrash.py passed, Duration: 638 s
+Remaining jobs: [feature_dbcrash.py]
+
+TEST               | STATUS    | DURATION
+
+feature_dbcrash.py | ✓ Passed  | 638 s
+
+ALL                | ✓ Passed  | 638 s (accumulated) 
+Runtime: 638 s
+
