@@ -175,7 +175,7 @@ def main():
     arg.add_argument('--tag',required=True)
     arg.add_argument('--data',type=Path,default=Path('data').resolve())
     arg.add_argument('--dest',type=Path,default=Path('lab/results/trials'))
-    arg.add_argument('--upstream',type=Path,default=Path('build/bin/bitcoind'))
+    arg.add_argument('--upstream',type=Path,default=Path('stock/bin/bitcoind') if Path('stock/bin/bitcoind').exists() else Path('build/bin/bitcoind'))
     arg.add_argument('--meter',type=Path,default=Path('instruments/bitcoind-meter'))
     arg.add_argument('--native',type=Path)
     arg.add_argument('--blocks',type=int,default=36)

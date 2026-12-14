@@ -4,15 +4,34 @@ from pathlib import Path
 import csv, json, hashlib, gzip, re, statistics as st
 from node import BASE, UTXO
 
+if not __debug__:raise RuntimeError('Use Python without -O for all lab checks.')
 root=Path(__file__).resolve().parent.parent
 res=root/'results'
 def read(f): return json.loads(f.read_text())
 def hashfile(f): return hashlib.sha256(f.read_bytes()).hexdigest()
+def binaries():
+    expected={}
+    for f in [res/'binaries.sha256',*res.glob('native*.sha256')]:
+        for line in f.read_text().splitlines():
+            digest,path=line.split()
+            if path=='instruments/bitcoind-meter':
+                for k in ('meter','random','sequential'):expected[k]=digest
+            elif path.endswith('/bin/bitcoind'):
+                k='stock' if path.startswith('build/') else path.split('/')[0]
+                if k in expected:assert expected[k]==digest
+                expected[k]=digest
+    return expected
 def check(p):
-    def need(condition): 
+    def need(condition):
         if not condition:raise ValueError(str(p))
     d=read(p)
     need(d['id']==p.parent.name)
+    need(d['binary_sha256']==binaries()[d['arm']])
+    need(d['start_states']['chainstates'][-1]['blocks']==965000)
+    need(all(y>x for x,y in zip([0]+d['elapsed_per_block'],d['elapsed_per_block'])))
+    need(d['delta']['cg_oom_kill']==0)
+    need(abs(d['delta']['cpu_s']-d['delta']['user_s']-d['delta']['system_s'])<.0001)
+    need(d['tip']['chain']=='main' and d['tip']['headers']==966143)
     need(d['fixture_sha256']==hashfile(res/'steady-fixture.json'))
     need(d['prelaunch']['pages']==d['pre']['pages']==d['post']['pages'])
     need(d['prelaunch']['fraction']<.0001 if d['condition']=='cold' else d['prelaunch']['fraction']>.99)
@@ -68,10 +87,38 @@ def check(p):
 
 def table(rows,file):
     with file.open('w',newline='') as f:
-        w=csv.DictWriter(f,list(dict.fromkeys(k for r in rows for k in r)))
+        w=csv.DictWriter(f,list(dict.fromkeys(k for r in rows for k in r)),lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
+def readonly():
+    rows=[]
+    answers=set()
+    for p in sorted((res/'readonly').glob('*')):
+        d=read(p/'result.json')
+        assert d['id']==p.name and d['binary_sha256']==binaries()[d['arm']]
+        assert hashfile(res/'steady-fixture.json')==d['fixture_sha256']
+        assert abs(d['prelaunch']['fraction']-int(d['condition']=='warm'))<.0001
+        with gzip.open(p/'debug.log.gz','rt') as f:assert 'Shutdown done' in f.read()
+        if d['mode']=='lookup':
+            answers.add((d['query_sha256'],d['answer_sha256']))
+            assert len(d['batches_s'])==128 and d['ops']==16384
+        else:
+            u=d['utxo']
+            assert u['hash_serialized_3']==UTXO and u['bestblock']==BASE and u['txouts']==165734792 and u['height']==965000
+        row={k:d[k] for k in ['id','mode','condition','arm','wall_s','startup_s','stop_s','utc','binary_sha256']}
+        row.update(d['delta'])
+        row.update(peak_MiB=d['after']['VmHWM_KiB']/1024,pre=d['pre']['fraction'],post=d['post']['fraction'])
+        if d['mode']=='lookup':
+            row.update(ops=d['ops'],amortized_us=d['wall_s']*1e6/d['ops'],median_batch_ms=st.median(d['batches_s'])*1e3,
+                       p95_batch_ms=sorted(d['batches_s'])[121]*1e3,answer_sha256=d['answer_sha256'])
+        else:row.update(hash_serialized_3=d['utxo']['hash_serialized_3'])
+        rows.append(row)
+    assert len(answers)<=1
+    if rows:
+        table(rows,res/'readonly.csv')
+        print(len(rows),'dedicated read-only runs checked')
 def main():
+    readonly()
     assert read(res/'load.json')['coins_loaded']==165734792
     assert read(res/'load.json')['tip_hash']==BASE
     with gzip.open(res/'base-debug.log.gz','rt') as f: assert 'successfully activated snapshot '+BASE in f.read()
@@ -90,6 +137,8 @@ def main():
         rows.append(row)
     for n,s in hashes.items():
         if len(s)!=1:raise ValueError(f'UTXO disagreement, {n} blocks')
+        ref=res/f'result-{n}.json'
+        if ref.exists():assert tuple(read(ref)[k] for k in ('bestblock','txouts','hash_serialized_3','total_amount'))==next(iter(s))
         print(n, 'blocks:', sum(r['blocks']==n for r in rows), 'checked. End state',next(iter(s)))
     incomplete=[p.parent.name for p in res.glob('trials/*/state.json')]
     print('Excluded, no result:',[p.name for p in (res/'trials').iterdir() if p.is_dir() and not (p/'result.json').exists()])
