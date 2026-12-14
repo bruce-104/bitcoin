@@ -1,0 +1,42 @@
+Mon Dec 14 18:21:10 UTC 2026
+ninja: Entering directory `build'
+[1/6] Generating bitcoin-build-info.h
+qa/script_assets_test.json: OK
+Running 850 test cases...
+Running 850 test cases...
+
+Test module "Bitcoin Core Test Suite" has passed with:
+  850 test cases out of 850 passed
+  27053763 assertions out of 27053763 passed
+
+Remaining jobs: [rpc_blockchain.py --v2transport]
+
+TEST                            | STATUS    | DURATION
+
+feature_assumeutxo.py           | ✓ Passed  | 25 s
+feature_reindex.py              | ✓ Passed  | 7 s
+feature_utxo_abort_on_error.py  | ✓ Passed  | 2 s
+feature_utxo_set_hash.py        | ✓ Passed  | 1 s
+rpc_blockchain.py --v1transport | ✓ Passed  | 11 s
+rpc_blockchain.py --v2transport | ✓ Passed  | 11 s
+rpc_dumptxoutset.py             | ✓ Passed  | 1 s
+rpc_invalidateblock.py          | ✓ Passed  | 1 s
+rpc_scantxoutset.py             | ✓ Passed  | 8 s
+
+ALL                             | ✓ Passed  | 67 s (accumulated) 
+Runtime: 36 s
+
+    Start 15: recovery_test
+3/5 Test #15: recovery_test ....................   Passed    0.04 sec
+    Start 22: table_test
+4/5 Test #22: table_test .......................   Passed    0.70 sec
+    Start 30: env_posix_test
+5/5 Test #30: env_posix_test ...................   Passed    0.05 sec
+
+80% tests passed, 1 tests failed out of 5
+
+Total Test time (real) =   8.42 sec
+
+The following tests FAILED:
+	 11 - db_test (Failed)
+Errors while running CTest
