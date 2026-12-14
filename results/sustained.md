@@ -7,6 +7,8 @@ Each row compares two independent 288-block replays from the same closed fixture
 | 64 | cold | stock → prefetch | 63.68 | 64.02 | -0.33 | -0.5% | 11.361 → 5.063 | +55.4% | -9.0% | +49.6% |
 | 64 | cold | stock → random | 63.68 | 77.75 | -14.07 | -22.1% | 11.361 → 4.404 | +61.2% | -27.2% | +55.6% |
 | 64 | warm | prefetch → stock | 56.41 | 54.45 | +1.96 | +3.5% | 0.001 → 0.000 | low I/O | +0.3% | +0.3% |
+| 256 | cold | prefetch → stock | 58.80 | 61.87 | -3.07 | -5.2% | 11.649 → 5.024 | +56.9% | -11.7% | +49.8% |
+| 512 | warm | stock → prefetch | 58.40 | 60.30 | -1.90 | -3.2% | 0.000 → 0.000 | low I/O | -7.2% | +0.0% |
 | default | cold | stock → prefetch | 55.67 | 64.69 | -9.02 | -16.2% | 11.361 → 5.027 | +55.8% | -21.5% | +50.7% |
 
 ## Earlier versus later blocks
@@ -16,4 +18,6 @@ Each row compares two independent 288-block replays from the same closed fixture
 | sustained | 64 | cold | prefetch | 11.60 → 9.10 | 52.08 → 54.92 | 3 → 3 | 4 → 4 |
 | sustained | 64 | cold | random | 11.60 → 13.18 | 52.08 → 64.57 | 3 → 3 | 4 → 4 |
 | grid64warm | 64 | warm | prefetch | 6.44 → 6.23 | 49.97 → 48.22 | 3 → 3 | 4 → 4 |
+| grid256cold | 256 | cold | prefetch | 9.90 → 8.99 | 48.90 → 52.88 | 0 → 0 | 0 → 0 |
+| grid512warm | 512 | warm | prefetch | 7.31 → 9.40 | 51.08 → 50.90 | 0 → 0 | 0 → 0 |
 | griddefaultcold | default | cold | prefetch | 9.79 → 9.50 | 45.88 → 55.19 | 0 → 0 | 0 → 0 |
