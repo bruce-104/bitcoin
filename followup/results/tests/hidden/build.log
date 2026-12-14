@@ -1,0 +1,120 @@
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for crc32c_value in crc32c
+-- Looking for crc32c_value in crc32c - not found
+-- Looking for snappy_compress in snappy
+-- Looking for snappy_compress in snappy - not found
+-- Looking for malloc in tcmalloc
+-- Looking for malloc in tcmalloc - not found
+-- Looking for fdatasync
+-- Looking for fdatasync - found
+-- Looking for F_FULLFSYNC
+-- Looking for F_FULLFSYNC - not found
+-- Looking for O_CLOEXEC
+-- Looking for O_CLOEXEC - found
+-- Performing Test HAVE_CLANG_THREAD_SAFETY
+-- Performing Test HAVE_CLANG_THREAD_SAFETY - Failed
+-- Performing Test HAVE_CXX17_HAS_INCLUDE
+-- Performing Test HAVE_CXX17_HAS_INCLUDE - Success
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (1.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/work/db-probe/build
+ninja: Entering directory `db-probe/build'
+[1/43] Building CXX object CMakeFiles/leveldb.dir/db/c.cc.o
+[2/43] Building CXX object CMakeFiles/leveldb.dir/db/builder.cc.o
+[3/43] Building CXX object CMakeFiles/leveldb.dir/db/dbformat.cc.o
+[4/43] Building CXX object CMakeFiles/leveldb.dir/db/db_impl.cc.o
+[5/43] Building CXX object CMakeFiles/leveldb.dir/db/db_iter.cc.o
+[6/43] Building CXX object CMakeFiles/leveldb.dir/db/dumpfile.cc.o
+[7/43] Building CXX object CMakeFiles/leveldb.dir/db/filename.cc.o
+[8/43] Building CXX object CMakeFiles/leveldb.dir/db/memtable.cc.o
+[9/43] Building CXX object CMakeFiles/leveldb.dir/db/log_writer.cc.o
+[10/43] Building CXX object CMakeFiles/leveldb.dir/db/log_reader.cc.o
+[11/43] Building CXX object CMakeFiles/leveldb.dir/db/table_cache.cc.o
+[12/43] Building CXX object CMakeFiles/leveldb.dir/db/version_edit.cc.o
+[13/43] Building CXX object CMakeFiles/leveldb.dir/db/repair.cc.o
+[14/43] Building CXX object CMakeFiles/leveldb.dir/db/write_batch.cc.o
+[15/43] Building CXX object CMakeFiles/leveldb.dir/table/block.cc.o
+[16/43] Building CXX object CMakeFiles/leveldb.dir/db/version_set.cc.o
+[17/43] Building CXX object CMakeFiles/leveldb.dir/table/filter_block.cc.o
+[18/43] Building CXX object CMakeFiles/leveldb.dir/table/block_builder.cc.o
+[19/43] Building CXX object CMakeFiles/leveldb.dir/table/format.cc.o
+[20/43] Building CXX object CMakeFiles/leveldb.dir/table/iterator.cc.o
+[21/43] Building CXX object CMakeFiles/leveldb.dir/table/merger.cc.o
+[22/43] Building CXX object CMakeFiles/leveldb.dir/table/table_builder.cc.o
+[23/43] Building CXX object CMakeFiles/leveldb.dir/util/arena.cc.o
+[24/43] Building CXX object CMakeFiles/leveldb.dir/util/bloom.cc.o
+[25/43] Building CXX object CMakeFiles/leveldb.dir/table/table.cc.o
+[26/43] Building CXX object CMakeFiles/leveldb.dir/table/two_level_iterator.cc.o
+[27/43] Building CXX object CMakeFiles/leveldb.dir/util/cache.cc.o
+[28/43] Building CXX object CMakeFiles/leveldb.dir/util/comparator.cc.o
+[29/43] Building CXX object CMakeFiles/leveldb.dir/util/coding.cc.o
+[30/43] Building CXX object CMakeFiles/leveldb.dir/util/filter_policy.cc.o
+[31/43] Building CXX object CMakeFiles/leveldb.dir/util/crc32c.cc.o
+[32/43] Building CXX object CMakeFiles/leveldb.dir/util/env.cc.o
+[33/43] Building CXX object CMakeFiles/leveldb.dir/util/options.cc.o
+[34/43] Building CXX object CMakeFiles/leveldb.dir/util/hash.cc.o
+[35/43] Building CXX object CMakeFiles/leveldb.dir/util/logging.cc.o
+[36/43] Building CXX object CMakeFiles/leveldb.dir/util/status.cc.o
+[37/43] Building CXX object CMakeFiles/db_test.dir/util/testharness.cc.o
+[38/43] Building CXX object CMakeFiles/leveldb.dir/util/env_posix.cc.o
+[39/43] Building CXX object CMakeFiles/db_test.dir/util/testutil.cc.o
+[40/43] Building CXX object CMakeFiles/leveldb.dir/helpers/memenv/memenv.cc.o
+[41/43] Linking CXX static library libleveldb.a
+[42/43] Building CXX object CMakeFiles/db_test.dir/db/db_test.cc.o
+[43/43] Linking CXX executable db_test
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/work/db-probe/build
+ninja: Entering directory `db-probe/build'
+[1/25] Building CXX object CMakeFiles/leveldb.dir/db/c.cc.o
+[2/25] Building CXX object CMakeFiles/leveldb.dir/db/builder.cc.o
+[3/25] Building CXX object CMakeFiles/leveldb.dir/db/db_iter.cc.o
+[4/25] Building CXX object CMakeFiles/leveldb.dir/db/dumpfile.cc.o
+[5/25] Building CXX object CMakeFiles/leveldb.dir/db/filename.cc.o
+[6/25] Building CXX object CMakeFiles/leveldb.dir/db/log_reader.cc.o
+[7/25] Building CXX object CMakeFiles/leveldb.dir/db/db_impl.cc.o
+[8/25] Building CXX object CMakeFiles/leveldb.dir/db/log_writer.cc.o
+[9/25] Building CXX object CMakeFiles/leveldb.dir/db/memtable.cc.o
+[10/25] Building CXX object CMakeFiles/leveldb.dir/db/table_cache.cc.o
+[11/25] Building CXX object CMakeFiles/leveldb.dir/db/repair.cc.o
+[12/25] Building CXX object CMakeFiles/leveldb.dir/table/format.cc.o
+[13/25] Building CXX object CMakeFiles/leveldb.dir/table/table.cc.o
+[14/25] Building CXX object CMakeFiles/leveldb.dir/table/table_builder.cc.o
+[15/25] Building CXX object CMakeFiles/leveldb.dir/db/version_set.cc.o
+[16/25] Building CXX object CMakeFiles/leveldb.dir/util/env.cc.o
+[17/25] Building CXX object CMakeFiles/leveldb.dir/util/options.cc.o
+[18/25] Building CXX object CMakeFiles/leveldb.dir/util/logging.cc.o
+[19/25] Building CXX object CMakeFiles/db_test.dir/util/testharness.cc.o
+[20/25] Building CXX object CMakeFiles/leveldb.dir/helpers/memenv/memenv.cc.o
+[21/25] Building CXX object CMakeFiles/db_test.dir/util/testutil.cc.o
+[22/25] Building CXX object CMakeFiles/leveldb.dir/util/env_posix.cc.o
+[23/25] Linking CXX static library libleveldb.a
+[24/25] Building CXX object CMakeFiles/db_test.dir/db/db_test.cc.o
+[25/25] Linking CXX executable db_test
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/work/db-probe/build
+ninja: Entering directory `db-probe/build'
+[1/3] Building CXX object CMakeFiles/leveldb.dir/util/env_posix.cc.o
+[2/3] Linking CXX static library libleveldb.a
+[3/3] Linking CXX executable db_test
+6e25fe364fa9d98fb184cb6298ef6685973152f69f3519d0506b40034afffeea  db-probe/guard/bin/db_test
+04b61061abe8ecd4624c405337ec1c8ad13ec68d8235795049a12f645727fe2f  db-probe/latest/bin/db_test
+cdbcd13181878bb0fc53903f52860c39e22e0031c3a139e1472a5fddac0ab581  db-probe/point/bin/db_test
+39d1f6a2920e9b9196cb7d7abd5421d26352fa50950bc08be5e6eb503bfbb95d  db-probe/resident/bin/db_test

@@ -6,13 +6,14 @@ from replay import sha
 out=Path('lab/followup/results/tests/hidden')
 out.mkdir(exist_ok=True)
 order=['latest','point','guard','resident']
+if len(sys.argv)>3:order=sys.argv[3:]
 binaries={k:Path('db-probe')/k/'bin/db_test' for k in order}
 hashes={k:sha(v) for k,v in binaries.items()}
 repeat=int(sys.argv[1])
 tag=sys.argv[2]
 rows=[]
 for i in range(repeat):
-    for n in order[i%4:]+order[:i%4]:
+    for n in order[i%len(order):]+order[:i%len(order)]:
         with tempfile.TemporaryDirectory(dir='tmp') as tmp:
             d=Path(tmp).resolve()
             exe=binaries[n]
