@@ -1,0 +1,23 @@
+From cbedcf114f456f5c0e027ca0213b5399339688c1 Mon Sep 17 00:00:00 2001
+From: Read-ahead lab <lab@localhost>
+Date: Mon, 14 Dec 2026 22:47:36 +0000
+Subject: [PATCH] research: let each worker claim up to 48 inputs, staging at
+ most 16 disk reads
+
+---
+ src/coins.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/coins.cpp b/src/coins.cpp
+index 7e7357d..520a47c 100644
+--- a/src/coins.cpp
++++ b/src/coins.cpp
+@@ -391,7 +391,7 @@ void CCoinsViewCache::SanityCheck() const
+ bool CoinsViewOverlay::ProcessInput() noexcept
+ {
+ #if defined(__linux__)
+-    constexpr uint32_t WIDTH{12};
++    constexpr uint32_t WIDTH{48};
+ #else
+     constexpr uint32_t WIDTH{1};
+ #endif

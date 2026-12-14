@@ -1,0 +1,13 @@
+diff --git a/src/leveldb/db/db_impl.cc b/src/leveldb/db/db_impl.cc
+index c3626b2..9fe6cdb 100644
+--- a/src/leveldb/db/db_impl.cc
++++ b/src/leveldb/db/db_impl.cc
+@@ -1193,7 +1193,7 @@ void DBImpl::GetMany(const ReadOptions& options, ReadRequest* requests,
+       }
+       slot.on_disk = true;
+       req.status = current->Get(options, key, &req.value, &slot.stats,
+-                                &slot.pending);
++                                nullptr);
+     }
+     for (size_t i = 0; i < n; ++i) {
+       auto& slot = slots[i];

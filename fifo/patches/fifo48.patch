@@ -1,0 +1,13 @@
+diff --git a/src/coins.cpp b/src/coins.cpp
+index 7e7357d..520a47c 100644
+--- a/src/coins.cpp
++++ b/src/coins.cpp
+@@ -391,7 +391,7 @@ void CCoinsViewCache::SanityCheck() const
+ bool CoinsViewOverlay::ProcessInput() noexcept
+ {
+ #if defined(__linux__)
+-    constexpr uint32_t WIDTH{12};
++    constexpr uint32_t WIDTH{48};
+ #else
+     constexpr uint32_t WIDTH{1};
+ #endif

@@ -1,0 +1,109 @@
+Switched to a new branch 'research/fifoserial'
+[research/fifoserial 87233b7] control: retain grouped coins and a shared snapshot with serial data reads
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+87233b79f0bbc6c2f02cb84b7f99d6fd445ea854
+46	0	src/coins.cpp
+20	27	src/coins.h
+24	0	src/dbwrapper.cpp
+8	0	src/dbwrapper.h
+61	0	src/leveldb/db/db_impl.cc
+1	0	src/leveldb/db/db_impl.h
+48	3	src/leveldb/db/db_test.cc
+23	0	src/leveldb/db/table_cache.cc
+9	0	src/leveldb/db/table_cache.h
+40	6	src/leveldb/db/version_set.cc
+9	1	src/leveldb/db/version_set.h
+17	0	src/leveldb/include/leveldb/db.h
+7	0	src/leveldb/include/leveldb/env.h
+6	0	src/leveldb/include/leveldb/table.h
+31	23	src/leveldb/table/table.cc
+17	0	src/leveldb/util/env_posix.cc
+27	0	src/leveldb/util/env_posix_test.cc
+55	0	src/test/coinsviewoverlay_tests.cpp
+31	0	src/txdb.cpp
+1	0	src/txdb.h
+ninja: Entering directory `build'
+[1/8] Generating bitcoin-build-info.h
+[2/8] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[3/8] Linking CXX static library lib/libbitcoin_clientversion.a
+[4/8] Linking CXX executable bin/bitcoin-cli
+[5/8] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_impl.cc.o
+[6/8] Linking CXX static library src/libleveldb.a
+[7/8] Linking CXX executable bin/bitcoind
+[8/8] Linking CXX executable bin/test_bitcoin
+52761811931e48a4451284b5d4f44ad0073b254fa6330a2ce4e29432567c7b4b  fifoserial/bin/bitcoind
+d41d8d81fc107202cc106d1c4455dabfdcd18f171348781a09f4444a6806c2a4  fifoserial/libleveldb.a
+Switched to a new branch 'research/fifo48'
+[research/fifo48 cbedcf1] research: let each worker claim up to 48 inputs, staging at most 16 disk reads
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+cbedcf114f456f5c0e027ca0213b5399339688c1
+46	0	src/coins.cpp
+20	27	src/coins.h
+24	0	src/dbwrapper.cpp
+8	0	src/dbwrapper.h
+61	0	src/leveldb/db/db_impl.cc
+1	0	src/leveldb/db/db_impl.h
+48	3	src/leveldb/db/db_test.cc
+23	0	src/leveldb/db/table_cache.cc
+9	0	src/leveldb/db/table_cache.h
+40	6	src/leveldb/db/version_set.cc
+9	1	src/leveldb/db/version_set.h
+17	0	src/leveldb/include/leveldb/db.h
+7	0	src/leveldb/include/leveldb/env.h
+6	0	src/leveldb/include/leveldb/table.h
+31	23	src/leveldb/table/table.cc
+17	0	src/leveldb/util/env_posix.cc
+27	0	src/leveldb/util/env_posix_test.cc
+55	0	src/test/coinsviewoverlay_tests.cpp
+31	0	src/txdb.cpp
+1	0	src/txdb.h
+ninja: Entering directory `build'
+[1/10] Generating bitcoin-build-info.h
+[2/10] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[3/10] Linking CXX static library lib/libbitcoin_clientversion.a
+[4/10] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_impl.cc.o
+[5/10] Linking CXX static library src/libleveldb.a
+[6/10] Building CXX object src/CMakeFiles/bitcoin_common.dir/coins.cpp.o
+[7/10] Linking CXX static library lib/libbitcoin_common.a
+[8/10] Linking CXX executable bin/bitcoin-cli
+[9/10] Linking CXX executable bin/bitcoind
+[10/10] Linking CXX executable bin/test_bitcoin
+4257b8254de26d7bb0d4cf8570cfa2ce96619f4ee2edab4056cf2ef081d211bc  fifo48/bin/bitcoind
+6afa0edcca6ceafa5717fda2c8fab1f291efb86cde1cd963897d9fc49a57ccf5  fifo48/libleveldb.a
+Switched to a new branch 'research/fifo12defer'
+[research/fifo12defer 604e2eb] research: apply the previous one-time 512th hint rule to grouped reads
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+604e2ebc4625b95eca717c31a5d911016a55c836
+46	0	src/coins.cpp
+20	27	src/coins.h
+24	0	src/dbwrapper.cpp
+8	0	src/dbwrapper.h
+61	0	src/leveldb/db/db_impl.cc
+1	0	src/leveldb/db/db_impl.h
+48	3	src/leveldb/db/db_test.cc
+23	0	src/leveldb/db/table_cache.cc
+9	0	src/leveldb/db/table_cache.h
+40	6	src/leveldb/db/version_set.cc
+9	1	src/leveldb/db/version_set.h
+17	0	src/leveldb/include/leveldb/db.h
+7	0	src/leveldb/include/leveldb/env.h
+6	0	src/leveldb/include/leveldb/table.h
+31	23	src/leveldb/table/table.cc
+26	0	src/leveldb/util/env_posix.cc
+27	0	src/leveldb/util/env_posix_test.cc
+55	0	src/test/coinsviewoverlay_tests.cpp
+31	0	src/txdb.cpp
+1	0	src/txdb.h
+ninja: Entering directory `build'
+[1/10] Generating bitcoin-build-info.h
+[2/10] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[3/10] Linking CXX static library lib/libbitcoin_clientversion.a
+[4/10] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[5/10] Linking CXX static library src/libleveldb.a
+[6/10] Building CXX object src/CMakeFiles/bitcoin_common.dir/coins.cpp.o
+[7/10] Linking CXX static library lib/libbitcoin_common.a
+[8/10] Linking CXX executable bin/bitcoin-cli
+[9/10] Linking CXX executable bin/bitcoind
+[10/10] Linking CXX executable bin/test_bitcoin
+9097af9712dc0337f815e2b79491a68fd84f1dbd16f04a31d18c37dff2cdcbc9  fifo12defer/bin/bitcoind
+2bb7b3944537efe76483789c8cba02e9062c636846ed149bfb3d65c1c81e96f4  fifo12defer/libleveldb.a
