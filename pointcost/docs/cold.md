@@ -52,3 +52,15 @@ The request reduction persisted at 4.71%. The delayed version now used 3.68 more
 ## Earlier study
 
 On the same host and pinned master the [previous two native rounds](../../followup/README.md) measured 58.11 s and 141.18 CPU seconds for master, versus 62.25 s and 161.89 CPU seconds for precise. Its 11.361 versus 5.024 GB and 5,007 versus 489,841 requests are close to this series. Their timings demonstrate why cross-session speed comparisons should not be used to select a patch.
+
+## Warm validation check
+
+One warm replay per build started with all 2,776,806 snapshot pages resident before launch. At the timer boundary the counts missing were 0, 5 and 15 in run order. These are screen results. Small read counts and a single comparison make relative byte changes uninformative.
+
+| Run order | Elapsed s | CPU s | Kernel s | Process read bytes | Guest requests | Peak RSS MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| Master | 52.43 | 133.02 | 2.18 | 286,720 | 28 | 11,468 |
+| Delayed | 55.72 | 143.75 | 4.25 | 53,248 | 13 | 11,470 |
+| Precise | 54.07 | 134.96 | 4.71 | 6,049,792 | 861 | 11,408 |
+
+Delayed was 6.27% slower and used 8.07% more CPU than master in this check. Precise was 3.13% slower and used 1.46% more CPU than master. The precise run also recorded 1,533 cgroup file refaults versus 30 for delayed and 103 for master. Warming before launch does not lock pages. Host scheduling and post-launch cache conditions may matter. One trial gives no reliable estimate of a small warm regression.
