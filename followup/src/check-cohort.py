@@ -1,6 +1,6 @@
 """Independent completeness checks for the distributed cohort, after report.py."""
 from pathlib import Path
-import csv, hashlib, json, re
+import csv, gzip, hashlib, json, re
 if not __debug__:raise RuntimeError('Python assertions required.')
 root=Path(__file__).resolve().parents[1]
 res=root/'results'
@@ -43,13 +43,46 @@ for r in rows:
 for arm in ('guard','resident','point'):
     def log(suffix):return (t/f'{arm}-{suffix}.log').read_text()
     assert '850 test cases out of 850 passed' in log('unit')
-    assert '100% tests passed, 0 tests failed out of 5' in log('leveldb')
+    if arm=='guard':
+        assert '80% tests passed, 1 tests failed out of 5' in log('leveldb')
+        assert 'HiddenValuesAreRemoved' in log('leveldb') and 'failed: [ tiny, ' in log('leveldb')
+        assert log('leveldb')==(t/'hidden/first-ctest.log').read_text()
+    assert '100% tests passed, 0 tests failed out of 5' in log('leveldb-retry' if arm=='guard' else 'leveldb')
     for suffix,n in [('functional',9),('extra',8)]:
         lines=log(suffix).splitlines()
         ok=[l for l in lines if '✓ Passed' in l]
         assert len(ok)==n+1 and ok[-1].startswith('ALL'),(arm,suffix,ok)
     if arm!='point':
         assert len(re.findall(r'^PASS ',log('test'),re.MULTILINE))==10
+def check_sequence(path):
+    data=path.read_text()
+    prev=data.index('Compacted 6@0 + 1@1 files')
+    empty=data.index('compacted to: files[ 0 1 1 0 0 0 0 ]',prev)
+    request=data.index('Manual compaction at level-0',empty)
+    assert '(end)' in data[request:]
+hidden=t/'hidden'
+check_sequence(hidden/'first-db.log')
+builds={k:h for h,k in re.findall(r'([a-f0-9]{64})  db-probe/(\w+)/bin/db_test',(hidden/'build.log').read_text())}
+assert len(builds)==4
+for label,n,arms in [('matched',80,['latest','point','guard','resident']),('baseline',256,['latest'])]:
+    with (hidden/(label+'.csv')).open() as f:data=list(csv.DictReader(f))
+    assert len(data)==n*len(arms)
+    assert {(int(r['round']),r['arm']) for r in data}=={(i+1,a) for a in arms for i in range(n)}
+    failures=[]
+    for r in data:
+        assert r['sha256']==builds[r['arm']]
+        if r['result']=='pass':
+            assert int(r['rc'])==0
+            continue
+        assert r['result']=='old-version' and int(r['rc'])!=0
+        failures.append((r['round'],r['arm']))
+        id=f"{label}-{int(r['round']):03d}-{r['arm']}"
+        check_sequence(hidden/(id+'.db.log'))
+        with gzip.open(hidden/(id+'.stdout.gz'),'rb') as logdata:raw=logdata.read()
+        assert hashlib.sha256(raw).hexdigest()==r['output_sha256']
+        assert b'failed: [ tiny, ' in raw and b' ] == [ tiny ]' in raw
+    assert failures==([('42','resident')] if label=='matched' else [('175','latest')])
+print('Preserved the initial LevelDB failure, the matched panel and the stock reproduction.')
 manifest=root.parent/'results/steady-fixture.json'
 m=json.loads(manifest.read_text())
 assert (res/'rehash.log').read_text().strip().split()==[hashlib.sha256(manifest.read_bytes()).hexdigest(),
