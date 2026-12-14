@@ -12,8 +12,8 @@ sha=old.prior.hashfile
 table=old.prior.table
 def records(p):
     with p.open() as f:return list(csv.DictReader(f))
-def runfiles(partial=False):
-    bfile=Path('tmp/interim.csv') if partial else res/'builds.csv'
+def runfiles():
+    bfile=res/'builds.csv'
     arms={b['arm']:b['binary'] for b in records(bfile)}
     for arm in ('latest','point'):assert old.binaries[arm]==arms[arm]
     old.binaries.update(arms)
@@ -75,6 +75,7 @@ def inventory(rows):
         start=lambda r:datetime.datetime.fromisoformat(r['utc'])
         assert (start(b)-start(a)).total_seconds()>=a['wall_s']
     assert (res/'fixture-before.log').read_text()==(res/'fixture-after.log').read_text()
+    assert (res/'fixture-before.log').read_bytes()==(res/'fixture-final.log').read_bytes()
     manifest=project.parent/'results/steady-fixture.json'
     files=read(manifest)
     assert (res/'fixture-after.log').read_text().split()==[sha(manifest),str(len(files)),'files',str(sum(m['bytes'] for m in files.values())),'bytes']

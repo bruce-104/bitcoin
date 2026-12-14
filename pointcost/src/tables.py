@@ -61,4 +61,8 @@ if __name__=='__main__':
     runs=records(res/'runs.csv')
     stats(groups(runs),['latest','point'],'')
     matched(runs)
-    stats({'offsets':records(res/'offsets.csv')},['exact','lead','adjacent'],'offset-')
+    extra={'eight','sixteen','again','ordered'}
+    tests=defaultdict(list)
+    for r in records(res/'offsets.csv'):
+        tests['depth' if r['arm'] in extra else 'offsets'].append(r)
+    stats(tests,['exact','lead','adjacent','again','eight'],'offset-')

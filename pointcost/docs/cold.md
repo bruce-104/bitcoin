@@ -64,3 +64,17 @@ One warm replay per build started with all 2,776,806 snapshot pages resident bef
 | Precise | 54.07 | 134.96 | 4.71 | 6,049,792 | 861 | 11,408 |
 
 Delayed was 6.27% slower and used 8.07% more CPU than master in this check. Precise was 3.13% slower and used 1.46% more CPU than master. The precise run also recorded 1,533 cgroup file refaults versus 30 for delayed and 103 for master. Warming before launch does not lock pages. Host scheduling and post-launch cache conditions may matter. One trial gives no reliable estimate of a small warm regression.
+
+## Sixteen-worker follow-up
+
+The scheduling tests on recorded offsets made a deeper worker queue worth checking. A further cold 288-block group used the upstream maximum of sixteen prevout threads. Each cell is a single run. All other replay options remained fixed.
+
+| Build | Wall s | CPU s | Kernel s | Read GB | Guest read requests |
+|---|---:|---:|---:|---:|---:|
+| Master | 54.73 | 135.15 | 2.94 | 11.361 | 5,013 |
+| Delayed | 59.76 | 156.97 | 15.17 | 5.582 | 466,536 |
+| Precise | 64.13 | 162.34 | 16.63 | 5.024 | 490,210 |
+
+Delayed saved 4.37 s elapsed (6.82%), 5.37 CPU seconds (3.31%) and 23,674 guest requests (4.83%) versus precise. Compared with master it still took 5.03 s longer (+9.20%) and used 21.82 more CPU seconds (+16.15%). The process read reduction versus master was 50.87%. More worker threads and a single thread with multiple outstanding hints have different scheduling and synchronization costs. This experiment cannot justify changing the worker default.
+
+Across four, eight and sixteen workers the delayed request reduction against precise ranged from 4.71% to 4.83%, and kernel time fell in all four comparisons. Total CPU and wall time reversed direction in the four-worker control. The worker groups were performed at different times. Use same-worker comparisons, and avoid ranking the thread counts from these runs alone.

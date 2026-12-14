@@ -66,3 +66,13 @@ bash "$project/src/rerun.sh"
 ```
 
 The rebuild uses the supplied local branches. `variants.py` and `build.sh` are an alternative for generating new branches with different local commit IDs. The measurement runner uses fresh saved binaries. It reproduces the workload order and deliberately runs tests serially with the benchmarks. The research session did some building and testing during untimed stock verification. `verify.sh` is for the recorded cohort. A new run can vary in executable hashes, scheduler order, trace order, exact startup table numbers and timing. Compare independent results with the original endpoints and adapt the cohort-specific trace and test assertions to the new observations. Never replace original evidence with new runs.
+
+The first delayed db_test suite happened to fail once and an independent counted process reproduced that assertion. The rerun script stops at a failed suite. Preserve the logs, including the failing database LOG, before any retry. The standalone observations in tests/hidden came from the earlier lab's unchanged stock and point db_test executables and the newly built ldb-base/db_test. See [the earlier build procedure](../../followup/docs/compaction.md) for the two comparison test executables. Run the focused controls separately in new temporary directories outside timed trials.
+
+```bash
+source lab/pointcost/src/env.sh
+python3 "$project/src/hidden.py" 80 freshpanel
+bash "$project/src/count-hidden.sh"
+```
+
+The counted link is diagnostic. Its exit status is nonzero on any reproduction. A repeat may pass all five times. The local cohort audit checks both the original failure and the successful rerun, as well as the counted failure. Do not require a new machine to exhibit identical test timing in order to report its own results.
