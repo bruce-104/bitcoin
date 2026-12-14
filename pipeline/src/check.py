@@ -123,6 +123,10 @@ def focused():
         log=(tests/(arm+'-leveldb.log')).read_text()
         assert '100% tests passed, 0 tests failed out of 5' in log
         assert all(x in log for x in ('fault_injection_test','db_test','env_posix_test','recovery_test','table_test'))
+    frames=records(res/'frames.csv')
+    assert all(any(k in f['function'] and int(f['frame_bytes'])>0 for f in frames)
+               for k in ['CoinsViewOverlay::ProcessInput','CCoinsViewDB::GetCoin','CDBWrapper::ReadImpl','DBImpl::Get(',
+                         'TableCache::Get(','Table::InternalGet','PosixMmapReadableFile::Prefetch'])
     grid=records(res/'ranges.csv')
     assert len(grid)==468
     assert all(float(x['GB'])>=float(x['tail_GB']) and int(x['missing_runs'])>0 for x in grid)

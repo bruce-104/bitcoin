@@ -1,0 +1,20 @@
+translation_unit,frame_bytes,kind,function
+coins.cpp,32,static,virtual std::optional<Coin> CCoinsViewBacked::PeekCoin(const COutPoint&) const
+coins.cpp,48,static,virtual std::optional<Coin> CoinsViewEmpty::PeekCoin(const COutPoint&) const
+coins.cpp,64,static,virtual std::optional<Coin> CCoinsViewCache::PeekCoin(const COutPoint&) const
+coins.cpp,128,static,bool CoinsViewOverlay::ProcessInput()
+coins.cpp,32,static,static constexpr bool CoinsViewOverlay::StartFetching(const CBlock&)::<lambda()>::<lambda(void*)>::_FUN(void*)
+coins.cpp,432,static,CCoinsViewCache::ResetGuard CoinsViewOverlay::StartFetching(const CBlock&)
+coins.cpp,80,static,virtual std::optional<Coin> CCoinsViewErrorCatcher::PeekCoin(const COutPoint&) const
+txdb.cpp,368,static,"CDBWrapper::ReadStatus CDBWrapper::TryRead(const K&, V&) const [with K = unsigned char; V = uint256]"
+txdb.cpp,448,static,"CDBWrapper::ReadStatus CDBWrapper::TryRead(const K&, V&) const [with K = unsigned char; V = std::vector<uint256>]"
+txdb.cpp,576,static,virtual std::optional<Coin> CCoinsViewDB::GetCoin(const COutPoint&) const
+txdb.cpp,32,static,virtual std::optional<Coin> CCoinsViewDB::PeekCoin(const COutPoint&) const
+dbwrapper.cpp,192,static,"std::optional<std::__cxx11::basic_string<char> > CDBWrapper::ReadImpl(std::span<const std::byte, 18446744073709551615>) const"
+dbwrapper.cpp,416,static,"CDBWrapper::ReadStatus CDBWrapper::TryRead(const K&, V&) const [with K = std::__cxx11::basic_string<char>; V = Obfuscation]"
+leveldb/db/db_impl.cc,368,static,"virtual leveldb::Status leveldb::DBImpl::Get(const leveldb::ReadOptions&, const leveldb::Slice&, std::string*)"
+leveldb/db/version_set.cc,96,"dynamic,bounded","static bool leveldb::Version::Get(const leveldb::ReadOptions&, const leveldb::LookupKey&, std::string*, GetStats*)::State::Match(void*, int, leveldb::FileMetaData*)"
+leveldb/db/version_set.cc,208,"dynamic,bounded","leveldb::Status leveldb::Version::Get(const leveldb::ReadOptions&, const leveldb::LookupKey&, std::string*, GetStats*)"
+leveldb/db/table_cache.cc,96,static,"leveldb::Status leveldb::TableCache::Get(const leveldb::ReadOptions&, uint64_t, uint64_t, const leveldb::Slice&, void*, void (*)(void*, const leveldb::Slice&, const leveldb::Slice&))"
+leveldb/table/table.cc,208,static,"leveldb::Status leveldb::Table::InternalGet(const leveldb::ReadOptions&, const leveldb::Slice&, void*, void (*)(void*, const leveldb::Slice&, const leveldb::Slice&))"
+leveldb/util/env_posix.cc,64,static,"virtual void leveldb::{anonymous}::PosixMmapReadableFile::Prefetch(uint64_t, size_t) const"
