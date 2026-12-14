@@ -1,0 +1,1099 @@
+tag,mode,condition,blocks,dbcache,ballast_mib,order,base,variant,metric,before,after,delta,pct
+backscan,scan,cold,0,64,0,resident point latest,latest,point,wall_s,82.01523111299866,82.21031335500084,0.19508224200217228,0.23786099161677973
+backscan,scan,cold,0,64,0,resident point latest,latest,point,user_s,78.8,78.74,-0.060000000000002274,-0.07614213197969832
+backscan,scan,cold,0,64,0,resident point latest,latest,point,system_s,0.98,1.2200000000000002,0.2400000000000002,24.48979591836737
+backscan,scan,cold,0,64,0,resident point latest,latest,point,cpu_s,79.78,79.96,0.1799999999999926,0.22562045625469115
+backscan,scan,cold,0,64,0,resident point latest,latest,point,read_bytes,11361206272,11369586688,8380416,0.07376343496776185
+backscan,scan,cold,0,64,0,resident point latest,latest,point,write_bytes,8192,8192,0,0.0
+backscan,scan,cold,0,64,0,resident point latest,latest,point,device_reads,4247,3879,-368,-8.664939957617142
+backscan,scan,cold,0,64,0,resident point latest,latest,point,device_read_bytes,11361206272,11369586688,8380416,0.07376343496776185
+backscan,scan,cold,0,64,0,resident point latest,latest,point,device_write_bytes,20480,978944,958464,4680.0
+backscan,scan,cold,0,64,0,resident point latest,latest,point,major,657,658,1,0.15220700152207
+backscan,scan,cold,0,64,0,resident point latest,latest,point,minor,157934,157933,-1,-0.0006331758835969455
+backscan,scan,cold,0,64,0,resident point latest,latest,point,peak_MiB,11233.8671875,11233.97265625,0.10546875,0.0009388463317187495
+backscan,scan,cold,0,64,0,resident point latest,latest,point,anon_end_MiB,255.56640625,255.5625,-0.00390625,-0.0015284677111196026
+backscan,scan,cold,0,64,0,resident point latest,latest,point,post,0.9998617116211935,0.9998937628339899,3.205121279636902e-05,0.003205564571964719
+backscan,scan,cold,0,64,0,resident point latest,latest,point,cg_workingset_refault_file,0,0,0,
+backscan,scan,cold,0,64,0,resident point latest,latest,point,startup_s,6.440311362001012,8.259688623998954,1.8193772619979427,28.249833893631195
+backscan,scan,cold,0,64,0,resident point latest,latest,point,stop_s,0.7199690910001664,0.9182185200006643,0.1982494290004979,27.53582500675048
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,wall_s,82.01523111299866,81.7302297999995,-0.28500131299915665,-0.3474980307090625
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,user_s,78.8,78.50999999999999,-0.29000000000000625,-0.36802030456853585
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,system_s,0.98,1.06,0.08000000000000007,8.163265306122456
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,cpu_s,79.78,79.57,-0.21000000000000796,-0.2632238656304938
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,read_bytes,11361206272,11369586688,8380416,0.07376343496776185
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,write_bytes,8192,8192,0,0.0
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,device_reads,4247,3976,-271,-6.380974805745232
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,device_read_bytes,11361206272,11369840640,8634368,0.07599869057284554
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,device_write_bytes,20480,1142784,1122304,5480.0
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,major,657,658,1,0.15220700152207
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,minor,157934,157932,-2,-0.001266351767193891
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,peak_MiB,11233.8671875,11233.1171875,-0.75,-0.006676240581111107
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,anon_end_MiB,255.56640625,255.5625,-0.00390625,-0.0015284677111196026
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,post,0.9998617116211935,0.9998069724712494,-5.473914994413853e-05,-0.0054746720779400085
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,cg_workingset_refault_file,0,67,67,
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,startup_s,6.440311362001012,6.834059429998888,0.3937480679978762,6.113804843676661
+backscan,scan,cold,0,64,0,resident point latest,latest,resident,stop_s,0.7199690910001664,0.667276217998733,-0.05269287300143333,-7.31876877217513
+backscan,scan,cold,0,64,0,resident point latest,point,resident,wall_s,82.21031335500084,81.7302297999995,-0.48008355500132893,-0.5839699855275221
+backscan,scan,cold,0,64,0,resident point latest,point,resident,user_s,78.74,78.50999999999999,-0.23000000000000398,-0.29210058420117346
+backscan,scan,cold,0,64,0,resident point latest,point,resident,system_s,1.2200000000000002,1.06,-0.16000000000000014,-13.114754098360665
+backscan,scan,cold,0,64,0,resident point latest,point,resident,cpu_s,79.96,79.57,-0.39000000000000057,-0.48774387193596874
+backscan,scan,cold,0,64,0,resident point latest,point,resident,read_bytes,11369586688,11369586688,0,0.0
+backscan,scan,cold,0,64,0,resident point latest,point,resident,write_bytes,8192,8192,0,0.0
+backscan,scan,cold,0,64,0,resident point latest,point,resident,device_reads,3879,3976,97,2.5006444960041248
+backscan,scan,cold,0,64,0,resident point latest,point,resident,device_read_bytes,11369586688,11369840640,253952,0.0022336080190850996
+backscan,scan,cold,0,64,0,resident point latest,point,resident,device_write_bytes,978944,1142784,163840,16.736401673640167
+backscan,scan,cold,0,64,0,resident point latest,point,resident,major,658,658,0,0.0
+backscan,scan,cold,0,64,0,resident point latest,point,resident,minor,157933,157932,-1,-0.0006331798927393261
+backscan,scan,cold,0,64,0,resident point latest,point,resident,peak_MiB,11233.97265625,11233.1171875,-0.85546875,-0.0076150154195369305
+backscan,scan,cold,0,64,0,resident point latest,point,resident,anon_end_MiB,255.5625,255.5625,0.0,0.0
+backscan,scan,cold,0,64,0,resident point latest,point,resident,post,0.9998937628339899,0.9998069724712494,-8.679036274050755e-05,-0.008679958408233131
+backscan,scan,cold,0,64,0,resident point latest,point,resident,cg_workingset_refault_file,0,67,67,
+backscan,scan,cold,0,64,0,resident point latest,point,resident,startup_s,8.259688623998954,6.834059429998888,-1.4256291940000665,-17.260083992244294
+backscan,scan,cold,0,64,0,resident point latest,point,resident,stop_s,0.9182185200006643,0.667276217998733,-0.25094230200193124,-27.329257310313203
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,wall_s,63.886647990999336,64.97548225199898,1.088834260999647,1.704322100531941
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,user_s,150.34,150.83,0.4900000000000091,0.3259278967673334
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,system_s,15.399999999999999,14.59,-0.8099999999999987,-5.259740259740252
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,cpu_s,165.74,165.42000000000002,-0.3199999999999932,-0.19307348859659296
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,read_bytes,5024497664,11368456192,6343958528,126.26055284001421
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,write_bytes,538230784,538173440,-57344,-0.010654165778819518
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,device_reads,489697,653783,164086,33.50765881759537
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,device_read_bytes,5024555008,11368665088,6344110080,126.26212808694561
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,device_write_bytes,463810560,462852096,-958464,-0.20664988740230494
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,major,343,2196,1853,540.2332361516035
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,minor,810033,788009,-22024,-2.7189015756148205
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,peak_MiB,5684.5234375,8482.1484375,2797.625,49.21476761876752
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,anon_end_MiB,784.40625,764.3046875,-20.1015625,-2.5626469064977493
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,post,0.4421201913277341,0.9998941229599764,0.5577739316322423,126.1588913089872
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,cg_workingset_refault_file,46,87,41,89.1304347826087
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,startup_s,6.664525154999865,6.411613466001654,-0.2529116889982106,-3.794894356553985
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,stop_s,3.432217509998736,2.4731293489985546,-0.9590881610001816,-27.943688248374873
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,first36_s,8.671131985000102,9.244624449000185,0.5734924640000827,6.613813109893241
+backtrace,replay,cold,288,default,0,residentcount hint,hint,residentcount,later_s,55.215516005999234,55.7308578029988,0.5153417969995644,0.9333278655651283
+costs,lookup,cold,0,64,0,hint skip,skip,hint,wall_s,6.5188159290009935,4.418823089999933,-2.099992839001061,-32.21432944069774
+costs,lookup,cold,0,64,0,hint skip,skip,hint,user_s,1.37,1.6399999999999997,0.2699999999999996,19.708029197080258
+costs,lookup,cold,0,64,0,hint skip,skip,hint,system_s,0.99,0.58,-0.41000000000000003,-41.41414141414141
+costs,lookup,cold,0,64,0,hint skip,skip,hint,cpu_s,2.3600000000000003,2.2199999999999998,-0.14000000000000057,-5.932203389830532
+costs,lookup,cold,0,64,0,hint skip,skip,hint,read_bytes,11269857280,1486123008,-9783734272,-86.81329345104182
+costs,lookup,cold,0,64,0,hint skip,skip,hint,write_bytes,0,0,0,
+costs,lookup,cold,0,64,0,hint skip,skip,hint,device_reads,4680,14040,9360,200.0
+costs,lookup,cold,0,64,0,hint skip,skip,hint,device_read_bytes,11269857280,1486123008,-9783734272,-86.81329345104182
+costs,lookup,cold,0,64,0,hint skip,skip,hint,device_write_bytes,0,0,0,
+costs,lookup,cold,0,64,0,hint skip,skip,hint,major,2075,329,-1746,-84.144578313253
+costs,lookup,cold,0,64,0,hint skip,skip,hint,minor,21639,24019,2380,10.998659827163918
+costs,lookup,cold,0,64,0,hint skip,skip,hint,peak_MiB,1645.24609375,919.8515625,-725.39453125,-44.090336029706805
+costs,lookup,cold,0,64,0,hint skip,skip,hint,anon_end_MiB,268.546875,268.5,-0.046875,-0.017455053237912375
+costs,lookup,cold,0,64,0,hint skip,skip,hint,post,0.9919681101236456,0.1310318401789682,-0.8609362699446774,-86.79072050384407
+costs,lookup,cold,0,64,0,hint skip,skip,hint,cg_workingset_refault_file,0,0,0,
+costs,lookup,cold,0,64,0,hint skip,skip,hint,startup_s,5.885277313000188,6.478728341000533,0.5934510280003451,10.083654455660927
+costs,lookup,cold,0,64,0,hint skip,skip,hint,stop_s,0.31510024900126155,0.3148615249992872,-0.00023872400197433308,-0.07576128636235299
+costs,lookup,warm,0,64,0,skip hint,skip,hint,wall_s,0.841454822999367,1.4176651430007041,0.5762103200013371,68.47786764682559
+costs,lookup,warm,0,64,0,skip hint,skip,hint,user_s,0.4400000000000004,0.8999999999999995,0.4599999999999991,104.54545454545425
+costs,lookup,warm,0,64,0,skip hint,skip,hint,system_s,0.12,0.19999999999999996,0.07999999999999996,66.66666666666664
+costs,lookup,warm,0,64,0,skip hint,skip,hint,cpu_s,0.5600000000000004,1.0999999999999994,0.539999999999999,96.42857142857119
+costs,lookup,warm,0,64,0,skip hint,skip,hint,read_bytes,0,0,0,
+costs,lookup,warm,0,64,0,skip hint,skip,hint,write_bytes,0,0,0,
+costs,lookup,warm,0,64,0,skip hint,skip,hint,device_reads,0,0,0,
+costs,lookup,warm,0,64,0,skip hint,skip,hint,device_read_bytes,0,0,0,
+costs,lookup,warm,0,64,0,skip hint,skip,hint,device_write_bytes,0,0,0,
+costs,lookup,warm,0,64,0,skip hint,skip,hint,major,0,0,0,
+costs,lookup,warm,0,64,0,skip hint,skip,hint,minor,23616,23652,36,0.1524390243902439
+costs,lookup,warm,0,64,0,skip hint,skip,hint,peak_MiB,1643.32421875,1643.97265625,0.6484375,0.03945889025436722
+costs,lookup,warm,0,64,0,skip hint,skip,hint,anon_end_MiB,268.43359375,268.53125,0.09765625,0.03638004045460499
+costs,lookup,warm,0,64,0,skip hint,skip,hint,post,1.0,1.0,0.0,0.0
+costs,lookup,warm,0,64,0,skip hint,skip,hint,cg_workingset_refault_file,0,0,0,
+costs,lookup,warm,0,64,0,skip hint,skip,hint,startup_s,5.362838745999397,6.431448797000485,1.0686100510010874,19.926201431998223
+costs,lookup,warm,0,64,0,skip hint,skip,hint,stop_s,0.3148164280009951,0.3153941410000698,0.0005777129990747198,0.18350789466199452
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,wall_s,0.8022533660005138,0.6505728399988584,-0.15168052600165538,-18.90681079442903
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,user_s,0.40000000000000036,0.3700000000000001,-0.03000000000000025,-7.500000000000055
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,system_s,0.16999999999999998,0.18999999999999995,0.019999999999999962,11.76470588235292
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,cpu_s,0.5700000000000003,0.56,-0.010000000000000231,-1.7543859649123204
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,read_bytes,0,0,0,
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,write_bytes,0,0,0,
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,device_reads,0,0,0,
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,device_read_bytes,0,0,0,
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,device_write_bytes,0,0,0,
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,major,0,0,0,
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,minor,23684,23691,7,0.029555818273940212
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,peak_MiB,1665.75,1666.29296875,0.54296875,0.032596052829055984
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,anon_end_MiB,268.52734375,268.546875,0.01953125,0.007273467843998661
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,post,1.0,1.0,0.0,0.0
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,cg_workingset_refault_file,0,0,0,
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,startup_s,4.88425461999941,5.397007256999132,0.5127526369997213,10.498073439909716
+costs2,lookup,warm,0,64,0,hint skip,skip,hint,stop_s,0.31481696000082593,0.3149525819990231,0.00013562199819716625,0.04307963528928379
+fresh,scan,cold,0,64,0,latest guard point,latest,point,wall_s,84.72226929299904,86.73222916799932,2.009959875000277,2.372410337651766
+fresh,scan,cold,0,64,0,latest guard point,latest,point,user_s,81.02000000000001,81.78999999999999,0.7699999999999818,0.9503826215748972
+fresh,scan,cold,0,64,0,latest guard point,latest,point,system_s,1.2900000000000003,1.3199999999999998,0.029999999999999583,2.3255813953488045
+fresh,scan,cold,0,64,0,latest guard point,latest,point,cpu_s,82.31000000000002,83.10999999999999,0.7999999999999687,0.971935366298103
+fresh,scan,cold,0,64,0,latest guard point,latest,point,read_bytes,11361198080,11369586688,8388608,0.07383559322644959
+fresh,scan,cold,0,64,0,latest guard point,latest,point,write_bytes,8192,8192,0,0.0
+fresh,scan,cold,0,64,0,latest guard point,latest,point,device_reads,4431,4427,-4,-0.09027307605506657
+fresh,scan,cold,0,64,0,latest guard point,latest,point,device_read_bytes,11361304576,11369586688,8282112,0.07289754398007611
+fresh,scan,cold,0,64,0,latest guard point,latest,point,device_write_bytes,120610816,1585152,-119025664,-98.68572981050058
+fresh,scan,cold,0,64,0,latest guard point,latest,point,major,657,658,1,0.15220700152207
+fresh,scan,cold,0,64,0,latest guard point,latest,point,minor,157946,157946,0,0.0
+fresh,scan,cold,0,64,0,latest guard point,latest,point,peak_MiB,11231.12109375,11234.3046875,3.18359375,0.028346179543657812
+fresh,scan,cold,0,64,0,latest guard point,latest,point,anon_end_MiB,255.5625,255.56640625,0.00390625,0.0015284910736121302
+fresh,scan,cold,0,64,0,latest guard point,latest,point,post,0.9997320662660625,0.9999034862356246,0.00017141996956215877,0.017146591106395312
+fresh,scan,cold,0,64,0,latest guard point,latest,point,cg_workingset_refault_file,22,0,-22,-100.0
+fresh,scan,cold,0,64,0,latest guard point,latest,point,startup_s,8.466403065000122,8.694494671999564,0.22809160699944186,2.6940792358725076
+fresh,scan,cold,0,64,0,latest guard point,latest,point,stop_s,1.0227402860000439,0.8696260209999309,-0.15311426500011294,-14.970982085681367
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,wall_s,84.72226929299904,84.66036734299996,-0.06190194999908272,-0.0730645561263288
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,user_s,81.02000000000001,81.09,0.06999999999999318,0.0863984201431661
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,system_s,1.2900000000000003,1.23,-0.060000000000000275,-4.651162790697695
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,cpu_s,82.31000000000002,82.32000000000001,0.009999999999990905,0.012149192078715712
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,read_bytes,11361198080,11360813056,-385024,-0.0033889383609796197
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,write_bytes,8192,8192,0,0.0
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,device_reads,4431,4557,126,2.843601895734597
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,device_read_bytes,11361304576,11361566720,262144,0.002307340660101321
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,device_write_bytes,120610816,1581056,-119029760,-98.68912585750186
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,major,657,657,0,0.0
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,minor,157946,157973,27,0.017094450001899384
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,peak_MiB,11231.12109375,11178.07421875,-53.046875,-0.47232039043297314
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,anon_end_MiB,255.5625,255.5546875,-0.0078125,-0.0030569821472242603
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,post,0.9997320662660625,0.9998055319673035,7.346570124100449e-05,0.007348539045605924
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,cg_workingset_refault_file,22,185,163,740.9090909090909
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,startup_s,8.466403065000122,7.533899951999047,-0.9325031130010757,-11.014159210728083
+fresh,scan,cold,0,64,0,latest guard point,latest,guard,stop_s,1.0227402860000439,0.6176249029995233,-0.4051153830005205,-39.610777882323795
+fresh,scan,cold,0,64,0,latest guard point,point,guard,wall_s,86.73222916799932,84.66036734299996,-2.0718618249993597,-2.388802691772383
+fresh,scan,cold,0,64,0,latest guard point,point,guard,user_s,81.78999999999999,81.09,-0.6999999999999886,-0.8558503484533423
+fresh,scan,cold,0,64,0,latest guard point,point,guard,system_s,1.3199999999999998,1.23,-0.08999999999999986,-6.818181818181809
+fresh,scan,cold,0,64,0,latest guard point,point,guard,cpu_s,83.10999999999999,82.32000000000001,-0.7899999999999778,-0.950547467212102
+fresh,scan,cold,0,64,0,latest guard point,point,guard,read_bytes,11369586688,11360813056,-8773632,-0.07716755446581103
+fresh,scan,cold,0,64,0,latest guard point,point,guard,write_bytes,8192,8192,0,0.0
+fresh,scan,cold,0,64,0,latest guard point,point,guard,device_reads,4427,4557,130,2.936525864016264
+fresh,scan,cold,0,64,0,latest guard point,point,guard,device_read_bytes,11369586688,11361566720,-8019968,-0.07053878228013911
+fresh,scan,cold,0,64,0,latest guard point,point,guard,device_write_bytes,1585152,1581056,-4096,-0.25839793281653745
+fresh,scan,cold,0,64,0,latest guard point,point,guard,major,658,657,-1,-0.1519756838905775
+fresh,scan,cold,0,64,0,latest guard point,point,guard,minor,157946,157973,27,0.017094450001899384
+fresh,scan,cold,0,64,0,latest guard point,point,guard,peak_MiB,11234.3046875,11178.07421875,-56.23046875,-0.5005246903492442
+fresh,scan,cold,0,64,0,latest guard point,point,guard,anon_end_MiB,255.56640625,255.5546875,-0.01171875,-0.0045854031333588076
+fresh,scan,cold,0,64,0,latest guard point,point,guard,post,0.9999034862356246,0.9998055319673035,-9.795426832115428e-05,-0.009796372316884953
+fresh,scan,cold,0,64,0,latest guard point,point,guard,cg_workingset_refault_file,0,185,185,
+fresh,scan,cold,0,64,0,latest guard point,point,guard,startup_s,8.694494671999564,7.533899951999047,-1.1605947200005176,-13.348616150610665
+fresh,scan,cold,0,64,0,latest guard point,point,guard,stop_s,0.8696260209999309,0.6176249029995233,-0.2520011180004076,-28.978102300877172
+isolate,scan,cold,0,64,0,skip hint,skip,hint,wall_s,76.54884582100021,75.51851654700113,-1.0303292739990866,-1.3459762364129972
+isolate,scan,cold,0,64,0,skip hint,skip,hint,user_s,73.63000000000001,72.41,-1.220000000000013,-1.65693331522479
+isolate,scan,cold,0,64,0,skip hint,skip,hint,system_s,0.94,1.05,0.1100000000000001,11.70212765957448
+isolate,scan,cold,0,64,0,skip hint,skip,hint,cpu_s,74.57000000000001,73.46,-1.1100000000000136,-1.4885342631085068
+isolate,scan,cold,0,64,0,skip hint,skip,hint,read_bytes,11361206272,11369586688,8380416,0.07376343496776185
+isolate,scan,cold,0,64,0,skip hint,skip,hint,write_bytes,8192,8192,0,0.0
+isolate,scan,cold,0,64,0,skip hint,skip,hint,device_reads,3882,3869,-13,-0.33487892838742916
+isolate,scan,cold,0,64,0,skip hint,skip,hint,device_read_bytes,11361251328,11369586688,8335360,0.07336656640503464
+isolate,scan,cold,0,64,0,skip hint,skip,hint,device_write_bytes,32768,17293312,17260544,52675.0
+isolate,scan,cold,0,64,0,skip hint,skip,hint,major,657,658,1,0.15220700152207
+isolate,scan,cold,0,64,0,skip hint,skip,hint,minor,157955,157944,-11,-0.006964008736665506
+isolate,scan,cold,0,64,0,skip hint,skip,hint,peak_MiB,11232.25390625,11234.4765625,2.22265625,0.019788158890917167
+isolate,scan,cold,0,64,0,skip hint,skip,hint,anon_end_MiB,255.55859375,255.56640625,0.0078125,0.0030570288736377115
+isolate,scan,cold,0,64,0,skip hint,skip,hint,post,0.9997507928173592,0.9999571450076095,0.00020635219025022522,0.02064036275167255
+isolate,scan,cold,0,64,0,skip hint,skip,hint,cg_workingset_refault_file,11,0,-11,-100.0
+isolate,scan,cold,0,64,0,skip hint,skip,hint,startup_s,6.186206932001369,7.00994929099943,0.8237423589980608,13.315790565246461
+isolate,scan,cold,0,64,0,skip hint,skip,hint,stop_s,0.5180222590006451,0.8684184209996602,0.350396161999015,67.64114010756798
+limited,replay,cold,36,64,8192,guard point latest,latest,point,wall_s,66.60582145099943,9.239840989001095,-57.36598046199833,-86.12757745837777
+limited,replay,cold,36,64,8192,guard point latest,latest,point,user_s,30.490000000000002,20.56,-9.930000000000003,-32.56805510003281
+limited,replay,cold,36,64,8192,guard point latest,latest,point,system_s,94.7,3.15,-91.55,-96.67370644139388
+limited,replay,cold,36,64,8192,guard point latest,latest,point,cpu_s,125.19,23.709999999999997,-101.48,-81.06078760284367
+limited,replay,cold,36,64,8192,guard point latest,latest,point,read_bytes,216596725760,2023886848,-214572838912,-99.06559674856648
+limited,replay,cold,36,64,8192,guard point latest,latest,point,write_bytes,65646592,65089536,-557056,-0.8485680414300867
+limited,replay,cold,36,64,8192,guard point latest,latest,point,device_reads,833341,81286,-752055,-90.2457697389184
+limited,replay,cold,36,64,8192,guard point latest,latest,point,device_read_bytes,216600735744,2023886848,-214576848896,-99.06561404740931
+limited,replay,cold,36,64,8192,guard point latest,latest,point,device_write_bytes,91262976,0,-91262976,-100.0
+limited,replay,cold,36,64,8192,guard point latest,latest,point,major,55899,338,-55561,-99.39533802035814
+limited,replay,cold,36,64,8192,guard point latest,latest,point,minor,254719,187346,-67373,-26.44993110054609
+limited,replay,cold,36,64,8192,guard point latest,latest,point,peak_MiB,1069.57421875,2091.0703125,1021.49609375,95.50492858212417
+limited,replay,cold,36,64,8192,guard point latest,latest,point,anon_end_MiB,572.3984375,570.6171875,-1.78125,-0.3111905769309512
+limited,replay,cold,36,64,8192,guard point latest,latest,point,post,0.6517081135664501,0.17831242081729873,-0.4733956927491514,-72.63922036485165
+limited,replay,cold,36,64,8192,guard point latest,latest,point,cg_workingset_refault_file,50107886,5,-50107881,-99.99999002153075
+limited,replay,cold,36,64,8192,guard point latest,latest,point,startup_s,7.742824913999357,7.5226651939992735,-0.22015972000008333,-2.8434030530901606
+limited,replay,cold,36,64,8192,guard point latest,latest,point,stop_s,1.1204427249995206,0.8756770199997845,-0.24476570499973604,-21.845445513499207
+limited,replay,cold,36,64,8192,guard point latest,latest,point,first36_s,66.60580035899875,9.239570905001528,-57.36622945399722,-86.12797856162504
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,wall_s,66.60582145099943,17.645589412000845,-48.96023203899858,-73.50743669608165
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,user_s,30.490000000000002,24.46,-6.030000000000001,-19.776976057723846
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,system_s,94.7,15.12,-79.58,-84.0337909186906
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,cpu_s,125.19,39.58,-85.61,-68.38405623452353
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,read_bytes,216596725760,47327809536,-169268916224,-78.14934211496734
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,write_bytes,65646592,65232896,-413696,-0.6301865601796968
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,device_reads,833341,172174,-661167,-79.33931007834728
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,device_read_bytes,216600735744,47327813632,-169272922112,-78.14974475066573
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,device_write_bytes,91262976,62058496,-29204480,-32.00035905031193
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,major,55899,9152,-46747,-83.62761408969749
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,minor,254719,187735,-66984,-26.297213792453643
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,peak_MiB,1069.57421875,2210.41796875,1140.84375,106.663355380171
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,anon_end_MiB,572.3984375,575.04296875,2.64453125,0.4620088170663464
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,post,0.6517081135664501,0.6516721009678026,-3.601259864749462e-05,-0.005525878517978995
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,cg_workingset_refault_file,50107886,8781252,-41326634,-82.4753093754544
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,startup_s,7.742824913999357,7.907652791000146,0.16482787700078916,2.128782180038365
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,stop_s,1.1204427249995206,1.0212532859986823,-0.09918943900083832,-8.85270052522147
+limited,replay,cold,36,64,8192,guard point latest,latest,guard,first36_s,66.60580035899875,17.645565916000123,-48.960234442998626,-73.50746358291282
+limited,replay,cold,36,64,8192,guard point latest,point,guard,wall_s,9.239840989001095,17.645589412000845,8.40574842299975,90.9728688297317
+limited,replay,cold,36,64,8192,guard point latest,point,guard,user_s,20.56,24.46,3.900000000000002,18.96887159533075
+limited,replay,cold,36,64,8192,guard point latest,point,guard,system_s,3.15,15.12,11.969999999999999,380.0
+limited,replay,cold,36,64,8192,guard point latest,point,guard,cpu_s,23.709999999999997,39.58,15.870000000000001,66.93378321383383
+limited,replay,cold,36,64,8192,guard point latest,point,guard,read_bytes,2023886848,47327809536,45303922688,2238.461242671211
+limited,replay,cold,36,64,8192,guard point latest,point,guard,write_bytes,65089536,65232896,143360,0.22025045623308792
+limited,replay,cold,36,64,8192,guard point latest,point,guard,device_reads,81286,172174,90888,111.8126122579534
+limited,replay,cold,36,64,8192,guard point latest,point,guard,device_read_bytes,2023886848,47327813632,45303926784,2238.4614450540666
+limited,replay,cold,36,64,8192,guard point latest,point,guard,device_write_bytes,0,62058496,62058496,
+limited,replay,cold,36,64,8192,guard point latest,point,guard,major,338,9152,8814,2607.6923076923076
+limited,replay,cold,36,64,8192,guard point latest,point,guard,minor,187346,187735,389,0.20763720602521538
+limited,replay,cold,36,64,8192,guard point latest,point,guard,peak_MiB,2091.0703125,2210.41796875,119.34765625,5.7074913041691415
+limited,replay,cold,36,64,8192,guard point latest,point,guard,anon_end_MiB,570.6171875,575.04296875,4.42578125,0.7756130286559235
+limited,replay,cold,36,64,8192,guard point latest,point,guard,post,0.17831242081729873,0.6516721009678026,0.4733596801505039,265.4664649724623
+limited,replay,cold,36,64,8192,guard point latest,point,guard,cg_workingset_refault_file,5,8781252,8781247,175624940.0
+limited,replay,cold,36,64,8192,guard point latest,point,guard,startup_s,7.5226651939992735,7.907652791000146,0.3849875970008725,5.117702131791958
+limited,replay,cold,36,64,8192,guard point latest,point,guard,stop_s,0.8756770199997845,1.0212532859986823,0.14557626599889772,16.624424607937474
+limited,replay,cold,36,64,8192,guard point latest,point,guard,first36_s,9.239570905001528,17.645565916000123,8.405995010998595,90.9781969035845
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,wall_s,82.89379313400059,81.66229177100104,-1.231501362999552,-1.4856376049878532
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,user_s,79.61999999999999,78.08,-1.539999999999992,-1.9341873901029794
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,system_s,1.1900000000000002,1.27,0.07999999999999985,6.722689075630239
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,cpu_s,80.80999999999999,79.35,-1.4599999999999937,-1.8067070907065883
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,read_bytes,11361206272,11369590784,8384512,0.07379948747752126
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,write_bytes,8192,8192,0,0.0
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,device_reads,3991,4156,165,4.134302179904786
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,device_read_bytes,11361206272,11369742336,8536064,0.07513343033861959
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,device_write_bytes,176128,1609728,1433600,813.953488372093
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,major,657,659,2,0.30441400304414
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,minor,157942,157954,12,0.007597725747426271
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,peak_MiB,11234.66796875,11234.4140625,-0.25390625,-0.0022600245125735594
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,anon_end_MiB,255.56640625,255.56640625,0.0,0.0
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,post,0.9998948432119492,0.9998750362826931,-1.980692925607208e-05,-0.0019809012308180866
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,cg_workingset_refault_file,0,38,38,
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,startup_s,7.74506426500011,8.00783860699994,0.26277434199982963,3.392797438586856
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutpoint,stop_s,0.8681007550003415,1.1701467729999422,0.30204601799960074,34.79388956406125
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,wall_s,82.89379313400059,84.73230278199844,1.8385096479978529,2.2179099043348645
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,user_s,79.61999999999999,81.14999999999999,1.5300000000000011,1.9216277317256987
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,system_s,1.1900000000000002,1.15,-0.04000000000000026,-3.3613445378151474
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,cpu_s,80.80999999999999,82.3,1.490000000000009,1.8438312090087976
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,read_bytes,11361206272,11361206272,0,0.0
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,write_bytes,8192,8192,0,0.0
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,device_reads,3991,4099,108,2.7060886995740416
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,device_read_bytes,11361206272,11361206272,0,0.0
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,device_write_bytes,176128,1241088,1064960,604.6511627906976
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,major,657,657,0,0.0
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,minor,157942,157907,-35,-0.02216003342999329
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,peak_MiB,11234.66796875,11235.40234375,0.734375,0.006536686282520449
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,anon_end_MiB,255.56640625,255.5625,-0.00390625,-0.0015284677111196026
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,post,0.9998948432119492,0.9999744310549603,7.958784301109745e-05,0.007959621309320734
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,cg_workingset_refault_file,0,0,0,
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,startup_s,7.74506426500011,6.926309718999619,-0.8187545460004912,-10.571307325368974
+links,scan,cold,0,64,0,layoutpoint layoutguard layoutlatest,layoutlatest,layoutguard,stop_s,0.8681007550003415,0.6182822499995382,-0.24981850500080327,-28.777593333702953
+normal,replay,cold,288,default,0,latest point guard,latest,point,wall_s,57.437670874000105,63.64908956900035,6.211418695000248,10.814189712925712
+normal,replay,cold,288,default,0,latest point guard,latest,point,user_s,138.6,150.18,11.580000000000013,8.354978354978366
+normal,replay,cold,288,default,0,latest point guard,latest,point,system_s,3.1399999999999997,15.88,12.740000000000002,405.73248407643325
+normal,replay,cold,288,default,0,latest point guard,latest,point,cpu_s,141.73999999999998,166.06,24.32000000000002,17.15817694369975
+normal,replay,cold,288,default,0,latest point guard,latest,point,read_bytes,11361251328,5024018432,-6337232896,-55.7793566310938
+normal,replay,cold,288,default,0,latest point guard,latest,point,write_bytes,538173440,538226688,53248,0.00989420808280691
+normal,replay,cold,288,default,0,latest point guard,latest,point,device_reads,4944,489860,484916,9808.171521035598
+normal,replay,cold,288,default,0,latest point guard,latest,point,device_read_bytes,11362091008,5024395264,-6337695744,-55.77930804759138
+normal,replay,cold,288,default,0,latest point guard,latest,point,device_write_bytes,462766080,571572224,108806144,23.512126040007082
+normal,replay,cold,288,default,0,latest point guard,latest,point,major,2221,347,-1874,-84.37640702386312
+normal,replay,cold,288,default,0,latest point guard,latest,point,minor,432668,827425,394757,91.2378544287999
+normal,replay,cold,288,default,0,latest point guard,latest,point,peak_MiB,11457.7890625,5673.328125,-5784.4609375,-50.48496621771352
+normal,replay,cold,288,default,0,latest point guard,latest,point,anon_end_MiB,771.2421875,773.03515625,1.79296875,0.23247804374031342
+normal,replay,cold,288,default,0,latest point guard,latest,point,post,0.9999913569763246,0.442078416713303,-0.5579129402630216,-55.791776235945065
+normal,replay,cold,288,default,0,latest point guard,latest,point,cg_workingset_refault_file,239,131,-108,-45.18828451882845
+normal,replay,cold,288,default,0,latest point guard,latest,point,startup_s,6.584842717000356,6.480243142999825,-0.10459957400053099,-1.5884900899831977
+normal,replay,cold,288,default,0,latest point guard,latest,point,stop_s,2.9743847149984504,3.38847382700078,0.4140891120023298,13.921841042090803
+normal,replay,cold,288,default,0,latest point guard,latest,point,first36_s,9.230812421999872,8.85491261900097,-0.3758998029989016,-4.0722288116592695
+normal,replay,cold,288,default,0,latest point guard,latest,point,later_s,48.20685845200023,54.79417694999938,6.587318497999149,13.664691518029887
+normal,replay,cold,288,default,0,latest point guard,latest,guard,wall_s,57.437670874000105,63.7284717929997,6.290800918999594,10.952395567709562
+normal,replay,cold,288,default,0,latest point guard,latest,guard,user_s,138.6,154.46,15.860000000000014,11.443001443001453
+normal,replay,cold,288,default,0,latest point guard,latest,guard,system_s,3.1399999999999997,4.199999999999999,1.0599999999999996,33.757961783439484
+normal,replay,cold,288,default,0,latest point guard,latest,guard,cpu_s,141.73999999999998,158.66,16.920000000000016,11.937350077606899
+normal,replay,cold,288,default,0,latest point guard,latest,guard,read_bytes,11361251328,11361255424,4096,3.605236678380081e-05
+normal,replay,cold,288,default,0,latest point guard,latest,guard,write_bytes,538173440,538198016,24576,0.004566557576680112
+normal,replay,cold,288,default,0,latest point guard,latest,guard,device_reads,4944,6215,1271,25.707928802588995
+normal,replay,cold,288,default,0,latest point guard,latest,guard,device_read_bytes,11362091008,11361316864,-774144,-0.006813393762247886
+normal,replay,cold,288,default,0,latest point guard,latest,guard,device_write_bytes,462766080,493355008,30588928,6.610019472473004
+normal,replay,cold,288,default,0,latest point guard,latest,guard,major,2221,2222,1,0.045024763619991
+normal,replay,cold,288,default,0,latest point guard,latest,guard,minor,432668,433189,521,0.12041565357271626
+normal,replay,cold,288,default,0,latest point guard,latest,guard,peak_MiB,11457.7890625,11466.1171875,8.328125,0.07268527073217795
+normal,replay,cold,288,default,0,latest point guard,latest,guard,anon_end_MiB,771.2421875,778.31640625,7.07421875,0.9172499721431538
+normal,replay,cold,288,default,0,latest point guard,latest,guard,post,0.9999913569763246,0.9999963987401352,5.04176381066479e-06,0.0005041807387125404
+normal,replay,cold,288,default,0,latest point guard,latest,guard,cg_workingset_refault_file,239,49,-190,-79.4979079497908
+normal,replay,cold,288,default,0,latest point guard,latest,guard,startup_s,6.584842717000356,6.605870215998948,0.02102749899859191,0.3193318337627771
+normal,replay,cold,288,default,0,latest point guard,latest,guard,stop_s,2.9743847149984504,4.1422185150004225,1.1678338000019721,39.2630379692689
+normal,replay,cold,288,default,0,latest point guard,latest,guard,first36_s,9.230812421999872,9.806823862998499,0.5760114409986272,6.240094746436558
+normal,replay,cold,288,default,0,latest point guard,latest,guard,later_s,48.20685845200023,53.9216479300012,5.7147894780009665,11.854722878677535
+normal,replay,cold,288,default,0,latest point guard,point,guard,wall_s,63.64908956900035,63.7284717929997,0.07938222399934602,0.12471855377175471
+normal,replay,cold,288,default,0,latest point guard,point,guard,user_s,150.18,154.46,4.280000000000001,2.8499134372086834
+normal,replay,cold,288,default,0,latest point guard,point,guard,system_s,15.88,4.199999999999999,-11.680000000000001,-73.55163727959699
+normal,replay,cold,288,default,0,latest point guard,point,guard,cpu_s,166.06,158.66,-7.400000000000006,-4.4562206431410365
+normal,replay,cold,288,default,0,latest point guard,point,guard,read_bytes,5024018432,11361255424,6337236992,126.13880856080426
+normal,replay,cold,288,default,0,latest point guard,point,guard,write_bytes,538226688,538198016,-28672,-0.005327123429449861
+normal,replay,cold,288,default,0,latest point guard,point,guard,device_reads,489860,6215,-483645,-98.73127015882089
+normal,replay,cold,288,default,0,latest point guard,point,guard,device_read_bytes,5024395264,11361316864,6336921600,126.12307087788864
+normal,replay,cold,288,default,0,latest point guard,point,guard,device_write_bytes,571572224,493355008,-78217216,-13.684572607922949
+normal,replay,cold,288,default,0,latest point guard,point,guard,major,347,2222,1875,540.3458213256484
+normal,replay,cold,288,default,0,latest point guard,point,guard,minor,827425,433189,-394236,-47.6461310692812
+normal,replay,cold,288,default,0,latest point guard,point,guard,peak_MiB,5673.328125,11466.1171875,5792.7890625,102.10565888078261
+normal,replay,cold,288,default,0,latest point guard,point,guard,anon_end_MiB,773.03515625,778.31640625,5.28125,0.6831836763568927
+normal,replay,cold,288,default,0,latest point guard,point,guard,post,0.442078416713303,0.9999963987401352,0.5579179820268323,126.20339761772483
+normal,replay,cold,288,default,0,latest point guard,point,guard,cg_workingset_refault_file,131,49,-82,-62.595419847328245
+normal,replay,cold,288,default,0,latest point guard,point,guard,startup_s,6.480243142999825,6.605870215998948,0.1256270729991229,1.938616657228818
+normal,replay,cold,288,default,0,latest point guard,point,guard,stop_s,3.38847382700078,4.1422185150004225,0.7537446879996423,22.244370961153326
+normal,replay,cold,288,default,0,latest point guard,point,guard,first36_s,8.85491261900097,9.806823862998499,0.9519112439975288,10.750091897631005
+normal,replay,cold,288,default,0,latest point guard,point,guard,later_s,54.79417694999938,53.9216479300012,-0.8725290199981828,-1.5923754467457014
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,wall_s,58.94752614599929,62.35604245700051,3.4085163110012218,5.7822889845438485
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,user_s,134.36999999999998,144.32,9.950000000000017,7.404926694946803
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,system_s,5.279999999999999,15.8,10.520000000000001,199.2424242424243
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,cpu_s,139.64999999999998,160.12,20.470000000000027,14.658073755818139
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,read_bytes,11361255424,5024219136,-6337036288,-55.777606008341074
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,write_bytes,538152960,538230784,77824,0.014461315979754157
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,device_reads,4865,489890,485025,9969.681397738952
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,device_read_bytes,11361263616,5024219136,-6337044480,-55.77763789474595
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,device_write_bytes,493158400,464953344,-28205056,-5.719269102990033
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,major,2229,345,-1884,-84.52220726783311
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,minor,445578,830856,385278,86.46701587600825
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,peak_MiB,11447.9140625,5665.41796875,-5782.49609375,-50.51135134471141
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,anon_end_MiB,758.1171875,764.953125,6.8359375,0.9016993167695463
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,post,0.9999891962204057,0.4420957027606538,-0.5578934934597519,-55.78995208832113
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,cg_workingset_refault_file,20,33,13,65.0
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,startup_s,6.576986633999695,7.5344579339998745,0.9574713000001793,14.557902475436652
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,stop_s,2.8249634910007444,3.377934729000117,0.5529712379993725,19.574456086279625
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,first36_s,11.030634917999123,9.239729941000405,-1.7909049769987178,-16.23573792725591
+observe,replay,cold,288,default,0,guardcount hint skip,skip,hint,later_s,47.91689122800017,53.11631251600011,5.1994212879999395,10.850915313474395
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,wall_s,62.35604245700051,58.9358722900015,-3.4201701669990143,-5.484905764116598
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,user_s,144.32,139.84,-4.47999999999999,-3.1042128603104144
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,system_s,15.8,4.24,-11.56,-73.16455696202532
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,cpu_s,160.12,144.08,-16.039999999999992,-10.017486884836368
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,read_bytes,5024219136,11361230848,6337011712,126.12928577484722
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,write_bytes,538230784,538128384,-102400,-0.01902529603360628
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,device_reads,489890,5055,-484835,-98.96813570393354
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,device_read_bytes,5024219136,11366551552,6342332416,126.23518688815408
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,device_write_bytes,464953344,465408000,454656,0.09778529520587768
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,major,345,2221,1876,543.768115942029
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,minor,830856,453078,-377778,-45.468528842543115
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,peak_MiB,5665.41796875,11462.03125,5796.61328125,102.31572168591379
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,anon_end_MiB,764.953125,773.16015625,8.20703125,1.0728802826970607
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,post,0.4420957027606538,0.9999884759684328,0.557892773207779,126.19276091670508
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,cg_workingset_refault_file,33,1313,1280,3878.787878787879
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,startup_s,7.5344579339998745,7.56414448599935,0.02968655199947534,0.39401045515845645
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,stop_s,3.377934729000117,3.0340030110000953,-0.34393171800002165,-10.181715917933882
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,first36_s,9.239729941000405,11.037806091000675,1.79807615000027,19.460267361511093
+observe,replay,cold,288,default,0,guardcount hint skip,hint,guardcount,later_s,53.11631251600011,47.89806619900082,-5.218246316999284,-9.824187843287133
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,wall_s,8.525331644999824,9.444967383000403,0.9196357380005793,10.787096341758776
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,user_s,18.5,21.05,2.5500000000000007,13.783783783783786
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,system_s,2.84,3.32,0.48,16.901408450704228
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,cpu_s,21.34,24.37,3.030000000000001,14.198687910028122
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,read_bytes,2023882752,2023886848,4096,0.00020238326533255618
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,write_bytes,65105920,65089536,-16384,-0.02516514627241271
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,device_reads,80728,80746,18,0.02229709642255475
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,device_read_bytes,2023886848,2023886848,0,0.0
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,device_write_bytes,0,0,0,
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,major,334,334,0,0.0
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,minor,188351,187709,-642,-0.3408529819326683
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,peak_MiB,2092.48828125,2091.5703125,-0.91796875,-0.04386971999917861
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,anon_end_MiB,573.9765625,571.390625,-2.5859375,-0.4505301555758211
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,post,0.17831242081729873,0.17831242081729873,0.0,0.0
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,cg_workingset_refault_file,5,3,-2,-40.0
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,startup_s,8.23044042299989,7.050191592999909,-1.1802488299999823,-14.340044631169283
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,stop_s,0.5722187679984927,0.9221156359999441,0.34989686800145137,61.14739459268716
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,residentcount,first36_s,8.525330032000056,9.44496565100053,0.9196356190004735,10.787096986845041
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,wall_s,8.525331644999824,15.93882720900001,7.413495564000186,86.95844188475954
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,user_s,18.5,22.060000000000002,3.5600000000000023,19.243243243243256
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,system_s,2.84,10.76,7.92,278.8732394366197
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,cpu_s,21.34,32.82,11.48,53.79568884723524
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,read_bytes,2023882752,40153198592,38129315840,1883.9686144032123
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,write_bytes,65105920,65413120,307200,0.47184649260773825
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,device_reads,80728,140620,59892,74.18987216331385
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,device_read_bytes,2023886848,40153206784,38129319936,1883.9650039565847
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,device_write_bytes,0,78155776,78155776,
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,major,334,7756,7422,2222.1556886227545
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,minor,188351,189481,1130,0.5999437220933258
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,peak_MiB,2092.48828125,2661.6015625,569.11328125,27.197919641873742
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,anon_end_MiB,573.9765625,577.015625,3.0390625,0.5294750166736991
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,post,0.17831242081729873,0.646739455331053,0.46842703451375434,262.70017106307523
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,cg_workingset_refault_file,5,7030396,7030391,140607820.0
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,startup_s,8.23044042299989,6.790657788000317,-1.439782634999574,-17.493385055994263
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,stop_s,0.5722187679984927,0.8676054489988019,0.2953866810003092,51.62128499096822
+pressureobs,replay,cold,36,64,8192,hint guardcount residentcount,hint,guardcount,first36_s,8.525330032000056,15.938825477000137,7.4134954450000805,86.95845694152983
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,wall_s,7.865459826000006,4.4008496459991875,-3.464610180000818,-44.04841238331964
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,user_s,1.959999999999999,1.6300000000000008,-0.3299999999999983,-16.83673469387747
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,system_s,0.84,0.53,-0.30999999999999994,-36.9047619047619
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,cpu_s,2.799999999999999,2.160000000000001,-0.6399999999999979,-22.85714285714279
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,read_bytes,11269857280,1486123008,-9783734272,-86.81329345104182
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,device_reads,4361,14234,9873,226.39302912176106
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,device_read_bytes,11269857280,1486123008,-9783734272,-86.81329345104182
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,device_write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,major,2075,329,-1746,-84.144578313253
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,minor,21649,24174,2525,11.663356275116634
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,peak_MiB,1646.0234375,920.7421875,-725.28125,-44.06263200611322
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,anon_end_MiB,268.48828125,268.50390625,0.015625,0.005819620851701512
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,post,0.9919681101236456,0.1310318401789682,-0.8609362699446774,-86.79072050384407
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,cg_workingset_refault_file,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,startup_s,7.001597985001354,5.819650883999202,-1.1819471010021516,-16.881104906823968
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,point,stop_s,0.46594145899871364,0.4179922830007854,-0.04794917599792825,-10.290815524544389
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,wall_s,7.865459826000006,8.505468659999678,0.6400088339996728,8.13695382289112
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,user_s,1.959999999999999,1.8200000000000003,-0.1399999999999988,-7.142857142857085
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,system_s,0.84,1.02,0.18000000000000005,21.428571428571434
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,cpu_s,2.799999999999999,2.8400000000000003,0.04000000000000137,1.428571428571478
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,read_bytes,11269857280,11269857280,0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,device_reads,4361,4587,226,5.1822976381563866
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,device_read_bytes,11269857280,11269857280,0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,device_write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,major,2075,2075,0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,minor,21649,21629,-20,-0.09238302000092383
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,peak_MiB,1646.0234375,1645.5859375,-0.4375,-0.02657920841421798
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,anon_end_MiB,268.48828125,268.4375,-0.05078125,-0.018913767768029912
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,post,0.9919681101236456,0.9919681101236456,0.0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,cg_workingset_refault_file,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,startup_s,7.001597985001354,5.904679912000574,-1.0969180730007793,-15.666681739662424
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,guard,stop_s,0.46594145899871364,0.3655941630004236,-0.10034729599829006,-21.53646001236544
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,wall_s,4.4008496459991875,8.505468659999678,4.104619014000491,93.26878544310189
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,user_s,1.6300000000000008,1.8200000000000003,0.1899999999999995,11.656441717791376
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,system_s,0.53,1.02,0.49,92.45283018867924
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,cpu_s,2.160000000000001,2.8400000000000003,0.6799999999999993,31.481481481481435
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,read_bytes,1486123008,11269857280,9783734272,658.3394658001284
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,device_reads,14234,4587,-9647,-67.77434312210201
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,device_read_bytes,1486123008,11269857280,9783734272,658.3394658001284
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,device_write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,major,329,2075,1746,530.6990881458967
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,minor,24174,21629,-2545,-10.527839827914288
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,peak_MiB,920.7421875,1645.5859375,724.84375,78.72385558525306
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,anon_end_MiB,268.50390625,268.4375,-0.06640625,-0.02473194931405211
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,post,0.1310318401789682,0.9919681101236456,0.8609362699446774,657.0435619073794
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,cg_workingset_refault_file,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,startup_s,5.819650883999202,5.904679912000574,0.08502902800137235,1.461067505529495
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,guard,stop_s,0.4179922830007854,0.3655941630004236,-0.052398120000361814,-12.535666836763912
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,wall_s,7.865459826000006,4.396282556999722,-3.4691772690002836,-44.106477507298386
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,user_s,1.959999999999999,1.62,-0.33999999999999897,-17.34693877551016
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,system_s,0.84,0.5599999999999999,-0.28,-33.333333333333336
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,cpu_s,2.799999999999999,2.18,-0.6199999999999988,-22.142857142857107
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,read_bytes,11269857280,1486123008,-9783734272,-86.81329345104182
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,device_reads,4361,14579,10218,234.30405870213255
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,device_read_bytes,11269857280,1486127104,-9783730176,-86.81325710630472
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,device_write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,major,2075,329,-1746,-84.144578313253
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,minor,21649,24181,2532,11.695690332116957
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,peak_MiB,1646.0234375,920.71875,-725.3046875,-44.06405589227827
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,anon_end_MiB,268.48828125,268.50390625,0.015625,0.005819620851701512
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,post,0.9919681101236456,0.1310318401789682,-0.8609362699446774,-86.79072050384407
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,cg_workingset_refault_file,0,1,1,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,startup_s,7.001597985001354,5.766676691000612,-1.234921294000742,-17.63770637283316
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,latest,resident,stop_s,0.46594145899871364,0.4715195869994204,0.0055781280007067835,1.1971735704081623
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,wall_s,4.4008496459991875,4.396282556999722,-0.004567088999465341,-0.10377743769586133
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,user_s,1.6300000000000008,1.62,-0.010000000000000675,-0.6134969325153785
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,system_s,0.53,0.5599999999999999,0.029999999999999916,5.66037735849055
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,cpu_s,2.160000000000001,2.18,0.01999999999999913,0.9259259259258852
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,read_bytes,1486123008,1486123008,0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,device_reads,14234,14579,345,2.4237740621048194
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,device_read_bytes,1486123008,1486127104,4096,0.0002756164851732112
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,device_write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,major,329,329,0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,minor,24174,24181,7,0.028956730371473484
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,peak_MiB,920.7421875,920.71875,-0.0234375,-0.0025455008272877687
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,anon_end_MiB,268.50390625,268.50390625,0.0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,post,0.1310318401789682,0.1310318401789682,0.0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,cg_workingset_refault_file,0,1,1,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,startup_s,5.819650883999202,5.766676691000612,-0.0529741929985903,-0.9102641044025479
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,point,resident,stop_s,0.4179922830007854,0.4715195869994204,0.053527303998635034,12.80581153660544
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,wall_s,8.505468659999678,4.396282556999722,-4.109186102999956,-48.31228315877554
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,user_s,1.8200000000000003,1.62,-0.20000000000000018,-10.989010989010998
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,system_s,1.02,0.5599999999999999,-0.4600000000000001,-45.09803921568628
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,cpu_s,2.8400000000000003,2.18,-0.6600000000000001,-23.23943661971831
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,read_bytes,11269857280,1486123008,-9783734272,-86.81329345104182
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,device_reads,4587,14579,9992,217.83300632221494
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,device_read_bytes,11269857280,1486127104,-9783730176,-86.81325710630472
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,device_write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,major,2075,329,-1746,-84.144578313253
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,minor,21629,24181,2552,11.798973600258911
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,peak_MiB,1645.5859375,920.71875,-724.8671875,-44.04918460844589
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,anon_end_MiB,268.4375,268.50390625,0.06640625,0.024738067520372525
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,post,0.9919681101236456,0.1310318401789682,-0.8609362699446774,-86.79072050384407
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,cg_workingset_refault_file,0,1,1,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,startup_s,5.904679912000574,5.766676691000612,-0.13800322099996265,-2.3371837772185953
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,resident,stop_s,0.3655941630004236,0.4715195869994204,0.10592542399899685,28.973499776273542
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,wall_s,4.396282556999722,4.001913670001159,-0.39436888699856354,-8.9705081938069
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,user_s,1.62,1.46,-0.16000000000000014,-9.876543209876552
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,system_s,0.5599999999999999,0.51,-0.04999999999999993,-8.928571428571416
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,cpu_s,2.18,1.97,-0.2100000000000002,-9.633027522935787
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,read_bytes,1486123008,1486123008,0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,device_reads,14579,14254,-325,-2.22923382948076
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,device_read_bytes,1486127104,1486123008,-4096,-0.00027561572553083587
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,device_write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,major,329,329,0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,minor,24181,24165,-16,-0.06616765228898722
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,peak_MiB,920.71875,920.67578125,-0.04296875,-0.004666870311916641
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,anon_end_MiB,268.50390625,268.5078125,0.00390625,0.0014548205478854184
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,post,0.1310318401789682,0.1310318401789682,0.0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,cg_workingset_refault_file,1,0,-1,-100.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,startup_s,5.766676691000612,5.3140614419990015,-0.4526152490016102,-7.848805703082934
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,resident,residentcount,stop_s,0.4715195869994204,0.31487176999871735,-0.15664781700070307,-33.221910885516536
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,wall_s,8.505468659999678,5.670385928999167,-2.8350827310005116,-33.332469312756466
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,user_s,1.8200000000000003,1.62,-0.20000000000000018,-10.989010989010998
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,system_s,1.02,0.72,-0.30000000000000004,-29.411764705882355
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,cpu_s,2.8400000000000003,2.34,-0.5000000000000004,-17.605633802816914
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,read_bytes,11269857280,11269857280,0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,device_reads,4587,4522,-65,-1.4170481796381076
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,device_read_bytes,11269857280,11269857280,0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,device_write_bytes,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,major,2075,2075,0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,minor,21629,21599,-30,-0.13870266771464237
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,peak_MiB,1645.5859375,1642.70703125,-2.87890625,-0.1749471835165096
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,anon_end_MiB,268.4375,268.5234375,0.0859375,0.0320139697322468
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,post,0.9919681101236456,0.9919681101236456,0.0,0.0
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,cg_workingset_refault_file,0,0,0,
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,startup_s,5.904679912000574,6.098744805998649,0.1940648939980747,3.2866285199246854
+real,lookup,cold,0,64,0,latest point resident guard guardcount residentcount,guard,guardcount,stop_s,0.3655941630004236,0.3149117369994201,-0.05068242600100348,-13.86302931782441
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,wall_s,0.940996137998809,0.822467586998755,-0.118528551000054,-12.596071993677407
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,user_s,0.6799999999999997,0.5600000000000005,-0.11999999999999922,-17.647058823529303
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,system_s,0.15000000000000002,0.16000000000000003,0.010000000000000009,6.666666666666671
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,cpu_s,0.8299999999999997,0.7200000000000005,-0.10999999999999921,-13.253012048192682
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,write_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,device_reads,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,device_read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,device_write_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,major,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,minor,23610,23608,-2,-0.00847098686997035
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,peak_MiB,1660.3203125,1665.52734375,5.20703125,0.31361606617698956
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,anon_end_MiB,268.39453125,268.22265625,-0.171875,-0.0640381900478831
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,post,1.0,0.9999985594960541,-1.4405039459042257e-06,-0.00014405039459042257
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,cg_workingset_refault_file,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,startup_s,5.176385976999882,5.643899460001194,0.4675134830013121,9.031658092704141
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,point,stop_s,0.26465380499939783,0.264838957999018,0.00018515299962018616,0.06996045253179241
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,wall_s,0.940996137998809,1.0036726599992107,0.06267652200040175,6.660656666848198
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,user_s,0.6799999999999997,0.71,0.03000000000000025,4.4117647058823914
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,system_s,0.15000000000000002,0.17999999999999994,0.029999999999999916,19.99999999999994
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,cpu_s,0.8299999999999997,0.8899999999999999,0.060000000000000164,7.228915662650624
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,write_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,device_reads,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,device_read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,device_write_bytes,0,57344,57344,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,major,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,minor,23610,23679,69,0.29224904701397714
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,peak_MiB,1660.3203125,1665.98828125,5.66796875,0.34137802852424
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,anon_end_MiB,268.39453125,268.5078125,0.11328125,0.04220698889519568
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,post,1.0,1.0,0.0,0.0
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,cg_workingset_refault_file,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,startup_s,5.176385976999882,6.265932475000227,1.0895464980003453,21.04840139126994
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,guard,stop_s,0.26465380499939783,0.31517949599947315,0.05052569100007531,19.091239213503947
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,wall_s,0.822467586998755,1.0036726599992107,0.18120507300045574,22.031880145172217
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,user_s,0.5600000000000005,0.71,0.14999999999999947,26.785714285714167
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,system_s,0.16000000000000003,0.17999999999999994,0.019999999999999907,12.49999999999994
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,cpu_s,0.7200000000000005,0.8899999999999999,0.16999999999999937,23.611111111111004
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,write_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,device_reads,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,device_read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,device_write_bytes,0,57344,57344,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,major,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,minor,23608,23679,71,0.3007455099966113
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,peak_MiB,1665.52734375,1665.98828125,0.4609375,0.027675168572266196
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,anon_end_MiB,268.22265625,268.5078125,0.28515625,0.10631326003058326
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,post,0.9999985594960541,1.0,1.4405039459042257e-06,0.0001440506020958833
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,cg_workingset_refault_file,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,startup_s,5.643899460001194,6.265932475000227,0.6220330149990332,11.021334086608652
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,guard,stop_s,0.264838957999018,0.31517949599947315,0.050340538000455126,19.007980691663114
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,wall_s,0.940996137998809,0.8424781789999543,-0.09851795899885474,-10.469539142675997
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,user_s,0.6799999999999997,0.5600000000000005,-0.11999999999999922,-17.647058823529303
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,system_s,0.15000000000000002,0.16000000000000003,0.010000000000000009,6.666666666666671
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,cpu_s,0.8299999999999997,0.7200000000000005,-0.10999999999999921,-13.253012048192682
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,write_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,device_reads,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,device_read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,device_write_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,major,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,minor,23610,23598,-12,-0.05082592121982211
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,peak_MiB,1660.3203125,1665.8046875,5.484375,0.3303202977588097
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,anon_end_MiB,268.39453125,268.1953125,-0.19921875,-0.07422608391913724
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,post,1.0,1.0,0.0,0.0
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,cg_workingset_refault_file,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,startup_s,5.176385976999882,5.914682014999926,0.7382960380000441,14.262770227732208
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,latest,resident,stop_s,0.26465380499939783,0.26523075699878973,0.0005769519993918948,0.21800253330693942
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,wall_s,0.822467586998755,0.8424781789999543,0.020010592001199257,2.4329946027684066
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,user_s,0.5600000000000005,0.5600000000000005,0.0,0.0
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,system_s,0.16000000000000003,0.16000000000000003,0.0,0.0
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,cpu_s,0.7200000000000005,0.7200000000000005,0.0,0.0
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,write_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,device_reads,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,device_read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,device_write_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,major,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,minor,23608,23598,-10,-0.04235852253473399
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,peak_MiB,1665.52734375,1665.8046875,0.27734375,0.01665200820873644
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,anon_end_MiB,268.22265625,268.1953125,-0.02734375,-0.010194422194713464
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,post,0.9999985594960541,1.0,1.4405039459042257e-06,0.0001440506020958833
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,cg_workingset_refault_file,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,startup_s,5.643899460001194,5.914682014999926,0.27078255499873194,4.7977919684394
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,point,resident,stop_s,0.264838957999018,0.26523075699878973,0.0003917989997717086,0.14793858227351936
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,wall_s,1.0036726599992107,0.8424781789999543,-0.16119448099925648,-16.060463478140697
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,user_s,0.71,0.5600000000000005,-0.14999999999999947,-21.12676056338021
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,system_s,0.17999999999999994,0.16000000000000003,-0.019999999999999907,-11.111111111111063
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,cpu_s,0.8899999999999999,0.7200000000000005,-0.16999999999999937,-19.10112359550555
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,write_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,device_reads,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,device_read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,device_write_bytes,57344,0,-57344,-100.0
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,major,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,minor,23679,23598,-81,-0.34207525655644244
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,peak_MiB,1665.98828125,1665.8046875,-0.18359375,-0.011020110529363905
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,anon_end_MiB,268.5078125,268.1953125,-0.3125,-0.11638395065320492
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,post,1.0,1.0,0.0,0.0
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,cg_workingset_refault_file,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,startup_s,6.265932475000227,5.914682014999926,-0.35125046000030125,-5.605717287917127
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,resident,stop_s,0.31517949599947315,0.26523075699878973,-0.04994873900068342,-15.847712060801985
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,wall_s,0.8424781789999543,1.5534902439994767,0.7110120649995224,84.39530930563853
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,user_s,0.5600000000000005,1.21,0.6499999999999995,116.07142857142837
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,system_s,0.16000000000000003,0.19999999999999996,0.039999999999999925,24.999999999999947
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,cpu_s,0.7200000000000005,1.41,0.6899999999999994,95.83333333333319
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,write_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,device_reads,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,device_read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,device_write_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,major,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,minor,23598,23681,83,0.3517247224341046
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,peak_MiB,1665.8046875,1665.76953125,-0.03515625,-0.0021104665068965357
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,anon_end_MiB,268.1953125,268.52734375,0.33203125,0.12380203326633459
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,post,1.0,0.9998753964086796,-0.00012460359132038246,-0.012460359132038246
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,cg_workingset_refault_file,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,startup_s,5.914682014999926,5.901714235000327,-0.01296777999959886,-0.21924728948592553
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,resident,residentcount,stop_s,0.26523075699878973,0.3721836889999395,0.10695293200114975,40.324483182633976
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,wall_s,1.0036726599992107,1.0491434619998472,0.04547080200063647,4.530441429048413
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,user_s,0.71,0.7400000000000002,0.03000000000000025,4.225352112676092
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,system_s,0.17999999999999994,0.12,-0.05999999999999994,-33.333333333333314
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,cpu_s,0.8899999999999999,0.8600000000000002,-0.029999999999999694,-3.3707865168538986
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,write_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,device_reads,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,device_read_bytes,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,device_write_bytes,57344,0,-57344,-100.0
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,major,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,minor,23679,23650,-29,-0.1224713881498374
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,peak_MiB,1665.98828125,1660.51171875,-5.4765625,-0.3287275523865573
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,anon_end_MiB,268.5078125,268.515625,0.0078125,0.0029095987663301233
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,post,1.0,1.0,0.0,0.0
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,cg_workingset_refault_file,0,0,0,
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,startup_s,6.265932475000227,6.255728791000365,-0.010203683999861823,-0.16284382317512053
+real,lookup,warm,0,64,0,residentcount guardcount guard resident point latest,guard,guardcount,stop_s,0.31517949599947315,0.26822975800132554,-0.04694973799814761,-14.896190454669073
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,wall_s,76.74592050899992,79.72411692199967,2.9781964129997505,3.8805924709059947
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,user_s,73.22,76.59,3.3700000000000045,4.602567604479657
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,system_s,1.05,1.2800000000000002,0.2300000000000002,21.904761904761923
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,cpu_s,74.27,77.87,3.6000000000000085,4.847179210986951
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,read_bytes,11361206272,11369586688,8380416,0.07376343496776185
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,write_bytes,8192,8192,0,0.0
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,device_reads,3909,3993,84,2.1488871834228704
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,device_read_bytes,11368783872,11371958272,3174400,0.027922071839347567
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,device_write_bytes,3014656,57344,-2957312,-98.09782608695652
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,major,657,658,1,0.15220700152207
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,minor,157961,157922,-39,-0.024689638581675225
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,peak_MiB,11230.37109375,11233.8203125,3.44921875,0.030713310550526528
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,anon_end_MiB,255.5625,255.5703125,0.0078125,0.0030569821472242603
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,post,0.9996153854464446,0.9998970039678681,0.00028161852142349897,0.028172687768078273
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,cg_workingset_refault_file,1849,622,-1227,-66.36019469983775
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,startup_s,5.815914832000999,6.142665121999016,0.32675028999801725,5.618209678727309
+repeat,scan,cold,0,64,0,prefetch stock,stock,prefetch,stop_s,0.8685551819999091,0.8680200159997185,-0.0005351660001906566,-0.06161565911775455
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,wall_s,60.99116048699943,9.766348000999642,-51.22481248599979,-83.98727303593218
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,user_s,31.07,22.310000000000002,-8.759999999999998,-28.19439974251689
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,system_s,85.2,3.39,-81.81,-96.02112676056338
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,cpu_s,116.27000000000001,25.700000000000003,-90.57000000000001,-77.89627590952094
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,read_bytes,212499726336,2023903232,-210475823104,-99.04757372308336
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,write_bytes,65671168,65105920,-565248,-0.8607247551924156
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,device_reads,832507,81911,-750596,-90.16092357181381
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,device_read_bytes,212503027712,2025074688,-210477953024,-99.0470372541023
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,device_write_bytes,68165632,0,-68165632,-100.0
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,major,54810,338,-54472,-99.38332421091042
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,minor,249769,187939,-61830,-24.75487350311688
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,peak_MiB,1079.9765625,2095.125,1015.1484375,93.99726556565898
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,anon_end_MiB,570.53515625,572.1328125,1.59765625,0.2800276604339402
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,post,0.6540853052031723,0.17831242081729873,-0.4757728843858736,-72.73865971321413
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,cg_workingset_refault_file,49106956,343,-49106613,-99.99930152461496
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,startup_s,7.422722426001201,7.873459156000536,0.4507367299993348,6.07239101950573
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,stop_s,1.232050395999977,1.0722721069996624,-0.15977828900031454,-12.968486477424706
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,point,first36_s,60.99112660500032,9.766346779000742,-51.224779825999576,-83.9872661440557
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,wall_s,60.99116048699943,9.822572332001073,-51.16858815499836,-83.89508864305868
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,user_s,31.07,22.57,-8.5,-27.35757965883489
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,system_s,85.2,3.6800000000000006,-81.52,-95.68075117370891
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,cpu_s,116.27000000000001,26.25,-90.02000000000001,-77.423239012643
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,read_bytes,212499726336,2023899136,-210475827200,-99.04757565061526
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,write_bytes,65671168,65101824,-569344,-0.8669618910996071
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,device_reads,832507,82091,-750416,-90.13930213199409
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,device_read_bytes,212503027712,2023911424,-210479116288,-99.04758466465572
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,device_write_bytes,68165632,0,-68165632,-100.0
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,major,54810,333,-54477,-99.39244663382594
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,minor,249769,187809,-61960,-24.806921595554293
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,peak_MiB,1079.9765625,2077.0703125,997.09375,92.3254989619277
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,anon_end_MiB,570.53515625,557.2109375,-13.32421875,-2.3353896081666745
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,post,0.6540853052031723,0.17831242081729873,-0.4757728843858736,-72.73865971321413
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,cg_workingset_refault_file,49106956,15,-49106941,-99.99996945442922
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,startup_s,7.422722426001201,8.44397152000056,1.0212490939993586,13.758416863629508
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,stop_s,1.232050395999977,0.6686341450003965,-0.5634162509995804,-45.72996793222011
+repeatlimit,replay,cold,36,64,8192,latest resident point,latest,resident,first36_s,60.99112660500032,9.82257034900067,-51.16855625599965,-83.89508294769657
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,wall_s,9.766348000999642,9.822572332001073,0.05622433100143098,0.5756945277362234
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,user_s,22.310000000000002,22.57,0.259999999999998,1.165396683101739
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,system_s,3.39,3.6800000000000006,0.2900000000000005,8.554572271386444
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,cpu_s,25.700000000000003,26.25,0.5499999999999972,2.140077821011662
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,read_bytes,2023903232,2023899136,-4096,-0.00020238121740397518
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,write_bytes,65105920,65101824,-4096,-0.0062912865681031774
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,device_reads,81911,82091,180,0.219750705033512
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,device_read_bytes,2025074688,2023911424,-1163264,-0.05744301713379571
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,device_write_bytes,0,0,0,
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,major,338,333,-5,-1.4792899408284024
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,minor,187939,187809,-130,-0.06917138007545001
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,peak_MiB,2095.125,2077.0703125,-18.0546875,-0.8617475090985025
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,anon_end_MiB,572.1328125,557.2109375,-14.921875,-2.608113828465309
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,post,0.17831242081729873,0.17831242081729873,0.0,0.0
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,cg_workingset_refault_file,343,15,-328,-95.6268221574344
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,startup_s,7.873459156000536,8.44397152000056,0.5705123640000238,7.246019223522914
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,stop_s,1.0722721069996624,0.6686341450003965,-0.4036379619992658,-37.643239935494556
+repeatlimit,replay,cold,36,64,8192,latest resident point,point,resident,first36_s,9.766346779000742,9.82257034900067,0.05622356999992917,0.5756868076896381
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,wall_s,56.27511352700094,60.744645076998495,4.469531549997555,7.942287931330538
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,user_s,134.79000000000002,145.11,10.319999999999993,7.656354328956148
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,system_s,4.0,4.64,0.6399999999999997,15.999999999999993
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,cpu_s,138.79000000000002,149.75,10.95999999999998,7.896822537646789
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,read_bytes,225280,73728,-151552,-67.27272727272727
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,write_bytes,538173440,538210304,36864,0.006849836365020169
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,device_reads,23,33,10,43.47826086956522
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,device_read_bytes,225280,151552,-73728,-32.72727272727273
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,device_write_bytes,463114240,491737088,28622848,6.1805156326007165
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,major,11,1,-10,-90.9090909090909
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,minor,440558,441294,736,0.16706086372282425
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,peak_MiB,11451.7421875,11455.59765625,3.85546875,0.03366709350310372
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,anon_end_MiB,761.02734375,761.36328125,0.3359375,0.04414263203009912
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,post,0.9997115390848335,0.9999683089131902,0.0002567698283567621,0.025684391778834227
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,cg_workingset_refault_file,81,65,-16,-19.753086419753085
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,startup_s,6.090787633000218,6.48028735600019,0.3894997229999717,6.394899091369416
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,stop_s,2.623177074998239,2.7727071799999976,0.14953010500175878,5.700343542452588
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,first36_s,7.719008707001194,7.972707833998356,0.25369912699716224,3.2866801506138397
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,point,later_s,48.556104819999746,52.77193724300014,4.215832423000393,8.682394188390367
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,wall_s,56.27511352700094,57.4692113229994,1.1940977959984593,2.121893180056453
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,user_s,134.79000000000002,141.23,6.439999999999969,4.777802507604398
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,system_s,4.0,3.6100000000000003,-0.3899999999999997,-9.749999999999993
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,cpu_s,138.79000000000002,144.84,6.049999999999983,4.359103681821444
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,read_bytes,225280,65536,-159744,-70.9090909090909
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,write_bytes,538173440,538226688,53248,0.00989420808280691
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,device_reads,23,16,-7,-30.434782608695652
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,device_read_bytes,225280,65536,-159744,-70.9090909090909
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,device_write_bytes,463114240,463949824,835584,0.18042718790076503
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,major,11,8,-3,-27.272727272727273
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,minor,440558,448099,7541,1.7116928985513826
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,peak_MiB,11451.7421875,11453.93359375,2.19140625,0.019136007553435853
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,anon_end_MiB,761.02734375,759.953125,-1.07421875,-0.14115376521252623
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,post,0.9997115390848335,0.9999798329447573,0.0002682938599238849,0.026837127454734523
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,cg_workingset_refault_file,81,32,-49,-60.49382716049383
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,startup_s,6.090787633000218,7.060545263999302,0.9697576309990836,15.921711434246765
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,stop_s,2.623177074998239,2.72819536300085,0.10501828800261137,4.003476890811188
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,first36_s,7.719008707001194,8.2789954939999,0.5599867869987065,7.254646396379818
+repeatwarm,replay,warm,288,default,0,resident latest point,latest,resident,later_s,48.556104819999746,49.1902158289995,0.6341110089997528,1.3059346736119763
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,wall_s,60.744645076998495,57.4692113229994,-3.2754337539990956,-5.392135800361056
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,user_s,145.11,141.23,-3.880000000000024,-2.6738336434429217
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,system_s,4.64,3.6100000000000003,-1.0299999999999994,-22.198275862068954
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,cpu_s,149.75,144.84,-4.909999999999997,-3.2787979966610994
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,read_bytes,73728,65536,-8192,-11.11111111111111
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,write_bytes,538210304,538226688,16384,0.0030441631975890227
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,device_reads,33,16,-17,-51.515151515151516
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,device_read_bytes,151552,65536,-86016,-56.75675675675676
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,device_write_bytes,491737088,463949824,-27787264,-5.650837546750186
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,major,1,8,7,700.0
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,minor,441294,448099,6805,1.5420558629847676
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,peak_MiB,11455.59765625,11453.93359375,-1.6640625,-0.014526195401879471
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,anon_end_MiB,761.36328125,759.953125,-1.41015625,-0.1852146386262307
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,post,0.9999683089131902,0.9999798329447573,1.1524031567122783e-05,0.0011524396787781816
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,cg_workingset_refault_file,65,32,-33,-50.76923076923077
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,startup_s,6.48028735600019,7.060545263999302,0.5802579079991119,8.954200271101294
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,stop_s,2.7727071799999976,2.72819536300085,-0.04451181699914741,-1.6053558529446825
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,first36_s,7.972707833998356,8.2789954939999,0.3062876600015443,3.8417017954104478
+repeatwarm,replay,warm,288,default,0,resident latest point,point,resident,later_s,52.77193724300014,49.1902158289995,-3.58172141400064,-6.787170608325038
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,wall_s,58.78735378300007,60.85408645999996,2.066732676999891,3.5156075992614957
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,user_s,135.66,142.39999999999998,6.739999999999981,4.968303110717957
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,system_s,4.949999999999999,15.31,10.360000000000001,209.29292929292936
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,cpu_s,140.60999999999999,157.70999999999998,17.099999999999994,12.161297205035202
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,read_bytes,11361259520,5023993856,-6337265664,-55.77960483029262
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,write_bytes,538177536,538218496,40960,0.0076108713686629985
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,device_reads,5069,489822,484753,9563.089366739001
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,device_read_bytes,11361259520,5023997952,-6337261568,-55.77956877795183
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,device_write_bytes,491307008,492892160,1585152,0.32263981058458663
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,major,2224,344,-1880,-84.53237410071942
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,minor,434196,822048,387852,89.32647928585247
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,peak_MiB,11451.3828125,5650.36328125,-5801.01953125,-50.65780811132935
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,anon_end_MiB,761.00390625,748.39453125,-12.609375,-1.6569395894608787
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,post,0.9999830740786356,0.4420802173432354,-0.5579028567354003,-55.791229991511685
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,cg_workingset_refault_file,23,20,-3,-13.043478260869565
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,startup_s,6.701361581999663,6.339135645999704,-0.3622259359999589,-5.405258790585538
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,stop_s,2.8848541200004547,2.7727158430006966,-0.11213827699975809,-3.887138563517396
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,first36_s,10.331454086999656,8.927794361999986,-1.4036597249996703,-13.586274624846203
+reversal,replay,cold,288,default,0,guard resident point latest,latest,point,later_s,48.455899696000415,51.926292097999976,3.470392401999561,7.161960512077768
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,wall_s,58.78735378300007,57.094015578000835,-1.693338204999236,-2.8804463818014376
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,user_s,135.66,139.04,3.3799999999999955,2.491522924959454
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,system_s,4.949999999999999,3.3199999999999994,-1.63,-32.929292929292934
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,cpu_s,140.60999999999999,142.35999999999999,1.75,1.2445771993457082
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,read_bytes,11361259520,11361251328,-8192,-7.210468157671308e-05
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,write_bytes,538177536,538181632,4096,0.0007610871368662998
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,device_reads,5069,5138,69,1.3612152298283686
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,device_read_bytes,11361259520,11361255424,-4096,-3.605234078835654e-05
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,device_write_bytes,491307008,462905344,-28401664,-5.780838363290759
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,major,2224,2220,-4,-0.17985611510791366
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,minor,434196,438598,4402,1.0138278565440493
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,peak_MiB,11451.3828125,11449.984375,-1.3984375,-0.012211953114286826
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,anon_end_MiB,761.00390625,761.66796875,0.6640625,0.08726137862712187
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,post,0.9999830740786356,0.9999881158424463,5.04176381066479e-06,0.000504184914860701
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,cg_workingset_refault_file,23,28,5,21.73913043478261
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,startup_s,6.701361581999663,6.494571147000897,-0.2067904349987657,-3.085797303554245
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,stop_s,2.8848541200004547,3.0752719020001678,0.19041778199971304,6.600603499482429
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,first36_s,10.331454086999656,9.930334451000817,-0.40111963599883893,-3.88250901200421
+reversal,replay,cold,288,default,0,guard resident point latest,latest,guard,later_s,48.455899696000415,47.16368112700002,-1.292218569000397,-2.6667930574139307
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,wall_s,60.85408645999996,57.094015578000835,-3.760070881999127,-6.178830544881586
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,user_s,142.39999999999998,139.04,-3.359999999999985,-2.359550561797743
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,system_s,15.31,3.3199999999999994,-11.990000000000002,-78.31482691051602
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,cpu_s,157.70999999999998,142.35999999999999,-15.349999999999994,-9.73305434024475
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,read_bytes,5023993856,11361251328,6337257472,126.13983324106995
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,write_bytes,538218496,538181632,-36864,-0.00684926294320439
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,device_reads,489822,5138,-484684,-98.95104752338605
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,device_read_bytes,5023997952,11361255424,6337257472,126.1397304009092
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,device_write_bytes,492892160,462905344,-29986816,-6.083849254165455
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,major,344,2220,1876,545.3488372093024
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,minor,822048,438598,-383450,-46.645694655299934
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,peak_MiB,5650.36328125,11449.984375,5799.62109375,102.64156134872412
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,anon_end_MiB,748.39453125,761.66796875,13.2734375,1.7735882540229344
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,post,0.4420802173432354,0.9999881158424463,0.557907898499211,126.20060265353287
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,cg_workingset_refault_file,20,28,8,40.0
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,startup_s,6.339135645999704,6.494571147000897,0.1554355010011932,2.451998343011959
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,stop_s,2.7727158430006966,3.0752719020001678,0.30255605899947113,10.911902846562093
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,first36_s,8.927794361999986,9.930334451000817,1.0025400890008314,11.229426310131144
+reversal,replay,cold,288,default,0,guard resident point latest,point,guard,later_s,51.926292097999976,47.16368112700002,-4.762610970999958,-9.171868004770165
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,wall_s,58.78735378300007,66.05252606899921,7.265172285999142,12.358393121107044
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,user_s,135.66,151.78,16.120000000000005,11.882647795960493
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,system_s,4.949999999999999,14.32,9.370000000000001,189.29292929292933
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,cpu_s,140.60999999999999,166.1,25.49000000000001,18.128155892184065
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,read_bytes,11361259520,11368013824,6754304,0.05945030995999993
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,write_bytes,538177536,538230784,53248,0.009894132779261898
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,device_reads,5069,655737,650668,12836.220161767607
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,device_read_bytes,11361259520,11368013824,6754304,0.05945030995999993
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,device_write_bytes,491307008,463949824,-27357184,-5.568246240037349
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,major,2224,2166,-58,-2.6079136690647484
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,minor,434196,778427,344231,79.28009470377434
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,peak_MiB,11451.3828125,8496.13671875,-2955.24609375,-25.806892862966194
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,anon_end_MiB,761.00390625,761.08203125,0.078125,0.010266044544367277
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,post,0.9999830740786356,0.9998548692274505,-0.00012820485118514302,-0.012820702120710233
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,cg_workingset_refault_file,23,19,-4,-17.391304347826086
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,startup_s,6.701361581999663,7.044251244000407,0.34288966200074356,5.116716324064198
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,stop_s,2.8848541200004547,3.430502590001197,0.5456484700007422,18.91424825324118
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,first36_s,10.331454086999656,8.86089619699851,-1.470557890001146,-14.233793981154967
+reversal,replay,cold,288,default,0,guard resident point latest,latest,resident,later_s,48.455899696000415,57.1916298720007,8.735730176000288,18.0282075677182
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,wall_s,60.85408645999996,66.05252606899921,5.1984396089992515,8.542465940091372
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,user_s,142.39999999999998,151.78,9.380000000000024,6.587078651685411
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,system_s,15.31,14.32,-0.9900000000000002,-6.466361854996736
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,cpu_s,157.70999999999998,166.1,8.390000000000015,5.319890939065383
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,read_bytes,5023993856,11368013824,6344019968,126.27443722733724
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,write_bytes,538218496,538230784,12288,0.0022830876477347964
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,device_reads,489822,655737,165915,33.87250878890699
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,device_read_bytes,5023997952,11368013824,6344015872,126.27425274873997
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,device_write_bytes,492892160,463949824,-28942336,-5.871940831844435
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,major,344,2166,1822,529.6511627906976
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,minor,822048,778427,-43621,-5.306381135894741
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,peak_MiB,5650.36328125,8496.13671875,2845.7734375,50.364433149693774
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,anon_end_MiB,748.39453125,761.08203125,12.6875,1.6952956589365777
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,post,0.4420802173432354,0.9998548692274505,0.557774651884215,126.17046183072095
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,cg_workingset_refault_file,20,19,-1,-5.0
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,startup_s,6.339135645999704,7.044251244000407,0.7051155980007024,11.123213595305598
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,stop_s,2.7727158430006966,3.430502590001197,0.6577867470005003,23.723554242349927
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,first36_s,8.927794361999986,8.86089619699851,-0.06689816500147572,-0.7493246628329523
+reversal,replay,cold,288,default,0,guard resident point latest,point,resident,later_s,51.926292097999976,57.1916298720007,5.265337774000727,10.140022638364988
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,wall_s,57.094015578000835,66.05252606899921,8.958510490998378,15.690804719733576
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,user_s,139.04,151.78,12.740000000000009,9.162830840046038
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,system_s,3.3199999999999994,14.32,11.0,331.3253012048193
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,cpu_s,142.35999999999999,166.1,23.74000000000001,16.676032593425127
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,read_bytes,11361251328,11368013824,6762496,0.05952245756005513
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,write_bytes,538181632,538230784,49152,0.00913297613248904
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,device_reads,5138,655737,650599,12662.4951342935
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,device_read_bytes,11361255424,11368013824,6758400,0.05948638374702207
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,device_write_bytes,462905344,463949824,1044480,0.22563576194099846
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,major,2220,2166,-54,-2.4324324324324325
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,minor,438598,778427,339829,77.48074546623559
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,peak_MiB,11449.984375,8496.13671875,-2953.84765625,-25.7978313289183
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,anon_end_MiB,761.66796875,761.08203125,-0.5859375,-0.07692820547010826
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,post,0.9999881158424463,0.9998548692274505,-0.0001332466149958078,-0.0133248198538393
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,cg_workingset_refault_file,28,19,-9,-32.142857142857146
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,startup_s,6.494571147000897,7.044251244000407,0.5496800969995093,8.46368581631974
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,stop_s,3.0752719020001678,3.430502590001197,0.3552306880010292,11.55119609976555
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,first36_s,9.930334451000817,8.86089619699851,-1.069438254002307,-10.769408213582626
+reversal,replay,cold,288,default,0,guard resident point latest,guard,resident,later_s,47.16368112700002,57.1916298720007,10.027948745000685,21.26201455310056
+stats,none,cold,0,64,0,point guard resident latest,latest,point,wall_s,69.7497517690008,69.97288067500085,0.2231289060000563,0.3198992115972268
+stats,none,cold,0,64,0,point guard resident latest,latest,point,user_s,66.47,65.87,-0.5999999999999943,-0.9026628554234908
+stats,none,cold,0,64,0,point guard resident latest,latest,point,system_s,1.1199999999999999,1.29,0.17000000000000015,15.178571428571443
+stats,none,cold,0,64,0,point guard resident latest,latest,point,cpu_s,67.59,67.16000000000001,-0.4299999999999926,-0.6361887853232617
+stats,none,cold,0,64,0,point guard resident latest,latest,point,read_bytes,11361206272,11369586688,8380416,0.07376343496776185
+stats,none,cold,0,64,0,point guard resident latest,latest,point,write_bytes,8192,8192,0,0.0
+stats,none,cold,0,64,0,point guard resident latest,latest,point,device_reads,3919,4261,342,8.726715998979332
+stats,none,cold,0,64,0,point guard resident latest,latest,point,device_read_bytes,11361206272,11369889792,8683520,0.0764313206899585
+stats,none,cold,0,64,0,point guard resident latest,latest,point,device_write_bytes,909312,1183744,274432,30.18018018018018
+stats,none,cold,0,64,0,point guard resident latest,latest,point,major,657,658,1,0.15220700152207
+stats,none,cold,0,64,0,point guard resident latest,latest,point,minor,157938,157909,-29,-0.01836163557851815
+stats,none,cold,0,64,0,point guard resident latest,latest,point,peak_MiB,11233.15234375,11232.87109375,-0.28125,-0.0025037495388058576
+stats,none,cold,0,64,0,point guard resident latest,latest,point,anon_end_MiB,255.56640625,255.5625,-0.00390625,-0.0015284677111196026
+stats,none,cold,0,64,0,point guard resident latest,latest,point,post,0.9998156154949247,0.999775641510426,-3.997398449873124e-05,-0.0039981356441350915
+stats,none,cold,0,64,0,point guard resident latest,latest,point,cg_workingset_refault_file,0,76,76,
+stats,none,cold,0,64,0,point guard resident latest,latest,point,startup_s,7.900518562000798,7.625494470001286,-0.27502409199951217,-3.4810891189130073
+stats,none,cold,0,64,0,point guard resident latest,latest,point,stop_s,1.0710133309985395,1.1730013600008533,0.10198802900231385,9.522573253801351
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,wall_s,69.7497517690008,69.03487003100054,-0.7148817380002583,-1.0249237020481792
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,user_s,66.47,65.7,-0.769999999999996,-1.1584173311268182
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,system_s,1.1199999999999999,1.04,-0.07999999999999985,-7.14285714285713
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,cpu_s,67.59,66.74000000000001,-0.8499999999999943,-1.257582482615763
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,read_bytes,11361206272,11362086912,880640,0.007751289598274094
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,write_bytes,8192,8192,0,0.0
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,device_reads,3919,4255,336,8.573615718295484
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,device_read_bytes,11361206272,11362086912,880640,0.007751289598274094
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,device_write_bytes,909312,24576,-884736,-97.29729729729729
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,major,657,660,3,0.45662100456621
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,minor,157938,157953,15,0.00949739771302663
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,peak_MiB,11233.15234375,11163.859375,-69.29296875,-0.6168612926232931
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,anon_end_MiB,255.56640625,255.5625,-0.00390625,-0.0015284677111196026
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,post,0.9998156154949247,0.9913414909071789,-0.008474124587745768,-0.8475687373167242
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,cg_workingset_refault_file,0,215,215,
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,startup_s,7.900518562000798,6.986879158999727,-0.9136394030010706,-11.564296644974814
+stats,none,cold,0,64,0,point guard resident latest,latest,guard,stop_s,1.0710133309985395,1.1959087790000922,0.12489544800155272,11.661427956747165
+stats,none,cold,0,64,0,point guard resident latest,point,guard,wall_s,69.97288067500085,69.03487003100054,-0.9380106440003146,-1.3405345541754106
+stats,none,cold,0,64,0,point guard resident latest,point,guard,user_s,65.87,65.7,-0.1700000000000017,-0.25808410505541474
+stats,none,cold,0,64,0,point guard resident latest,point,guard,system_s,1.29,1.04,-0.25,-19.37984496124031
+stats,none,cold,0,64,0,point guard resident latest,point,guard,cpu_s,67.16000000000001,66.74000000000001,-0.4200000000000017,-0.6253722453841597
+stats,none,cold,0,64,0,point guard resident latest,point,guard,read_bytes,11369586688,11362086912,-7499776,-0.06596348843459383
+stats,none,cold,0,64,0,point guard resident latest,point,guard,write_bytes,8192,8192,0,0.0
+stats,none,cold,0,64,0,point guard resident latest,point,guard,device_reads,4261,4255,-6,-0.14081201595869514
+stats,none,cold,0,64,0,point guard resident latest,point,guard,device_read_bytes,11369889792,11362086912,-7802880,-0.06862757812736414
+stats,none,cold,0,64,0,point guard resident latest,point,guard,device_write_bytes,1183744,24576,-1159168,-97.92387543252595
+stats,none,cold,0,64,0,point guard resident latest,point,guard,major,658,660,2,0.303951367781155
+stats,none,cold,0,64,0,point guard resident latest,point,guard,minor,157909,157953,44,0.027864149605152336
+stats,none,cold,0,64,0,point guard resident latest,point,guard,peak_MiB,11232.87109375,11163.859375,-69.01171875,-0.6143729254437746
+stats,none,cold,0,64,0,point guard resident latest,point,guard,anon_end_MiB,255.5625,255.5625,0.0,0.0
+stats,none,cold,0,64,0,point guard resident latest,point,guard,post,0.999775641510426,0.9913414909071789,-0.008434150603247037,-0.8436043301180071
+stats,none,cold,0,64,0,point guard resident latest,point,guard,cg_workingset_refault_file,76,215,139,182.89473684210526
+stats,none,cold,0,64,0,point guard resident latest,point,guard,startup_s,7.625494470001286,6.986879158999727,-0.6386153110015584,-8.374739677720214
+stats,none,cold,0,64,0,point guard resident latest,point,guard,stop_s,1.1730013600008533,1.1959087790000922,0.02290741899923887,1.9528893810679133
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,wall_s,69.7497517690008,70.26090200600083,0.511150237000038,0.7328344890643911
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,user_s,66.47,66.88999999999999,0.4199999999999875,0.6318639987964307
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,system_s,1.1199999999999999,1.2400000000000002,0.12000000000000033,10.714285714285744
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,cpu_s,67.59,68.12999999999998,0.5399999999999778,0.7989347536617515
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,read_bytes,11361206272,11369586688,8380416,0.07376343496776185
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,write_bytes,8192,8192,0,0.0
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,device_reads,3919,3955,36,0.9186016841030875
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,device_read_bytes,11361206272,11369607168,8400896,0.07394369751655892
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,device_write_bytes,909312,28672,-880640,-96.84684684684684
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,major,657,658,1,0.15220700152207
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,minor,157938,157940,2,0.0012663196950702174
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,peak_MiB,11233.15234375,11233.33203125,0.1796875,0.0015996177609037424
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,anon_end_MiB,255.56640625,255.56640625,0.0,0.0
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,post,0.9998156154949247,0.9997990496995469,-1.6565795377787573e-05,-0.0016568850417071391
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,cg_workingset_refault_file,0,9,9,
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,startup_s,7.900518562000798,7.192297637999218,-0.70822092400158,-8.964233403715006
+stats,none,cold,0,64,0,point guard resident latest,latest,resident,stop_s,1.0710133309985395,0.9191908400007378,-0.15182249099780165,-14.17559302051383
+stats,none,cold,0,64,0,point guard resident latest,point,resident,wall_s,69.97288067500085,70.26090200600083,0.28802133099998173,0.41161851308900427
+stats,none,cold,0,64,0,point guard resident latest,point,resident,user_s,65.87,66.88999999999999,1.0199999999999818,1.5485046303324452
+stats,none,cold,0,64,0,point guard resident latest,point,resident,system_s,1.29,1.2400000000000002,-0.04999999999999982,-3.875968992248048
+stats,none,cold,0,64,0,point guard resident latest,point,resident,cpu_s,67.16000000000001,68.12999999999998,0.9699999999999704,1.4443120905300333
+stats,none,cold,0,64,0,point guard resident latest,point,resident,read_bytes,11369586688,11369586688,0,0.0
+stats,none,cold,0,64,0,point guard resident latest,point,resident,write_bytes,8192,8192,0,0.0
+stats,none,cold,0,64,0,point guard resident latest,point,resident,device_reads,4261,3955,-306,-7.181412813893452
+stats,none,cold,0,64,0,point guard resident latest,point,resident,device_read_bytes,11369889792,11369607168,-282624,-0.0024857233022509847
+stats,none,cold,0,64,0,point guard resident latest,point,resident,device_write_bytes,1183744,28672,-1155072,-97.57785467128028
+stats,none,cold,0,64,0,point guard resident latest,point,resident,major,658,658,0,0.0
+stats,none,cold,0,64,0,point guard resident latest,point,resident,minor,157909,157940,31,0.0196315599490846
+stats,none,cold,0,64,0,point guard resident latest,point,resident,peak_MiB,11232.87109375,11233.33203125,0.4609375,0.00410347004032181
+stats,none,cold,0,64,0,point guard resident latest,point,resident,anon_end_MiB,255.5625,255.56640625,0.00390625,0.0015284910736121302
+stats,none,cold,0,64,0,point guard resident latest,point,resident,post,0.999775641510426,0.9997990496995469,2.3408189120943668e-05,0.0023413442125454664
+stats,none,cold,0,64,0,point guard resident latest,point,resident,cg_workingset_refault_file,76,9,-67,-88.15789473684211
+stats,none,cold,0,64,0,point guard resident latest,point,resident,startup_s,7.625494470001286,7.192297637999218,-0.4331968320020678,-5.680901529812464
+stats,none,cold,0,64,0,point guard resident latest,point,resident,stop_s,1.1730013600008533,0.9191908400007378,-0.2538105200001155,-21.63770040300131
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,wall_s,69.03487003100054,70.26090200600083,1.2260319750002964,1.7759604305038006
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,user_s,65.7,66.88999999999999,1.1899999999999835,1.811263318112608
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,system_s,1.04,1.2400000000000002,0.20000000000000018,19.230769230769248
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,cpu_s,66.74000000000001,68.12999999999998,1.3899999999999721,2.082709020077872
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,read_bytes,11362086912,11369586688,7499776,0.0660070289735168
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,write_bytes,8192,8192,0,0.0
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,device_reads,4255,3955,-300,-7.050528789659224
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,device_read_bytes,11362086912,11369607168,7520256,0.06618727755072465
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,device_write_bytes,24576,28672,4096,16.666666666666668
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,major,660,658,-2,-0.30303030303030304
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,minor,157953,157940,-13,-0.008230296353978716
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,peak_MiB,11163.859375,11233.33203125,69.47265625,0.6222996359625858
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,anon_end_MiB,255.5625,255.56640625,0.00390625,0.0015284910736121302
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,post,0.9913414909071789,0.9997990496995469,0.00845755879236798,0.8531428241370639
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,cg_workingset_refault_file,215,9,-206,-95.81395348837209
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,startup_s,6.986879158999727,7.192297637999218,0.20541847899949062,2.940060566739489
+stats,none,cold,0,64,0,point guard resident latest,guard,resident,stop_s,1.1959087790000922,0.9191908400007378,-0.2767179389993544,-23.138716251478662
+swap,scan,cold,0,64,0,hint skip,skip,hint,wall_s,81.9477238390009,83.09317868700055,1.1454548479996447,1.3977872652693437
+swap,scan,cold,0,64,0,hint skip,skip,hint,user_s,78.44999999999999,79.88999999999999,1.4399999999999977,1.8355640535372824
+swap,scan,cold,0,64,0,hint skip,skip,hint,system_s,1.16,1.06,-0.09999999999999987,-8.620689655172402
+swap,scan,cold,0,64,0,hint skip,skip,hint,cpu_s,79.60999999999999,80.94999999999999,1.3400000000000034,1.6832056274337441
+swap,scan,cold,0,64,0,hint skip,skip,hint,read_bytes,11361206272,11369590784,8384512,0.07379948747752126
+swap,scan,cold,0,64,0,hint skip,skip,hint,write_bytes,8192,8192,0,0.0
+swap,scan,cold,0,64,0,hint skip,skip,hint,device_reads,3895,3996,101,2.593068035943517
+swap,scan,cold,0,64,0,hint skip,skip,hint,device_read_bytes,11361206272,11369824256,8617984,0.07585448053380787
+swap,scan,cold,0,64,0,hint skip,skip,hint,device_write_bytes,118784,176128,57344,48.275862068965516
+swap,scan,cold,0,64,0,hint skip,skip,hint,major,657,659,2,0.30441400304414
+swap,scan,cold,0,64,0,hint skip,skip,hint,minor,157932,157958,26,0.01646278145024441
+swap,scan,cold,0,64,0,hint skip,skip,hint,peak_MiB,11231.6796875,11233.83984375,2.16015625,0.019232708820961914
+swap,scan,cold,0,64,0,hint skip,skip,hint,anon_end_MiB,255.5625,255.5625,0.0,0.0
+swap,scan,cold,0,64,0,hint skip,skip,hint,post,0.9996841695098613,0.9998746761567067,0.00019050664684538976,0.019056683366186936
+swap,scan,cold,0,64,0,hint skip,skip,hint,cg_workingset_refault_file,0,60,60,
+swap,scan,cold,0,64,0,hint skip,skip,hint,startup_s,7.60213673600083,6.862488979000773,-0.739647757000057,-9.729471893045101
+swap,scan,cold,0,64,0,hint skip,skip,hint,stop_s,0.8680653459996392,0.7178478090008866,-0.15021753699875262,-17.304865087750553
+warm,replay,warm,288,default,0,point guard latest,latest,point,wall_s,59.861243749001005,57.81890623200161,-2.042337516999396,-3.4117859721774986
+warm,replay,warm,288,default,0,point guard latest,latest,point,user_s,141.95000000000002,135.34,-6.610000000000014,-4.656569214512161
+warm,replay,warm,288,default,0,point guard latest,latest,point,system_s,4.91,5.6000000000000005,0.6900000000000004,14.052953156822818
+warm,replay,warm,288,default,0,point guard latest,latest,point,cpu_s,146.86,140.94,-5.920000000000016,-4.031049979572392
+warm,replay,warm,288,default,0,point guard latest,latest,point,read_bytes,94208,53248,-40960,-43.47826086956522
+warm,replay,warm,288,default,0,point guard latest,latest,point,write_bytes,538263552,538185728,-77824,-0.01445834474781603
+warm,replay,warm,288,default,0,point guard latest,latest,point,device_reads,21,90,69,328.57142857142856
+warm,replay,warm,288,default,0,point guard latest,latest,point,device_read_bytes,98304,405504,307200,312.5
+warm,replay,warm,288,default,0,point guard latest,latest,point,device_write_bytes,464171008,462872576,-1298432,-0.2797313872735455
+warm,replay,warm,288,default,0,point guard latest,latest,point,major,7,0,-7,-100.0
+warm,replay,warm,288,default,0,point guard latest,latest,point,minor,456702,469137,12435,2.722782032923
+warm,replay,warm,288,default,0,point guard latest,latest,point,peak_MiB,11455.46484375,11443.7421875,-11.72265625,-0.1023324361769202
+warm,replay,warm,288,default,0,point guard latest,latest,point,anon_end_MiB,767.9296875,754.67578125,-13.25390625,-1.725927056310087
+warm,replay,warm,288,default,0,point guard latest,latest,point,post,0.9999859550865274,0.9999773120628521,-8.643023675314332e-06,-0.0008643145067538937
+warm,replay,warm,288,default,0,point guard latest,latest,point,cg_workingset_refault_file,53,109,56,105.66037735849056
+warm,replay,warm,288,default,0,point guard latest,latest,point,startup_s,6.153251543999431,5.88935025200044,-0.26390129199899093,-4.288810397428721
+warm,replay,warm,288,default,0,point guard latest,latest,point,stop_s,3.3365707190005196,3.5474287619999814,0.21085804299946176,6.319603591756777
+warm,replay,warm,288,default,0,point guard latest,latest,point,first36_s,8.201135125000292,7.407484660001501,-0.793650464998791,-9.67732457644103
+warm,replay,warm,288,default,0,point guard latest,latest,point,later_s,51.66010862400071,50.41142157200011,-1.248687052000605,-2.41712045378952
+warm,replay,warm,288,default,0,point guard latest,latest,guard,wall_s,59.861243749001005,61.60447463200035,1.7432308829993417,2.912119384469745
+warm,replay,warm,288,default,0,point guard latest,latest,guard,user_s,141.95000000000002,147.47,5.519999999999982,3.8886932018316176
+warm,replay,warm,288,default,0,point guard latest,latest,guard,system_s,4.91,5.34,0.4299999999999997,8.757637474541745
+warm,replay,warm,288,default,0,point guard latest,latest,guard,cpu_s,146.86,152.81,5.949999999999989,4.051477597712099
+warm,replay,warm,288,default,0,point guard latest,latest,guard,read_bytes,94208,200704,106496,113.04347826086956
+warm,replay,warm,288,default,0,point guard latest,latest,guard,write_bytes,538263552,538247168,-16384,-0.0030438620521717956
+warm,replay,warm,288,default,0,point guard latest,latest,guard,device_reads,21,39,18,85.71428571428571
+warm,replay,warm,288,default,0,point guard latest,latest,guard,device_read_bytes,98304,274432,176128,179.16666666666666
+warm,replay,warm,288,default,0,point guard latest,latest,guard,device_write_bytes,464171008,464699392,528384,0.11383390838576458
+warm,replay,warm,288,default,0,point guard latest,latest,guard,major,7,11,4,57.142857142857146
+warm,replay,warm,288,default,0,point guard latest,latest,guard,minor,456702,446620,-10082,-2.207566421868089
+warm,replay,warm,288,default,0,point guard latest,latest,guard,peak_MiB,11455.46484375,11453.7890625,-1.67578125,-0.01462866215258206
+warm,replay,warm,288,default,0,point guard latest,latest,guard,anon_end_MiB,767.9296875,762.69140625,-5.23828125,-0.6821303219899283
+warm,replay,warm,288,default,0,point guard latest,latest,guard,post,0.9999859550865274,0.9999690291651632,-1.692592136426363e-05,-0.0016926159090703483
+warm,replay,warm,288,default,0,point guard latest,latest,guard,cg_workingset_refault_file,53,93,40,75.47169811320755
+warm,replay,warm,288,default,0,point guard latest,latest,guard,startup_s,6.153251543999431,6.248870422999971,0.09561887900053989,1.5539569334490502
+warm,replay,warm,288,default,0,point guard latest,latest,guard,stop_s,3.3365707190005196,3.4772294430003967,0.1406587239998771,4.215667397633097
+warm,replay,warm,288,default,0,point guard latest,latest,guard,first36_s,8.201135125000292,8.41898547800156,0.21785035300126765,2.656343904603814
+warm,replay,warm,288,default,0,point guard latest,latest,guard,later_s,51.66010862400071,53.18548915399879,1.525380529998074,2.952724201763291
+warm,replay,warm,288,default,0,point guard latest,point,guard,wall_s,57.81890623200161,61.60447463200035,3.7855683999987377,6.547284697515605
+warm,replay,warm,288,default,0,point guard latest,point,guard,user_s,135.34,147.47,12.129999999999995,8.962612679178362
+warm,replay,warm,288,default,0,point guard latest,point,guard,system_s,5.6000000000000005,5.34,-0.2600000000000007,-4.642857142857155
+warm,replay,warm,288,default,0,point guard latest,point,guard,cpu_s,140.94,152.81,11.870000000000005,8.422023556123177
+warm,replay,warm,288,default,0,point guard latest,point,guard,read_bytes,53248,200704,147456,276.9230769230769
+warm,replay,warm,288,default,0,point guard latest,point,guard,write_bytes,538185728,538247168,61440,0.01141613327955066
+warm,replay,warm,288,default,0,point guard latest,point,guard,device_reads,90,39,-51,-56.666666666666664
+warm,replay,warm,288,default,0,point guard latest,point,guard,device_read_bytes,405504,274432,-131072,-32.323232323232325
+warm,replay,warm,288,default,0,point guard latest,point,guard,device_write_bytes,462872576,464699392,1826816,0.39466930959418084
+warm,replay,warm,288,default,0,point guard latest,point,guard,major,0,11,11,
+warm,replay,warm,288,default,0,point guard latest,point,guard,minor,469137,446620,-22517,-4.799664064015415
+warm,replay,warm,288,default,0,point guard latest,point,guard,peak_MiB,11443.7421875,11453.7890625,10.046875,0.0877936153697538
+warm,replay,warm,288,default,0,point guard latest,point,guard,anon_end_MiB,754.67578125,762.69140625,8.015625,1.0621282939176073
+warm,replay,warm,288,default,0,point guard latest,point,guard,post,0.9999773120628521,0.9999690291651632,-8.282897688949298e-06,-0.0008283085615075123
+warm,replay,warm,288,default,0,point guard latest,point,guard,cg_workingset_refault_file,109,93,-16,-14.678899082568808
+warm,replay,warm,288,default,0,point guard latest,point,guard,startup_s,5.88935025200044,6.248870422999971,0.3595201709995308,6.104581246079095
+warm,replay,warm,288,default,0,point guard latest,point,guard,stop_s,3.5474287619999814,3.4772294430003967,-0.07019931899958465,-1.9788788925533614
+warm,replay,warm,288,default,0,point guard latest,point,guard,first36_s,7.407484660001501,8.41898547800156,1.0115008180000586,13.655118632400296
+warm,replay,warm,288,default,0,point guard latest,point,guard,later_s,50.41142157200011,53.18548915399879,2.774067581998679,5.502855296466134
