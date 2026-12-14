@@ -33,3 +33,18 @@ Overlapping submission and demand helped most versus a deliberately serial depen
 The sorted one-block algorithm assumes a persistent cache, sorts page numbers and keeps a coverage map. It cut the number of calls including suffixes from 721,344 to 487,622. The actual guest request count fell by just 0.38% relative to immediate demand. Many eliminated calls already targeted hot data. The result also includes different ordering and touch patterns. It does not estimate the effect of any one change in isolation.
 
 A one-block 64-page gap saved 7.86% of guest requests at 8.73% more bytes than immediate demand. The longer schedules approached larger request savings while staying near 5.5 GB. Knowing 72 blocks of future table offsets is a strong assumption. None of the gap policies beat the adjacent-only scheduler on the median time of these two passes. Minimizing request count alone would pick a slower schedule on this guest.
+
+## Depth control with the same precise hints
+
+A second sweep removed the coverage estimate. All eight passes made 721,344 calls including the suffixes and read 5.028 GB. No policy assumed a hot page could be skipped. The ordering control sorts by file and offset across a single block before forming groups and includes an extra first-page touch per request. Time includes its sorting work. All 20 offset passes, including the original sweep, produced identical sample checksums.
+
+| Scheduling policy | Wall s, first / second | Median CPU s | Median kernel s | Guest requests |
+|---|---:|---:|---:|---:|
+| 8 at a time | 30.06 / 38.47 | 15.805 | 4.880 | 490,192 |
+| 16 at a time | 25.52 / 16.06 | 11.805 | 3.665 | 489,859 |
+| 128 at a time | 17.08 / 13.99 | 10.955 | 2.610 | 489,800 |
+| Sort by file first, 128 at a time | 10.97 / 15.67 | 9.020 | 2.225 | 489,801 |
+
+Going from 8 to 16 to 128 improved elapsed time in both directions. The CPU ranges overlapped. Sorting helped in the first comparison and hurt in the second. In these tests increased overlap was more repeatable than sorting. Extra overlap changed guest request count by less than 0.1%. The application issuing eight hints per window in one thread differs from having eight workers, each executing a full lookup.
+
+The live 16-worker check still missed the CPU target against its own stock control. An asynchronous prototype would need to preserve ordinary read and verification fallbacks, limit outstanding work, avoid duplicate table searches and release any pinned table resources promptly on cancellation. It would need to outperform the existing parallel queue before any wider implementation is justified. Cross-block speculation is especially hard to justify based on these single-trace results.

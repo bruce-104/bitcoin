@@ -1,0 +1,23 @@
+qa/script_assets_test.json: OK
+checked latest 9cbb313207efe4cb5a72134e82daa72c2477633a 0 0 0 0
+checked point 68df0982e77cb40cb1a6a1cf582a20af48d635a9 34 1 75 3
+checked pointtrace e02e75f35615595d03db691e29fb9cb66cab87c4 73 1 75 3
+checked plainread d847b1bbc932386fa680c70446cf69a553d68676 4 0 0 0
+checked once 094bc380462880be0e4db2d6388b919af54dde9d 42 1 75 3
+checked pairs cef6bf7bed04378b2aee588d34c473ffaf21b540 36 1 75 3
+checked once3 1ac9c633ceff6c1b496968b12dd613c9de66b300 42 1 75 3
+checked defer 849b7e24fd0cbacc675098cbe825034d129f63d5 43 1 75 3
+checked fdhint eab9df4e4949a39c1f1efe3d91677f0b1ec749aa 68 7 75 3
+/workspace/work/lab/pointcost/patches/point-cost.bundle is okay
+The bundle contains these 8 refs:
+68df0982e77cb40cb1a6a1cf582a20af48d635a9 refs/heads/research/leveldb-point
+e02e75f35615595d03db691e29fb9cb66cab87c4 refs/heads/research/point-trace
+d847b1bbc932386fa680c70446cf69a553d68676 refs/heads/research/point-plainread
+cef6bf7bed04378b2aee588d34c473ffaf21b540 refs/heads/research/point-pairs
+094bc380462880be0e4db2d6388b919af54dde9d refs/heads/research/point-once
+1ac9c633ceff6c1b496968b12dd613c9de66b300 refs/heads/research/point-once3
+849b7e24fd0cbacc675098cbe825034d129f63d5 refs/heads/research/point-defer
+eab9df4e4949a39c1f1efe3d91677f0b1ec749aa refs/heads/research/point-fdhint
+The bundle requires this ref:
+9cbb313207efe4cb5a72134e82daa72c2477633a 
+The bundle uses this hash algorithm: sha1
