@@ -21,15 +21,37 @@ def run(opt):
             assert exe.is_file(),exe
             env=dict(os.environ)
             with tempfile.TemporaryDirectory(dir='tmp') as tmp:
-                namespaced=arm in {'hint','skip','guardcount'}
+                namespaced=arm in {'hint','skip','guardcount','residentcount'}
                 if namespaced:
                     trace=(Path(tmp)/'stats.bin').resolve()
                     trace.write_bytes(bytes(4096))
                     os.environ.update(F2_TRACE=str(trace),F2_MODE='off' if arm=='skip' else 'on')
+                    checkpoints=[]
+                    saved_response=None
                     def with_count(node,counters):
+                        nonlocal saved_response
                         values=measure.sample(node,counters)
-                        fields=counter_names+(['probes','probe_errors','evicted'] if arm=='guardcount' else [])
+                        fields=counter_names+(['probes','probe_errors','evicted'] if arm in ('guardcount','residentcount') else [])
                         values.update(zip(fields,struct.unpack_from(f'={len(fields)}Q',trace.read_bytes())))
+                        # For the diagnostic replays only. Save cumulative values at
+                        # each submitblock response. Never run this in a native timing.
+                        if opt.mode=='replay':
+                            if saved_response is None:
+                                saved_response=node.con.getresponse
+                                def capture(*args,**kwargs):
+                                    response=saved_response(*args,**kwargs)
+                                    state=dict(zip(fields,struct.unpack_from(f'={len(fields)}Q',trace.read_bytes())))
+                                    proc=Path('/proc')/str(node.p.pid)
+                                    stats=(proc/'stat').read_text().rsplit(')',1)[-1].split()
+                                    io=dict(x.split(': ') for x in (proc/'io').read_text().splitlines())
+                                    hz=os.sysconf('SC_CLK_TCK')
+                                    state.update(read_bytes=int(io['read_bytes']),major=int(stats[9]),
+                                                 user_s=int(stats[11])/hz,system_s=int(stats[12])/hz)
+                                    checkpoints.append({k:v-values[k] for k,v in state.items()})
+                                    return response
+                                node.con.getresponse=capture
+                            else:
+                                node.con.getresponse=saved_response
                         return values
                     readonly.sample=replay.sample=with_count
                 try:
@@ -38,6 +60,9 @@ def run(opt):
                             blocks=opt.blocks,tag=opt.tag,ballast=opt.ballast,defer=True)
                         d=replay.replay(args,arm,opt.dbcache,opt.condition,opt.round)
                         paths.append(dest/d['id'])
+                        if namespaced:
+                            assert len(checkpoints)==opt.blocks
+                            replay.save(paths[-1]/'progress.json',checkpoints)
                     else:
                         args=SimpleNamespace(mode=opt.mode,dest=dest,tag=opt.tag,condition=opt.condition)
                         hashes.append(readonly.run(args,data,arm,queries))
@@ -47,7 +72,7 @@ def run(opt):
                               {k:d['delta'][k] for k in counter_names},flush=True)
                         assert d['after']['advice_errors']==0
                         if arm=='skip':assert d['after']['issued']==0
-                        if arm=='guardcount':
+                        if arm in ('guardcount','residentcount'):
                             print('RESIDENCY', {k:d['delta'][k] for k in ('probes','probe_errors','evicted')},flush=True)
                             assert not d['after']['probe_errors']
                 finally:

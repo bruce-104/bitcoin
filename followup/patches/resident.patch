@@ -1,0 +1,24 @@
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -253,6 +253,21 @@
+         static_cast<size_t>(::sysconf(_SC_PAGESIZE));
+     const size_t off = static_cast<size_t>(offset);
+     const size_t start = off - off % page_size;
++    // Back off after a run of sampled hits on the first page of the
++    // requested block. A cold sample resumes normal point prefetch.
++    static thread_local unsigned calls = 0;
++    static thread_local unsigned hits = 0;
++    if (calls++ % 64 == 0) {
++      unsigned char resident;
++      if (::mincore(mmap_base_ + start, 1, &resident) != 0 || !(resident & 1)) {
++        hits = 0;
++      } else if (hits < 8) {
++        ++hits;
++      }
++    }
++    if (hits == 8) {
++      return;
++    }
+     const size_t end = off + std::min(n, length_ - off);
+     // The kernel reads these pages and nothing around them. The page fault
+     // that follows finds them in the page cache, so it reads nothing more.

@@ -1,0 +1,36 @@
+From 10d76af46f765237165d0493b71513a905978231 Mon Sep 17 00:00:00 2001
+From: Read-ahead lab <lab@localhost>
+Date: Mon, 14 Dec 2026 18:09:56 +0000
+Subject: [PATCH] leveldb: back off on point prefetch after repeated sampled
+ hits
+
+---
+ src/leveldb/util/env_posix.cc | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/src/leveldb/util/env_posix.cc b/src/leveldb/util/env_posix.cc
+index 10c54fe..ff5187f 100644
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -253,6 +253,21 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+         static_cast<size_t>(::sysconf(_SC_PAGESIZE));
+     const size_t off = static_cast<size_t>(offset);
+     const size_t start = off - off % page_size;
++    // Back off after a run of sampled hits on the first page of the
++    // requested block. A cold sample resumes normal point prefetch.
++    static thread_local unsigned calls = 0;
++    static thread_local unsigned hits = 0;
++    if (calls++ % 64 == 0) {
++      unsigned char resident;
++      if (::mincore(mmap_base_ + start, 1, &resident) != 0 || !(resident & 1)) {
++        hits = 0;
++      } else if (hits < 8) {
++        ++hits;
++      }
++    }
++    if (hits == 8) {
++      return;
++    }
+     const size_t end = off + std::min(n, length_ - off);
+     // The kernel reads these pages and nothing around them. The page fault
+     // that follows finds them in the page cache, so it reads nothing more.

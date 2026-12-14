@@ -59,6 +59,32 @@ int main(int argc,char** argv){
   assert(fd>=0);
   assert(write(fd,bytes.data(),bytes.size())==static_cast<ssize_t>(bytes.size()));
   close(fd);
+#ifdef TEST_RESIDENT
+  std::thread([&]{
+    auto f=open_file(argv[1]);
+    f->Prefetch(bytes.size(),page);
+    assert(probes==0 && !hints);
+    for(int j=0;j<512;++j)check(*f,page+5);
+    assert(probes==8 && hints==448);
+    // A cold page must resume ordinary point hints on the same call.
+    answer=0;
+    hint_result=EINVAL;
+    check(*f,2*page-3);
+    assert(probes==9 && hints==449 && last_range==page+98);
+    f->Prefetch(bytes.size()-1,static_cast<size_t>(-1));
+    assert(last_range==211 && hints==450);
+    for(int j=2;j<64;++j)check(*f,42);
+    assert(hints==512);
+    answer=-1;
+    check(*f,128);
+    assert(hints==513 && probes==10);
+    for(int j=1;j<64;++j)check(*f,42);
+    answer=1;
+    for(int j=0;j<1024;++j)check(*f,2*page);
+    assert(probes==26 && hints==576+448);
+  }).join();
+  puts("PASS hit streak, first cold sample, probe error, hint failure, EOF and re-entry");
+#else
   std::thread([&]{
     auto f=open_file(argv[1]);
     f->Prefetch(bytes.size(),page);
@@ -82,13 +108,18 @@ int main(int argc,char** argv){
     assert(hints==2048);
   }).join();
   puts("PASS first sample, resident, probe failure, eviction, hint failure, unaligned and EOF, budget expiry");
+#endif
   auto f=open_file(argv[1]);
   std::vector<std::thread> pool;
   for(int i=0;i<8;++i)pool.emplace_back([&,i]{
     answer=(i%2==0)?1:0;
     for(int j=0;j<2048;++j)check(*f,(i*127+j*329U)%(bytes.size()-101));
+#ifdef TEST_RESIDENT
+    assert(probes==32 && hints==(answer?448:2048));
+#else
     assert(probes>=127 && probes<=128);
     if(answer)assert(hints==0);else assert(hints>=2032);
+#endif
   });
   for(auto& t:pool)t.join();
   puts("PASS eight concurrent readers, independent thread state and matching data");
