@@ -31,6 +31,8 @@ def runfiles(partial=False):
             assert r['ballast_mib']==(8192 if r['blocks']==36 else 0)
             assert r['dbcache']==('64' if r['blocks']==36 else 'default')
             assert r['tips']==r['blocks']
+            assert r['all_batch_flushes']==5 and r['all_compactions_finished']==1
+            assert r['db_change_B']=={288:91298502,36:22431744}[r['blocks']]
             assert all(r[k]==0 for k in ('batch_flushes','compactions_finished','compactions_started'))
             if r['arm']=='pointtrace':
                 assert all(d['after'][k]==0 for k in ('advice_errors','overflow','errors'))
