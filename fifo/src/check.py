@@ -9,6 +9,8 @@ import report as old
 import measure
 from after import transition
 after_rows=[]
+import checkpoints
+progress_rows=[]
 read=old.read
 sha=old.prior.hashfile
 table=old.prior.table
@@ -55,14 +57,26 @@ def runfiles():
             assert r['ballast_mib']==int(options.get('--ballast',0))
             assert r['dbcache']==('64' if r['blocks']==36 else 'default')
             assert r['tips']==r['blocks']
-            assert r['all_batch_flushes']==5 and r['all_compactions_finished']==1
-            assert r['db_change_B']=={288:91298502,36:22431744}[r['blocks']]
+            paired_scan=options.get('--scan-after')=='yes'
+            assert r['all_batch_flushes']==5+int(paired_scan) and r['all_compactions_finished']==1
+            if r['blocks']==288:
+                assert r['all_flush_bytes']==62781109
+                assert log.count('BatchWrite: write coins cache to disk (1249493 out of 1249493 cached coins) completed')==1
+                assert 'Level-0 table #1731: 34205927 bytes OK' in log and 'Level-0 table #1733: 28573899 bytes OK' in log
+                retired='Delete type=0 #1730' in log
+                r['deleted_log_1730']=retired
+                assert r['db_change_B']==(62778866 if retired else 91298502)
+            else:
+                assert r['db_change_B']==22431744
             assert all(r[k]==0 for k in ('batch_flushes','compactions_finished','compactions_started'))
             assert 'role_hz' in d['after']
             roles(d,r)
+            assert ('intermediate' in d)==(options.get('--checkpoints')=='yes')
+            if 'intermediate' in d:progress_rows.extend(checkpoints.series(d))
             assert ('transition' in d)==(options.get('--scan-after')=='yes')
             if 'transition' in d:
                 phase=transition(d,f)
+                assert phase['batch_flushes']==1 and phase['tips']==0 and phase['compactions_finished']==0
                 r['scan_after_s']=phase['wall_s']
                 after_rows.append(phase)
         r['guest_mean_read_B']=r['device_read_bytes']/r['device_reads'] if r['device_reads'] else ''
@@ -140,12 +154,25 @@ def focused():
         log=(tests/(arm+'-leveldb.log')).read_text()
         assert '100% tests passed, 0 tests failed out of 5' in log
         assert all(x in log for x in ('fault_injection_test','db_test','env_posix_test','recovery_test','table_test'))
+    for i in (0,11,12,23,34):
+        case=(tests/f'bad-coin-{i}.log').read_text()
+        assert f'Testing 35 inputs at index {i}\n' in case
+        assert 'node0 aborted cleanly' in case and 'Tests successful' in case
+        assert 'Restored coin, accepted spending block and matched full UTXO hashes' in case
     crash=(tests/'fifo12tidy-crash.log').read_text()
     assert list(map(int,re.findall(r'Iteration (\d+), generating 2500 transactions',crash)))==list(range(40))
     assert 'Tests successful' in crash and 'PRNG seed is: 4712510583798965244' in crash
     m=re.search(r'Restarted nodes: \[(\d+), (\d+), (\d+)\]; crashes on restart: (\d+)',crash)
     assert m and sum(map(int,m.groups()[:3]))>0 and int(m.group(4))>0
     print('Verified the three complete suites and 40 rounds of interrupted writes and recovery.')
+    grid=records(res/'holes.csv')
+    assert len(grid)==484 and len({(r['gate'],r['width_KiB'],r['blocks']) for r in grid})==484
+    for row in grid:
+        assert int(row['point_bytes'])+int(row['remaining_bytes'])==2776807*4096
+        assert int(row['point_spans'])+int(row['remaining_spans'])==int(row['total_spans'])
+    anchor=[int(x['remaining_spans']) for x in grid if x['gate']=='0']
+    assert anchor==[74321,131754,235187,308550]
+    assert [int(x['point_spans']) for x in grid if x['gate']=='512' and x['width_KiB']=='3072']==[80052,157809,305319,465808]
     frames=records(res/'frames.csv')
     assert all(any(k in f['function'] and int(f['frame_bytes'])>0 for f in frames)
                for k in ['CoinsViewOverlay::ProcessInput','CCoinsViewDB::PeekCoins','CDBWrapper::ReadBatch',
@@ -159,3 +186,6 @@ if __name__=='__main__':
     table(rows,res/'runs.csv')
     table(role_rows,res/'roles.csv')
     table(after_rows,res/'transitions.csv')
+    progress_rows.sort(key=lambda r:(r['blocks'],r['arm']))
+    assert len(progress_rows)==80
+    table(progress_rows,res/'checkpoints.csv')

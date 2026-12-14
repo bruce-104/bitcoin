@@ -20,7 +20,7 @@ run depthrev replay fifo12defer fifo12 point latest --scan-after yes
 run workers2 replay latest point fifo12 --workers 2
 run pressure replay latest point fifo12defer --blocks 36 --dbcache 64 --ballast 8192
 run flipped replay fifo12defer point latest --blocks 36 --dbcache 64 --ballast 8192
-run sustained replay point fifo12 fifo12defer fifo12tidy --ballast 8192
+run sustained replay point fifo12 fifo12defer fifo12tidy --ballast 8192 --checkpoints yes
 run warm replay latest fifo12defer point --condition warm
 run sparse lookup latest point fifo12defer
 run again lookup fifo12defer point latest

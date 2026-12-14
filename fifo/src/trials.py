@@ -19,6 +19,7 @@ p.add_argument('--ballast',type=int,default=0)
 p.add_argument('--workers',type=int,choices=[0,1,2,3,4,8,16],default=None)
 p.add_argument("--threads",action="store_true")
 p.add_argument("--scan-after",choices=["yes","no"],default="no")
+p.add_argument("--checkpoints",choices=["yes","no"],default="no")
 a=p.parse_args()
 if a.threads:
     assert a.mode=="replay"
@@ -35,4 +36,8 @@ if a.scan_after=="yes":
     assert a.mode=="replay" and a.blocks==288 and not a.ballast
     import transition
     transition.install(old.replay,old.data)
+if a.checkpoints=="yes":
+    assert a.mode=="replay" and a.blocks==288 and a.scan_after=="no"
+    import checkpoints
+    checkpoints.install(old.replay)
 old.run(a)
