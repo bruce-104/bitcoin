@@ -52,7 +52,13 @@ A duplicate upstream submission would have little value. The strongest useful co
 | [Logical and storage I/O](results/io.md) · [I/O CSV](results/io.csv) | Table requests, attributed reads and writes, guest counters and work through shutdown |
 | [All replay counters](results/runs.csv) · [Raw trials](results/trials) | Process, guest, logical and mapped I/O, startup, stop, table changes, per-block elapsed arrays, logs and hashes |
 | [Sustained CSV](results/sustained.csv) · [Read-only runs](results/readonly) | First 36 versus later 252, cache split, scans and query timings |
-| [Tests](results/tests) · [Patches](patches) | Raw test logs, upstream mboxes and measurement and metadata patches |
+| [Tests and hashes](docs/tests.md) · [Logs](results/tests) · [Patches](patches) | Raw test logs, upstream mboxes and measurement and metadata patches |
 | [Reproduce or resume](docs/reproduce.md) · [Source](src) | Input sources, verification, build, experiment and audit commands |
 
-Run `python3 lab/src/audit.py`, `python3 lab/src/summarize.py` `python3 lab/src/overview.py` and `python3 lab/src/io_summary.py` from the lab's parent after measurements finish. These commands need no network or mainnet data for already saved results. The audit deliberately fails on pending replay states. The closed 11.37 GB fixture, original snapshot, headers, raw blocks and binaries remain separate on this machine under the lab's parent. Reuse those for the next cohort, subject to manifest validation.
+The portable results need Python 3.11 or later and sha256sum. From the lab's parent directory run
+
+```bash
+bash lab/src/verify-results.sh
+```
+
+This verifies the distributed checksums and rebuilds the tables from the saved evidence. It needs no network or mainnet data. The audit rejects pending replay states. To analyse a new cohort, keep the original lab intact and give the new run its own results and checksums. On this machine the closed fixture, original snapshot, headers, raw blocks and binaries remain separate under the lab's parent. Use `bash lab/src/verify-builds.sh` for the local source and executable checks before resuming.
