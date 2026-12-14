@@ -97,7 +97,8 @@ def trace():
     rows=[]
     newly=hit=0
     for i,(lo,hi) in enumerate(zip(bounds,bounds[1:])):
-        c=collections.Counter()
+        keys='hints logical_block_B aligned_hint_B pages fully_resident nonresident_pages tiny_file new_pages'.split()
+        c=collections.Counter(dict.fromkeys(keys,0))
         for f,o,n,mask in struct.iter_unpack('=4I',memoryview(buf)[(lo-base)*16:(hi-base)*16]):
             assert 5<=n and o+n<=tables[f]
             a=o//4096
@@ -144,7 +145,39 @@ def micro():
         assert len(lines)==(5 if arm=='fdhint' else 10) and all(v.startswith('PASS ') for v in lines)
     log=lambda name:(t/f'defer-{name}.log').read_text()
     assert '850 test cases out of 850 passed' in log('unit')
-    assert '100% tests passed, 0 tests failed out of 5' in log('leveldb')
+    assert '80% tests passed, 1 tests failed out of 5' in log('leveldb')
+    assert '100% tests passed, 0 tests failed out of 5' in log('leveldb-retry')
+    hidden=t/'hidden'
+    counted=(hidden/'observed.log').read_text()
+    def failure(raw,path):
+        assert 'HiddenValuesAreRemoved' in raw and 'failed: [ tiny, ' in raw and ' ] == [ tiny ]' in raw
+        data=path.read_text()
+        one=data.index('Compacted 6@0 + 1@1 files')
+        two=data.index('compacted to: files[ 0 1 1 0 0 0 0 ]',one)
+        three=data.index('Manual compaction at level-0',two)
+        assert '(end)' in data[three:]
+    failure(log('leveldb'),t/'defer-first-db.log')
+    failure(counted,hidden/'counted-db.log')
+    assert re.findall(r'mapped hints across the entire process (\d+)',counted)==['4','4','4','4','3']
+    assert counted.count('PASSED 1 tests')==4
+    binaries=[l.split()[0] for l in (hidden/'binaries.txt').read_text().splitlines()]
+    assert len(binaries)==3 and binaries[-1] in counted
+    builds=dict(zip(['latest','point','defer'],binaries))
+    for v in records(project.parent/'followup/results/tests/hidden/matched.csv'):
+        if v['arm'] in ('latest','point'):assert v['sha256']==builds[v['arm']]
+    panel=records(hidden/'matched.csv')
+    assert len(panel)==240 and {(r['arm'],int(r['round'])) for r in panel}=={(k,i) for k in builds for i in range(1,81)}
+    for obs in panel:
+        assert obs['sha256']==builds[obs['arm']]
+        if obs['result']=='pass':
+            assert int(obs['rc'])==0
+        else:
+            assert obs['result']=='old-version' and int(obs['rc'])!=0
+            name=f"matched-{int(obs['round']):03}-{obs['arm']}"
+            raw=gzip.open(hidden/(name+'.stdout.gz'),'rb').read()
+            assert hashlib.sha256(raw).hexdigest()==obs['output_sha256']
+            failure(raw.decode(),hidden/(name+'.db.log'))
+    print('Compaction reproduction checked.',collections.Counter((v['arm'],v['result']) for v in panel))
     for name,n in [('functional',9),('extra',8)]:
         ok=[l for l in log(name).splitlines() if '✓ Passed' in l]
         assert len(ok)==n+1 and ok[-1].startswith('ALL')

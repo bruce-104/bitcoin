@@ -1,0 +1,29 @@
+Temporary test directory at /workspace/work/tmp/test_runner_₿_🏃_20261214_195307
+1/9 - feature_reindex.py passed, Duration: 7 s
+2/9 - rpc_dumptxoutset.py passed, Duration: 1 s
+3/9 - feature_utxo_set_hash.py passed, Duration: 1 s
+4/9 - feature_utxo_abort_on_error.py passed, Duration: 2 s
+5/9 - feature_assumeutxo.py passed, Duration: 28 s
+6/9 - rpc_blockchain.py --v1transport passed, Duration: 15 s
+7/9 - rpc_scantxoutset.py passed, Duration: 8 s
+8/9 - rpc_invalidateblock.py passed, Duration: 1 s
+9/9 - rpc_blockchain.py --v2transport passed, Duration: 14 s
+WARNING! There is already a bitcoind process running on this system. Tests may fail unexpectedly due to resource contention!
+Remaining jobs: [rpc_blockchain.py --v2transport, rpc_invalidateblock.py]
+Remaining jobs: [rpc_blockchain.py --v2transport]
+
+TEST                            | STATUS    | DURATION
+
+feature_assumeutxo.py           | ✓ Passed  | 28 s
+feature_reindex.py              | ✓ Passed  | 7 s
+feature_utxo_abort_on_error.py  | ✓ Passed  | 2 s
+feature_utxo_set_hash.py        | ✓ Passed  | 1 s
+rpc_blockchain.py --v1transport | ✓ Passed  | 15 s
+rpc_blockchain.py --v2transport | ✓ Passed  | 14 s
+rpc_dumptxoutset.py             | ✓ Passed  | 1 s
+rpc_invalidateblock.py          | ✓ Passed  | 1 s
+rpc_scantxoutset.py             | ✓ Passed  | 8 s
+
+ALL                             | ✓ Passed  | 77 s (accumulated) 
+Runtime: 42 s
+
