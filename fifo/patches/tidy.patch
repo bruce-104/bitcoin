@@ -1,0 +1,15 @@
+--- a/src/txdb.cpp
++++ b/src/txdb.cpp
+@@ -130,8 +130,10 @@
+         }
+         for (size_t i = 0; i < group.size(); ++i) {
+             auto& coin{*group[i].result};
+-            coin.reset();
+-            if (!entries[i].value) continue;
++            if (!entries[i].value) {
++                coin.reset();
++                continue;
++            }
+             try {
+                 SpanReader{MakeWritableByteSpan(*entries[i].value)} >> coin.emplace();
+             } catch (const std::exception& e) {

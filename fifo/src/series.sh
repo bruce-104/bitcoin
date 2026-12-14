@@ -15,8 +15,8 @@ run base replay latest point pipeline12defer
 run screen replay fifo12 fifoserial fifo48
 run joint replay latest pipeline12defer fifo12defer
 run back replay fifo12defer pipeline12defer latest
-run depth replay point fifo12 fifo12defer
-run depthrev replay fifo12defer fifo12 point
+run depth replay latest point fifo12 fifo12defer --scan-after yes
+run depthrev replay fifo12defer fifo12 point latest --scan-after yes
 run workers2 replay latest point fifo12 --workers 2
 run pressure replay latest point fifo12defer --blocks 36 --dbcache 64 --ballast 8192
 run flipped replay fifo12defer point latest --blocks 36 --dbcache 64 --ballast 8192

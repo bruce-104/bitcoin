@@ -18,6 +18,7 @@ p.add_argument('--dbcache',default='default')
 p.add_argument('--ballast',type=int,default=0)
 p.add_argument('--workers',type=int,choices=[0,1,2,3,4,8,16],default=None)
 p.add_argument("--threads",action="store_true")
+p.add_argument("--scan-after",choices=["yes","no"],default="no")
 a=p.parse_args()
 if a.threads:
     assert a.mode=="replay"
@@ -30,4 +31,8 @@ if a.workers is not None:
         return original_node(*args,extra=(f'-prevoutfetchthreads={a.workers}',))
     old.replay.Node=node_with_workers
 assert len(a.arms)==len(set(a.arms))
+if a.scan_after=="yes":
+    assert a.mode=="replay" and a.blocks==288 and not a.ballast
+    import transition
+    transition.install(old.replay,old.data)
 old.run(a)
