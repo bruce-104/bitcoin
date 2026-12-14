@@ -30,7 +30,7 @@ int main(){
   vector<Hint> h(n);
   if(int(fread(h.data(),sizeof(Hint),n,stdin))!=n)return 4;
   puts("blocks_in_batch,max_gap_pages,blocks,initial_pages,additional_pages,bytes,missing_runs,non_demand_pages_at_issue");
-  for(const int batch:{1,4,16,72,288})for(const int gap:{0,1,2,4,8,16,32}){
+  for(const int batch:{1,4,16,72,288})for(const int gap:{0,1,2,4,8,16,32,64}){
     auto cache=start;
     int runs=0,pages=0,extra=0;
     vector<pair<int,int>> todo;
