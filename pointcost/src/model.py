@@ -14,3 +14,9 @@ with tempfile.TemporaryDirectory() as d:
  subprocess.run(['c++','-O3','-std=c++20',project/'src/model.cc','-o',binary],check=True)
  report=subprocess.check_output([binary],input=prefix.encode()+gzip.open(source/'trace.bin.gz','rb').read())
  (project/'results/model.csv').write_bytes(report)
+with tempfile.TemporaryDirectory() as d:
+ binary=Path(d)/'locality'
+ subprocess.run(['c++','-O3','-std=c++20',project/'src/locality.cc','-o',binary],check=True)
+ head=prefix+' '.join(str(x-bounds[0]) for x in bounds)+'\n'
+ report=subprocess.check_output([binary],input=head.encode()+gzip.open(source/'trace.bin.gz','rb').read())
+ (project/'results/locality.csv').write_bytes(report)

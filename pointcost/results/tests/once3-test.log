@@ -1,0 +1,10 @@
+PASS once3 size=33554643 unaligned, EOF, oversized length, failed advice, re-open, 8 readers and correct data
+PASS once3 size=1048787 unaligned, EOF, oversized length, failed advice, re-open, 8 readers and correct data
+PASS once3 size=33554643 unaligned, EOF, oversized length, failed advice, re-open, 8 readers and correct data
+PASS once3 size=1048787 unaligned, EOF, oversized length, failed advice, re-open, 8 readers and correct data
+PASS once3 size=33554643 unaligned, EOF, oversized length, failed advice, re-open, 8 readers and correct data
+PASS once3 size=1048787 unaligned, EOF, oversized length, failed advice, re-open, 8 readers and correct data
+PASS once3 size=33554643 unaligned, EOF, oversized length, failed advice, re-open, 8 readers and correct data
+PASS once3 size=1048787 unaligned, EOF, oversized length, failed advice, re-open, 8 readers and correct data
+PASS once3 size=33554643 unaligned, EOF, oversized length, failed advice, re-open, 8 readers and correct data
+PASS once3 size=1048787 unaligned, EOF, oversized length, failed advice, re-open, 8 readers and correct data

@@ -83,3 +83,55 @@ edit('once3','bound a single 3 MiB hint to first use of a point reader',env,s,[
   mutable std::atomic<bool> started_{false};
 #endif
   Limiter* const mmap_limiter_;''')])
+# Control for the VMA lookup and mmap_lock portion of madvise(). Keep ordinary
+# mapped reads and use the pre-existing LevelDB descriptor budget.
+edit('fdhint','compare fd-based WILLNEED on the mapped point path',env,s,[
+('''                        Limiter* mmap_limiter)
+      : mmap_base_(mmap_base),''','''                        Limiter* mmap_limiter, int fd, Limiter* fd_limiter)
+      : mmap_base_(mmap_base),'''),
+('''        mmap_limiter_(mmap_limiter),
+        filename_(std::move(filename)) {}''','''        mmap_limiter_(mmap_limiter),
+        filename_(std::move(filename)) {
+#if defined(__linux__)
+    if (fd_limiter->Acquire()) {
+      fd_ = fd;
+      fd_limiter_ = fd_limiter;
+      return;
+    }
+#else
+    (void)fd_limiter;
+#endif
+    ::close(fd);
+  }'''),
+('''    mmap_limiter_->Release();
+  }''','''    mmap_limiter_->Release();
+#if defined(__linux__)
+    if (fd_ >= 0) {
+      ::close(fd_);
+      fd_limiter_->Release();
+    }
+#endif
+  }'''),
+('''    static const size_t page_size =''','''    if (n == 0) return;
+    if (fd_ >= 0 && ::posix_fadvise(fd_, static_cast<off_t>(offset),
+          static_cast<off_t>(std::min(n, length_ - static_cast<size_t>(offset))),
+          POSIX_FADV_WILLNEED) == 0) {
+      return;
+    }
+    // No available descriptor or a failed hint. Use the mapped range instead.
+    static const size_t page_size ='''),
+(field,field+'''
+#if defined(__linux__)
+  int fd_ = -1;
+  Limiter* fd_limiter_ = nullptr;
+#endif'''),
+('''                                            file_size, &mmap_limiter_);''','''                                            file_size, &mmap_limiter_, fd,
+                                            &fd_limiter_);
+        return Status::OK();  // The mapping has taken ownership of fd.'''),
+('''    ::close(fd);
+    if (!status.ok()) {
+      mmap_limiter_.Release();
+    }
+    return status;''','''    ::close(fd);
+    mmap_limiter_.Release();
+    return status;''')])
