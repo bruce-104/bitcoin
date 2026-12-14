@@ -33,7 +33,7 @@ def groups(rows):
         if r['mode']!='replay':label=r['mode']+'-'+r['condition']
         elif int(r['blocks'])==36:label='pressure'
         elif r['condition']=='warm':label='warm'
-        elif int(r['workers'])!=8:label='workers4'
+        elif int(r['workers'])!=8:label='workers'+str(r['workers'])
         else:label='cold'
         by[label].append(r)
     return by

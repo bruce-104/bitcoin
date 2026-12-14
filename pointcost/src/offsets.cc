@@ -83,6 +83,35 @@ int main(int argc,char** argv){
   vector<Range> tasks;
   for(int b=0;b<288;b+=max(1,blocks)){
     int lo=ends[b],hi=ends[min(b+max(1,blocks),288)];
+#ifdef ORDER_STUDY
+    if(blocks==1){
+      // Same logical hints as the unsorted control. No resident-page model.
+      // Sort only within this block and consume data in the original order.
+      todo.clear();
+      for(int j=lo;j<hi;++j){
+        const auto& x=trace[j];
+        if(x.file!=1726)todo.emplace_back(x.file,j);
+      }
+      sort(todo.begin(),todo.end(),[&](auto a,auto b){
+        if(a.first!=b.first)return a.first<b.first;
+        return trace[a.second].off<trace[b.second].off;
+      });
+      for(int i=0;i<int(todo.size());i+=lead){
+        const int stop=min(int(todo.size()),i+lead);
+        for(int j=i;j<stop;j++){
+          auto x=trace[todo[j].second];
+          hint({int(x.file),int(x.off/page),int((x.off+x.bytes+page-1)/page)});
+        }
+        for(int j=i;j<stop;j++){
+          auto x=trace[todo[j].second];
+          const volatile char* p=table[x.file].p;
+          (void)p[x.off];
+        }
+      }
+      for(int j=lo;j<hi;j++)touch(trace[j]);
+      continue;
+    }
+#endif
     if(!blocks){
       for(int i=lo;i<hi;i+=lead){
         for(int j=i;j<min(hi,i+lead);++j){

@@ -80,7 +80,7 @@ if __name__=='__main__':
     p.add_argument('--condition',choices=['warm','cold'],default='cold')
     p.add_argument('--dbcache',default='default')
     p.add_argument('--ballast',type=int,default=0)
-    p.add_argument('--workers',type=int,choices=[0,1,2,3,4,8],default=None,
+    p.add_argument('--workers',type=int,choices=[0,1,2,3,4,8,16],default=None,
                    help='Diagnostic control only. Defaults to the upstream worker count.')
     a=p.parse_args()
     if a.workers is not None:

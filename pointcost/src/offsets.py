@@ -1,7 +1,7 @@
 """Read-only offset replay. The existing base directory is never opened as a DB."""
 from types import SimpleNamespace
 from pathlib import Path
-import datetime, fcntl,gzip,json,subprocess as sp,tempfile,time
+import datetime,sys,fcntl,gzip,json,subprocess as sp,tempfile,time
 from measure import cache,diff,sample
 from replay import save,sha
 root=Path(__file__).resolve().parents[1]
@@ -20,11 +20,16 @@ head=f'{len(files)} {bounds[-1]-bounds[0]}\n'+''.join(f'{int(f.stem)} {f.stat().
 head+=' '.join(str(x-bounds[0]) for x in bounds)+'\n'
 payload=head.encode()+gzip.open(source/'trace.bin.gz','rb').read()
 policies=[('exact',0,0,1),('lead',0,0,128),('adjacent',1,0,128),('local',1,64,128),('window',16,8,128),('future',72,4,128)]
+extra=sys.argv[1:]==['--depth']
+assert extra or not sys.argv[1:]
 checksums=set()
+if extra:
+    policies=[('eight',0,0,8),('sixteen',0,0,16),('again',0,0,128),('ordered',1,0,128)]
+    checksums.add(json.loads((results/'offsets/1-exact.json').read_text())['checksum'])
 with (data/'experiment.lock').open('a') as lock,tempfile.TemporaryDirectory(dir='tmp') as tmp:
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     binary=Path(tmp)/'offsets'
-    sp.run(['c++','-O3','-Wall','-Wextra','-std=c++20',root/'src/offsets.cc','-o',binary],check=True)
+    sp.run(['c++','-O3','-Wall','-Wextra','-std=c++20',*(['-DORDER_STUDY'] if extra else []),root/'src/offsets.cc','-o',binary],check=True)
     for trial,order in enumerate((policies,policies[::-1]),1):
         for policy,blocks,gap,lead in order:
             path=results/'offsets'/f'{trial}-{policy}.json'

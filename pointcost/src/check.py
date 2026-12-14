@@ -23,7 +23,7 @@ def runfiles(partial=False):
         r=old.collect(f)
         if r['mode']=='replay':
             args=[a for a in d['args'] if a.startswith('-prevoutfetchthreads=')]
-            expected={'workers4':4}.get(r['tag'])
+            expected={'workers4':4,'workers16':16}.get(r['tag'])
             assert args==([f'-prevoutfetchthreads={expected}'] if expected else [])
             r['workers']=expected or 8
             log=gzip.open(f.parent/'debug.log.gz','rb').read().decode()
@@ -64,6 +64,7 @@ def inventory(rows):
     plan('warm','latest defer point',condition='warm')
     plan('full','latest point defer','scan')
     plan('back','defer point latest','scan')
+    plan('workers16','latest defer point')
     names=[r['id'] for r in rows]
     assert names==expect,(set(expect)-set(names),set(names)-set(expect))
     assert not list(res.glob('*/*/state.json')) and not list(res.glob('*/*/check.json'))
@@ -188,17 +189,18 @@ def micro():
 def offsets():
     runs=[]
     policies={'exact':(0,0,1),'lead':(0,0,128),'adjacent':(1,0,128),'local':(1,64,128),'window':(16,8,128),'future':(72,4,128)}
+    extra={'eight':(0,0,8),'sixteen':(0,0,16),'again':(0,0,128),'ordered':(1,0,128)}
     original=sha(res/'replays/capture-288-default-cold-01-pointtrace/trace.bin.gz')
     model={(int(v['blocks_in_batch']),int(v['max_gap_pages'])):v for v in records(res/'locality.csv')}
     for f in sorted((res/'offsets').glob('*.json')):
         r=read(f)
         assert f.name==f"{r['round']}-{r['arm']}.json"
-        assert (r['batch'],r['gap'],r['lead'])==policies[r['arm']]
+        assert (r['batch'],r['gap'],r['lead'])=={**policies,**extra}[r['arm']]
         assert r['used']==721013 and r['trace']==original and r['fixture']==old.fixture
         assert r['pre']['pages']==r['post']['pages']==2776806 and r['pre']['fraction']<.0001
         assert r['delta']==measure.diff(r['before'],r['after']) and r['delta']['cg_oom_kill']==0
         assert r['delta']['write_bytes']==0 and abs(r['wall_s']-r['tail_s']-r['demand_s'])<.1
-        if r['batch']:
+        if r['batch'] and r['arm']!='ordered':
             pred=model[r['batch'],r['gap']]
             assert r['calls']==int(pred['missing_runs'])+331
             assert r['submitted_pages']==int(pred['bytes'])//4096-1
@@ -206,8 +208,12 @@ def offsets():
         runs.append(dict(**{k:v for k,v in r.items() if k not in ['before','after','delta','pre','post']},
                          **r['delta'],pre=r['pre']['fraction'],post=r['post']['fraction'],peak_MiB=r['after']['VmHWM_KiB']/1024))
     runs.sort(key=lambda r:r['utc'])
-    assert [(r['arm'],r['round']) for r in runs]==[(a,1) for a in policies]+[(a,2) for a in reversed(policies)]
-    for k in ('binary','checksum','tail_checksum'):assert len({r[k] for r in runs})==1
+    sequence=[]
+    for group in [policies,extra]:
+        sequence.extend([(a,1) for a in group]+[(a,2) for a in reversed(group)])
+        assert len({r['binary'] for r in runs if r['arm'] in group})==1
+    assert [(r['arm'],r['round']) for r in runs]==sequence
+    for k in ('checksum','tail_checksum'):assert len({r[k] for r in runs})==1
     print(len(runs),'offset passes with identical checksums and checked model spans.')
     table(runs,res/'offsets.csv')
 
