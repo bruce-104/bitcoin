@@ -1,6 +1,6 @@
 # Bitcoin Core LevelDB read-ahead lab
 
-**Decision for this standalone project: keep the native point-lookup build as a research candidate. Do not recommend a default change yet.** Linux mapped-file read-ahead can multiply guest storage traffic dramatically on this VM. Saving those bytes helps the most when reclaim is continually evicting pages. With enough memory for the tables, avoiding read-ahead can increase the number of waits and the CPU cost. A shorter replay does not imply a shorter full initial block download.
+**Keep the native point-lookup build as a research candidate. Do not recommend a default change yet.** Linux mapped-file read-ahead can multiply guest storage traffic dramatically on this VM. Saving those bytes helps the most when reclaim is continually evicting pages. With enough memory for the tables, avoiding read-ahead can increase the number of waits and the CPU cost. A shorter replay does not imply a shorter full initial block download.
 
 The measured benefit is conditional. The old 322.93 s default, 35.97 s modified and 37.57 s repeat are user-supplied observations only. The private Library URL returned HTML and the archive was unavailable in the workspace. I could not inspect restart8/README.md, advice.py, meter.c or mainnet.py, or execute that project's audit. I checked for reusable data, rebuilt the experiment from public mainnet inputs and wrote a new offline audit. The old measurements are excluded from all new statistics.
 
@@ -47,9 +47,10 @@ A duplicate upstream submission would have little value. The strongest useful co
 | [Measurement boundaries](docs/measurement.md) | Conditioning, staging, timers, faults, read amplification, compactions and memory accounting |
 | [Upstream research](docs/upstream.md) · [Implementation](docs/implementation.md) | Source links, historical work, native patch provenance, local experiment and alternatives |
 | [Before and after](results/comparisons.md) · [Comparison CSV](results/comparisons.csv) | Individual timings, absolute and percentage changes, medians, ranges and paired savings |
+| [Logical and storage I/O](results/io.md) · [I/O CSV](results/io.csv) | Table requests, attributed reads and writes, guest counters and work through shutdown |
 | [All replay counters](results/runs.csv) · [Raw trials](results/trials) | Process, guest, logical and mapped I/O, startup, stop, table changes, per-block elapsed arrays, logs and hashes |
 | [Sustained CSV](results/sustained.csv) · [Read-only runs](results/readonly) | First 36 versus later 252, cache split, scans and query timings |
 | [Tests](results/tests) · [Patches](patches) | Raw test logs, upstream mboxes and measurement and metadata patches |
 | [Reproduce or resume](docs/reproduce.md) · [Source](src) | Input sources, verification, build, experiment and audit commands |
 
-Run `python3 lab/src/audit.py`, `python3 lab/src/summarize.py` and `python3 lab/src/overview.py` from the lab's parent after measurements finish. These commands need no network or mainnet data for already saved results. The audit deliberately fails on pending replay states. The closed 11.37 GB fixture, original snapshot, headers, raw blocks and binaries remain separate on this machine under the lab's parent. Reuse those for the next cohort, subject to manifest validation.
+Run `python3 lab/src/audit.py`, `python3 lab/src/summarize.py` `python3 lab/src/overview.py` and `python3 lab/src/io_summary.py` from the lab's parent after measurements finish. These commands need no network or mainnet data for already saved results. The audit deliberately fails on pending replay states. The closed 11.37 GB fixture, original snapshot, headers, raw blocks and binaries remain separate on this machine under the lab's parent. Reuse those for the next cohort, subject to manifest validation.
