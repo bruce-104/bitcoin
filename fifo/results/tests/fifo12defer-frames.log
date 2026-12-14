@@ -1,0 +1,37 @@
+inspected coins.cpp
+In file included from /workspace/work/bitcoin/src/compressor.h:9,
+                 from /workspace/work/bitcoin/src/coins.h:10,
+                 from /workspace/work/bitcoin/src/txdb.h:9,
+                 from /workspace/work/bitcoin/src/txdb.cpp:6:
+In member function ‘bool prevector<N, T, Size, Diff>::is_direct() const [with unsigned int N = 36; T = unsigned char; Size = unsigned int; Diff = int]’,
+    inlined from ‘prevector<N, T, Size, Diff>::~prevector() [with unsigned int N = 36; T = unsigned char; Size = unsigned int; Diff = int]’ at /workspace/work/bitcoin/src/prevector.h:423:23,
+    inlined from ‘CScript::~CScript()’ at /workspace/work/bitcoin/src/script/script.h:410:7,
+    inlined from ‘CTxOut::~CTxOut()’ at /workspace/work/bitcoin/src/primitives/transaction.h:140:7,
+    inlined from ‘Coin::~Coin()’ at /workspace/work/bitcoin/src/coins.h:46:7,
+    inlined from ‘constexpr void std::_Optional_payload_base<_Tp>::_M_destroy() [with _Tp = Coin]’ at /usr/include/c++/14/optional:283:35,
+    inlined from ‘constexpr void std::_Optional_payload_base<_Tp>::_M_reset() [with _Tp = Coin]’ at /usr/include/c++/14/optional:314:14,
+    inlined from ‘constexpr void std::_Optional_base_impl<_Tp, _Dp>::_M_reset() [with _Tp = Coin; _Dp = std::_Optional_base<Coin, false, false>]’ at /usr/include/c++/14/optional:466:53,
+    inlined from ‘constexpr std::enable_if_t<((bool)is_constructible_v<_Tp, _Args ...>), _Tp&> std::optional<_Tp>::emplace(_Args&& ...) [with _Args = {}; _Tp = Coin]’ at /usr/include/c++/14/optional:915:18,
+    inlined from ‘virtual void CCoinsViewDB::PeekCoins(std::span<CCoinsView::CoinQuery>) const’ at /workspace/work/bitcoin/src/txdb.cpp:136:84:
+/workspace/work/bitcoin/src/prevector.h:126:37: warning: ‘*(const prevector<36, unsigned char, unsigned int, int>*)((char*)coin + 8).prevector<36, unsigned char>::_size’ may be used uninitialized [-Wmaybe-uninitialized]
+  126 |     bool is_direct() const { return _size <= N; }
+      |                                     ^~~~~
+In destructor ‘prevector<N, T, Size, Diff>::~prevector() [with unsigned int N = 36; T = unsigned char; Size = unsigned int; Diff = int]’,
+    inlined from ‘CScript::~CScript()’ at /workspace/work/bitcoin/src/script/script.h:410:7,
+    inlined from ‘CTxOut::~CTxOut()’ at /workspace/work/bitcoin/src/primitives/transaction.h:140:7,
+    inlined from ‘Coin::~Coin()’ at /workspace/work/bitcoin/src/coins.h:46:7,
+    inlined from ‘constexpr void std::_Optional_payload_base<_Tp>::_M_destroy() [with _Tp = Coin]’ at /usr/include/c++/14/optional:283:35,
+    inlined from ‘constexpr void std::_Optional_payload_base<_Tp>::_M_reset() [with _Tp = Coin]’ at /usr/include/c++/14/optional:314:14,
+    inlined from ‘constexpr void std::_Optional_base_impl<_Tp, _Dp>::_M_reset() [with _Tp = Coin; _Dp = std::_Optional_base<Coin, false, false>]’ at /usr/include/c++/14/optional:466:53,
+    inlined from ‘constexpr std::enable_if_t<((bool)is_constructible_v<_Tp, _Args ...>), _Tp&> std::optional<_Tp>::emplace(_Args&& ...) [with _Args = {}; _Tp = Coin]’ at /usr/include/c++/14/optional:915:18,
+    inlined from ‘virtual void CCoinsViewDB::PeekCoins(std::span<CCoinsView::CoinQuery>) const’ at /workspace/work/bitcoin/src/txdb.cpp:136:84:
+/workspace/work/bitcoin/src/prevector.h:424:43: warning: ‘*(prevector<36, unsigned char, unsigned int, int>*)((char*)coin + 8).prevector<36, unsigned char>::_union.prevector<36, unsigned char>::direct_or_indirect::indirect_contents.prevector<36, unsigned char>::direct_or_indirect::<unnamed struct>::indirect’ may be used uninitialized [-Wmaybe-uninitialized]
+  424 |             free(_union.indirect_contents.indirect);
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+inspected txdb.cpp
+inspected dbwrapper.cpp
+inspected leveldb/db/db_impl.cc
+inspected leveldb/db/version_set.cc
+inspected leveldb/db/table_cache.cc
+inspected leveldb/table/table.cc
+inspected leveldb/util/env_posix.cc

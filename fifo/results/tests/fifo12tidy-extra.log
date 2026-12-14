@@ -1,0 +1,27 @@
+Temporary test directory at /workspace/work/tmp/test_runner_₿_🏃_20261214_230612
+1/8 - p2p_ibd_txrelay.py passed, Duration: 1 s
+2/8 - p2p_ibd_stalling.py --v1transport passed, Duration: 4 s
+3/8 - p2p_ping_ibd.py passed, Duration: 3 s
+4/8 - mempool_reorg.py passed, Duration: 1 s
+5/8 - p2p_ibd_stalling.py --v2transport passed, Duration: 7 s
+6/8 - feature_reindex_init.py passed, Duration: 1 s
+7/8 - feature_reindex_readonly.py passed, Duration: 0 s
+8/8 - feature_assumevalid.py passed, Duration: 4 s
+Remaining jobs: [feature_assumevalid.py, feature_reindex_init.py, feature_reindex_readonly.py]
+Remaining jobs: [feature_assumevalid.py, feature_reindex_readonly.py]
+Remaining jobs: [feature_assumevalid.py]
+
+TEST                              | STATUS    | DURATION
+
+feature_assumevalid.py            | ✓ Passed  | 4 s
+feature_reindex_init.py           | ✓ Passed  | 1 s
+feature_reindex_readonly.py       | ✓ Passed  | 0 s
+mempool_reorg.py                  | ✓ Passed  | 1 s
+p2p_ibd_stalling.py --v1transport | ✓ Passed  | 4 s
+p2p_ibd_stalling.py --v2transport | ✓ Passed  | 7 s
+p2p_ibd_txrelay.py                | ✓ Passed  | 1 s
+p2p_ping_ibd.py                   | ✓ Passed  | 3 s
+
+ALL                               | ✓ Passed  | 21 s (accumulated) 
+Runtime: 9 s
+
