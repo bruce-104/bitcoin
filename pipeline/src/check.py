@@ -1,0 +1,111 @@
+"""Full offline verification of the point pipeline cohort. No checkout or full node needed."""
+import collections,csv,gzip,hashlib,json,re,statistics,struct,sys
+from pathlib import Path
+if not __debug__:raise RuntimeError('Assertions required')
+project=Path(__file__).resolve().parents[1]
+res=project/'results'
+sys.path.insert(0,str(project.parent/'followup/src'))
+import report as old
+import measure
+read=old.read
+sha=old.prior.hashfile
+table=old.prior.table
+def records(p):
+    with p.open() as f:return list(csv.DictReader(f))
+def runfiles():
+    bfile=res/'builds.csv'
+    arms={b['arm']:b['binary'] for b in records(bfile)}
+    for arm in ('latest','point'):assert old.binaries[arm]==arms[arm]
+    old.binaries.update(arms)
+    rows=[]
+    for f in sorted(res.glob('*/*/result.json')):
+        d=read(f)
+        r=old.collect(f)
+        if r['mode']=='replay':
+            args=[a for a in d['args'] if a.startswith('-prevoutfetchthreads=')]
+            expected={'workers2':2,'workers4':4,'repeat2':2}.get(r['tag'])
+            assert args==([f'-prevoutfetchthreads={expected}'] if expected else [])
+            r['workers']=expected or 8
+            log=gzip.open(f.parent/'debug.log.gz','rb').read().decode()
+            assert f"Block input prevout fetching uses {r['workers']} additional threads" in log
+            assert r['ballast_mib']==(8192 if r['blocks']==36 else 0)
+            assert r['dbcache']==('64' if r['blocks']==36 else 'default')
+            assert r['tips']==r['blocks']
+            assert r['all_batch_flushes']==5 and r['all_compactions_finished']==1
+            assert r['db_change_B']=={288:91298502,36:22431744}[r['blocks']]
+            assert all(r[k]==0 for k in ('batch_flushes','compactions_finished','compactions_started'))
+            if 'role_hz' in d['after']:
+                roles(d,r)
+        r['guest_mean_read_B']=r['device_read_bytes']/r['device_reads'] if r['device_reads'] else ''
+        r['guest_other_B']=r['device_read_bytes']-r['read_bytes']
+        r['pre_pct']=100*r['pre']
+        r['post_pct']=100*r['post']
+        rows.append(r)
+    rows.sort(key=lambda r:r['utc'])
+    print('Checked',dict(collections.Counter(r['mode'] for r in rows)),'against source binaries and original mainnet commitments.')
+    return rows
+
+def inventory(rows):
+    expect=[]
+    def plan(tag,arms,mode='replay',condition='cold',blocks=288):
+        label=f"{blocks}-{'64' if blocks==36 else 'default'}-{condition}-01" if mode=='replay' else f'{mode}-{condition}'
+        expect.extend([f'{tag}-{label}-{arm}' for arm in arms.split()])
+    plan('control','latest point defer')
+    plan('overlap','pipeline4 point pipeline12')
+    plan('reverse','pipeline12 point pipeline4')
+    plan('tails','tighttail point widetail')
+    plan('join','latest point pipeline12defer')
+    plan('workers2','latest point pipeline12')
+    plan('confirm','pipeline12defer point latest')
+    # SCHEDULE
+    names=[r['id'] for r in rows]
+    assert names==expect,(set(expect)-set(names),set(names)-set(expect))
+    assert not list(res.glob('*/*/state.json')) and not list(res.glob('*/*/check.json'))
+    for a,b in zip(rows,rows[1:]):
+        import datetime
+        start=lambda r:datetime.datetime.fromisoformat(r['utc'])
+        assert (start(b)-start(a)).total_seconds()>=a['wall_s']
+
+role_rows=[]
+def roles(d,r):
+    diff=d['delta']
+    hz=d['before']['role_hz']
+    assert hz==d['after']['role_hz'] and hz>0
+    assert d['before']['role_prevout_n']==2*r['workers']
+    for g in ('prevout','scripts','http','other'):
+        k='role_'+g+'_'
+        fields={name[len(k):]:v for name,v in diff.items() if name.startswith(k)}
+        stable=all(fields[f]==0 for f in ('n','id_sum','start_sum'))
+        if g in ('prevout','scripts'):assert stable
+        cpu=(fields['user_ticks']+fields['kernel_ticks'])/hz
+        role_rows.append(dict(id=r['id'],role=g,threads=d['before'][k+'n'],stable=stable,
+                              cpu_s=cpu,user_s=fields['user_ticks']/hz,kernel_s=fields['kernel_ticks']/hz,
+                              **fields))
+        r[g+'_cpu_s']=cpu
+    r['residual_s']=r['cpu_s']-sum(r[g+'_cpu_s'] for g in ('prevout','scripts','http','other'))
+
+def focused():
+    tests=res/'tests'
+    for arm in ['pipeline4','pipeline12','pipeline12defer']:
+        report=(tests/(arm+'-window.log')).read_text().splitlines()
+        assert len(report)==5 and all(s.startswith('PASS cap '+arm[8:].removesuffix('defer')+', eight threads') for s in report)
+        assert '7 test cases out of 850 passed' in (tests/(arm+'-overlay.log')).read_text()
+    for arm in ['tighttail','widetail']:
+        lines=(tests/(arm+'-tail.log')).read_text().splitlines()
+        assert len(lines)==3
+        for size,line in zip((20,3000,35000),lines):
+            assert line==f'PASS {arm}, {size} rows, point-open 1, data 3, hint failures 4, scan 0, verified CRCs'
+    threshold=(tests/'pipeline12defer-threshold.log').read_text().splitlines()
+    assert len(threshold)==10 and all(s.startswith('PASS defer size=') and '8 readers and correct data' in s for s in threshold)
+    grid=records(res/'ranges.csv')
+    assert len(grid)==468
+    assert all(float(x['GB'])>=float(x['tail_GB']) and int(x['missing_runs'])>0 for x in grid)
+    assert [x['missing_runs'] for x in grid if x['policy']=='point' and x['tail_pages']=='1025']==['80039','488656']
+    print('Checked callback limits, failed hints, point-open eligibility, scopes, overlay tests and model anchors.')
+
+if __name__=='__main__':
+    rows=runfiles()
+    inventory(rows)
+    focused()
+    table(rows,res/'runs.csv')
+    table(role_rows,res/'roles.csv')

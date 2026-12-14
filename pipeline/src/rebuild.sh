@@ -7,7 +7,7 @@ test -z "$(git -C bitcoin status --porcelain)"
 git -C bitcoin cat-file -e "$base^{commit}"
 git -C bitcoin bundle verify "$project/patches/point-pipeline.bundle"
 git -C bitcoin fetch "$project/patches/point-pipeline.bundle" 'refs/heads/research/*:refs/heads/research/*'
-for arm in stock latest point defer pipeline4 pipeline12 tighttail widetail;do
+for arm in stock latest point defer pipeline4 pipeline12 tighttail widetail pipeline12defer;do
   test ! -e "$arm/bin/bitcoind"
   case "$arm" in
     stock) git -C bitcoin switch --detach 65800c81b1aa85d1e5f4b0a9d515891d38cc1d15 ;;

@@ -1,0 +1,78 @@
+From ee743b728364289b305d79ca324a8daafeca1e00 Mon Sep 17 00:00:00 2001
+From: Read-ahead lab <lab@localhost>
+Date: Mon, 14 Dec 2026 21:14:41 +0000
+Subject: [PATCH] leveldb: test a 1.25 MiB metadata window on opens for Get
+
+---
+ src/leveldb/db/table_cache.cc | 15 ++++++++++++---
+ src/leveldb/db/table_cache.h  |  3 ++-
+ 2 files changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/src/leveldb/db/table_cache.cc b/src/leveldb/db/table_cache.cc
+index 2cd6592..21ff21a 100644
+--- a/src/leveldb/db/table_cache.cc
++++ b/src/leveldb/db/table_cache.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "db/table_cache.h"
+ 
++#include <algorithm>
++
+ #include "db/filename.h"
+ #include "leveldb/env.h"
+ #include "leveldb/table.h"
+@@ -39,7 +41,7 @@ TableCache::TableCache(const std::string& dbname, const Options& options,
+ TableCache::~TableCache() { delete cache_; }
+ 
+ Status TableCache::FindTable(uint64_t file_number, uint64_t file_size,
+-                             Cache::Handle** handle) {
++                             Cache::Handle** handle, bool for_point) {
+   Status s;
+   char buf[sizeof(file_number)];
+   EncodeFixed64(buf, file_number);
+@@ -57,6 +59,13 @@ Status TableCache::FindTable(uint64_t file_number, uint64_t file_size,
+       }
+     }
+     if (s.ok()) {
++      // Opening a table touches its footer first. Limit the initial
++      // window on point opens only. Iterators retain the normal policy.
++      if (for_point) {
++        const size_t tail = static_cast<size_t>(
++            std::min<uint64_t>(file_size, 1280U << 10));
++        if (tail) file->Prefetch(file_size - tail, tail);
++      }
+       s = Table::Open(options_, file, file_size, &table);
+     }
+ 
+@@ -83,7 +92,7 @@ Iterator* TableCache::NewIterator(const ReadOptions& options,
+   }
+ 
+   Cache::Handle* handle = nullptr;
+-  Status s = FindTable(file_number, file_size, &handle);
++  Status s = FindTable(file_number, file_size, &handle, /*for_point=*/false);
+   if (!s.ok()) {
+     return NewErrorIterator(s);
+   }
+@@ -102,7 +111,7 @@ Status TableCache::Get(const ReadOptions& options, uint64_t file_number,
+                        void (*handle_result)(void*, const Slice&,
+                                              const Slice&)) {
+   Cache::Handle* handle = nullptr;
+-  Status s = FindTable(file_number, file_size, &handle);
++  Status s = FindTable(file_number, file_size, &handle, /*for_point=*/true);
+   if (s.ok()) {
+     Table* t = reinterpret_cast<TableAndFile*>(cache_->Value(handle))->table;
+     s = t->InternalGet(options, k, arg, handle_result);
+diff --git a/src/leveldb/db/table_cache.h b/src/leveldb/db/table_cache.h
+index 93069c8..7896522 100644
+--- a/src/leveldb/db/table_cache.h
++++ b/src/leveldb/db/table_cache.h
+@@ -45,7 +45,8 @@ class TableCache {
+   void Evict(uint64_t file_number);
+ 
+  private:
+-  Status FindTable(uint64_t file_number, uint64_t file_size, Cache::Handle**);
++  Status FindTable(uint64_t file_number, uint64_t file_size,
++                   Cache::Handle**, bool for_point);
+ 
+   Env* const env_;
+   const std::string dbname_;

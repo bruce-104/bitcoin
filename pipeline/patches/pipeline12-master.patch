@@ -1,0 +1,307 @@
+diff --git a/src/coins.cpp b/src/coins.cpp
+index 0a40564..02a99d0 100644
+--- a/src/coins.cpp
++++ b/src/coins.cpp
+@@ -5,6 +5,9 @@
+ #include <coins.h>
+ 
+ #include <consensus/consensus.h>
++#if defined(__linux__)
++#include <leveldb/include/leveldb/point_window.h>
++#endif
+ #include <primitives/block.h>
+ #include <random.h>
+ #include <uint256.h>
+@@ -395,7 +398,18 @@ CCoinsViewCache::ResetGuard CoinsViewOverlay::StartFetching(const CBlock& block
+         // Only submit tasks if we have something to fetch.
+         if (m_inputs.size()) {
+             std::vector<std::function<void()>> tasks(workers_count, [this] {
++#if defined(__linux__)
++                // Keep each table pinned by its normal Get. Claim additional
++                // inputs only after submitting a mapped point hint.
++                leveldb::PointWindow window{this, [](void* ptr) noexcept {
++                    return static_cast<CoinsViewOverlay*>(ptr)->ProcessInput();
++                }};
++                do {
++                    window.Begin(/*extra=*/11);
++                } while (ProcessInput());
++#else
+                 while (ProcessInput()) {}
++#endif
+             });
+             if (auto futures{m_thread_pool->Submit(std::move(tasks))}) {
+                 m_futures = std::move(*futures);
+diff --git a/src/leveldb/db/db_test.cc b/src/leveldb/db/db_test.cc
+index 16e8ecb..f1b6ba7 100644
+--- a/src/leveldb/db/db_test.cc
++++ b/src/leveldb/db/db_test.cc
+@@ -119,6 +119,7 @@ class SpecialEnv : public EnvWrapper {
+ 
+   bool count_random_reads_;
+   AtomicCounter random_read_counter_;
++  AtomicCounter prefetch_counter_;
+ 
+   explicit SpecialEnv(Env* base)
+       : EnvWrapper(base),
+@@ -208,22 +209,30 @@ class SpecialEnv : public EnvWrapper {
+      private:
+       RandomAccessFile* target_;
+       AtomicCounter* counter_;
++      AtomicCounter* prefetch_counter_;
+ 
+      public:
+-      CountingFile(RandomAccessFile* target, AtomicCounter* counter)
+-          : target_(target), counter_(counter) {}
++      CountingFile(RandomAccessFile* target, AtomicCounter* counter,
++                   AtomicCounter* prefetch_counter)
++          : target_(target),
++            counter_(counter),
++            prefetch_counter_(prefetch_counter) {}
+       ~CountingFile() override { delete target_; }
+       Status Read(uint64_t offset, size_t n, Slice* result,
+                   char* scratch) const override {
+         counter_->Increment();
+         return target_->Read(offset, n, result, scratch);
+       }
++      void Prefetch(uint64_t offset, size_t n) const override {
++        prefetch_counter_->Increment();
++        target_->Prefetch(offset, n);
++      }
+       std::string GetName() const override { return ""; }
+     };
+ 
+     Status s = target()->NewRandomAccessFile(f, r);
+     if (s.ok() && count_random_reads_) {
+-      *r = new CountingFile(*r, &random_read_counter_);
++      *r = new CountingFile(*r, &random_read_counter_, &prefetch_counter_);
+     }
+     return s;
+   }
+@@ -1873,6 +1882,42 @@ TEST(DBTest, FilesDeletedAfterCompaction) {
+   ASSERT_EQ(CountFiles(), num_files);
+ }
+ 
++TEST(DBTest, GetPrefetchesDataBlock) {
++  env_->count_random_reads_ = true;
++  Options options = CurrentOptions();
++  options.env = env_;
++  options.block_cache = NewLRUCache(0);  // Prevent cache hits
++  Reopen(&options);
++
++  const int N = 1000;
++  for (int i = 0; i < N; i++) {
++    ASSERT_OK(Put(Key(i), Key(i)));
++  }
++  Compact("a", "z");
++  ASSERT_EQ(Key(0), Get(Key(0)));  // Open the table
++
++  env_->random_read_counter_.Reset();
++  env_->prefetch_counter_.Reset();
++  for (int i = 0; i < N; i++) {
++    ASSERT_EQ(Key(i), Get(Key(i)));
++  }
++  ASSERT_EQ(env_->random_read_counter_.Read(), N);
++  ASSERT_EQ(env_->prefetch_counter_.Read(), N);
++
++  env_->prefetch_counter_.Reset();
++  Iterator* iter = db_->NewIterator(ReadOptions());
++  int count = 0;
++  for (iter->SeekToFirst(); iter->Valid(); iter->Next()) {
++    count++;
++  }
++  delete iter;
++  ASSERT_EQ(count, N);
++  ASSERT_EQ(env_->prefetch_counter_.Read(), 0);
++
++  Close();
++  delete options.block_cache;
++}
++
+ TEST(DBTest, BloomFilter) {
+   env_->count_random_reads_ = true;
+   Options options = CurrentOptions();
+diff --git a/src/leveldb/include/leveldb/env.h b/src/leveldb/include/leveldb/env.h
+index 96c21b3..1d69c6d 100644
+--- a/src/leveldb/include/leveldb/env.h
++++ b/src/leveldb/include/leveldb/env.h
+@@ -244,6 +244,13 @@ class LEVELDB_EXPORT RandomAccessFile {
+   virtual Status Read(uint64_t offset, size_t n, Slice* result,
+                       char* scratch) const = 0;
+ 
++  // Hint that the "n" bytes starting at "offset" are about to be read, so
++  // that the implementation can fetch exactly those. Does not change what
++  // Read() returns.
++  //
++  // Safe for concurrent use by multiple threads.
++  virtual void Prefetch(uint64_t /*offset*/, size_t /*n*/) const {}
++
+   // Get a name for the file, only for error reporting
+   virtual std::string GetName() const = 0;
+ };
+diff --git a/src/leveldb/include/leveldb/point_window.h b/src/leveldb/include/leveldb/point_window.h
+new file mode 100644
+index 0000000..61ef8a4
+--- /dev/null
++++ b/src/leveldb/include/leveldb/point_window.h
+@@ -0,0 +1,50 @@
++// Copyright (c) 2026 The Bitcoin Core developers
++// Distributed under the MIT software license, see the accompanying
++// file COPYING or http://www.opensource.org/licenses/mit-license.php.
++
++#ifndef STORAGE_LEVELDB_INCLUDE_POINT_WINDOW_H_
++#define STORAGE_LEVELDB_INCLUDE_POINT_WINDOW_H_
++
++namespace leveldb {
++
++// Experimental. The issuing thread may do bounded, reentrant work after
++// submitting a hint, before it touches the requested bytes. A step must
++// respect the lifetime of every outer Get and may not wait on those Gets.
++class PointWindow {
++ public:
++  using Step = bool (*)(void*) noexcept;
++
++  PointWindow(void* state, Step step) noexcept
++      : previous_(active_), state_(state), step_(step) {
++    active_ = this;
++  }
++  PointWindow(const PointWindow&) = delete;
++  PointWindow& operator=(const PointWindow&) = delete;
++  ~PointWindow() { active_ = previous_; }
++
++  // Called once per top-level lookup. Cache hits also spend a slot.
++  void Begin(unsigned extra) noexcept { left_ = extra; }
++
++  static void Issued() noexcept {
++    PointWindow* w = active_;
++    if (!w) return;
++    while (w->left_ != 0) {
++      --w->left_;  // Charge before reentry. All nested hints share the budget.
++      if (!w->step_(w->state_)) {
++        w->left_ = 0;
++        return;
++      }
++    }
++  }
++
++ private:
++  static inline thread_local PointWindow* active_ = nullptr;
++  PointWindow* const previous_;
++  void* const state_;
++  const Step step_;
++  unsigned left_ = 0;
++};
++
++}  // namespace leveldb
++
++#endif  // STORAGE_LEVELDB_INCLUDE_POINT_WINDOW_H_
+diff --git a/src/leveldb/table/table.cc b/src/leveldb/table/table.cc
+index 3a8b5d6..b4c98a3 100644
+--- a/src/leveldb/table/table.cc
++++ b/src/leveldb/table/table.cc
+@@ -223,10 +223,19 @@ Status Table::InternalGet(const ReadOptions& options, const Slice& k, void* arg,
+     Slice handle_value = iiter->value();
+     FilterBlockReader* filter = rep_->filter;
+     BlockHandle handle;
+-    if (filter != nullptr && handle.DecodeFrom(&handle_value).ok() &&
++    const bool decoded = handle.DecodeFrom(&handle_value).ok();
++    if (decoded && filter != nullptr &&
+         !filter->KeyMayMatch(handle.offset(), k)) {
+       // Not found
+     } else {
++      if (decoded) {
++        // A lookup needs this block only, but a page fault on a mapped table
++        // reads the device's whole readahead window. Iterators do not
++        // prefetch, so scans keep that readahead.
++        rep_->file->Prefetch(
++            handle.offset(),
++            static_cast<size_t>(handle.size()) + kBlockTrailerSize);
++      }
+       Iterator* block_iter = BlockReader(this, options, iiter->value());
+       block_iter->Seek(k);
+       if (block_iter->Valid()) {
+diff --git a/src/leveldb/util/env_posix.cc b/src/leveldb/util/env_posix.cc
+index 5d12ea1..9186ed6 100644
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -12,6 +12,7 @@
+ #include <sys/types.h>
+ #include <unistd.h>
+ 
++#include <algorithm>
+ #include <atomic>
+ #include <cerrno>
+ #include <cstddef>
+@@ -28,6 +29,9 @@
+ #include <utility>
+ 
+ #include "leveldb/env.h"
++#if defined(__linux__)
++#include "leveldb/point_window.h"
++#endif
+ #include "leveldb/slice.h"
+ #include "leveldb/status.h"
+ #include "port/port.h"
+@@ -243,6 +247,25 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+     return Status::OK();
+   }
+ 
++#if defined(__linux__)
++  void Prefetch(uint64_t offset, size_t n) const override {
++    if (offset >= length_) {
++      return;
++    }
++    static const size_t page_size =
++        static_cast<size_t>(::sysconf(_SC_PAGESIZE));
++    const size_t off = static_cast<size_t>(offset);
++    const size_t start = off - off % page_size;
++    const size_t end = off + std::min(n, length_ - off);
++    // The kernel reads these pages and nothing around them. The page fault
++    // that follows finds them in the page cache, so it reads nothing more.
++    if (::posix_madvise(mmap_base_ + start, end - start,
++                        POSIX_MADV_WILLNEED) == 0) {
++      PointWindow::Issued();
++    }
++  }
++#endif
++
+   virtual std::string GetName() const override { return filename_; }
+ 
+  private:
+diff --git a/src/leveldb/util/env_posix_test.cc b/src/leveldb/util/env_posix_test.cc
+index 9675d73..d3a68f1 100644
+--- a/src/leveldb/util/env_posix_test.cc
++++ b/src/leveldb/util/env_posix_test.cc
+@@ -213,6 +213,33 @@ TEST(EnvPosixTest, TestOpenOnRead) {
+ 
+ #if HAVE_O_CLOEXEC
+ 
++TEST(EnvPosixTest, TestMmapPrefetch) {
++  std::string test_dir;
++  ASSERT_OK(env_->GetTestDirectory(&test_dir));
++  std::string test_file = test_dir + "/mmap_prefetch.txt";
++
++  const std::string data(10000, 'x');
++  ASSERT_OK(WriteStringToFile(env_, data, test_file));
++
++  leveldb::RandomAccessFile* file = nullptr;
++  ASSERT_OK(env_->NewRandomAccessFile(test_file, &file));
++
++  // In range, unaligned, running past the end and starting past the end.
++  file->Prefetch(0, 4096);
++  file->Prefetch(5000, 100);
++  file->Prefetch(9000, 100000);
++  file->Prefetch(data.size(), 4096);
++  file->Prefetch(data.size() + 100000, 4096);
++
++  char scratch[100];
++  Slice result;
++  ASSERT_OK(file->Read(5000, sizeof(scratch), &result, scratch));
++  ASSERT_EQ(data.substr(5000, sizeof(scratch)), result.ToString());
++
++  delete file;
++  ASSERT_OK(env_->DeleteFile(test_file));
++}
++
+ TEST(EnvPosixTest, TestCloseOnExecSequentialFile) {
+   std::unordered_set<int> open_fds;
+   GetOpenFileDescriptors(&open_fds);

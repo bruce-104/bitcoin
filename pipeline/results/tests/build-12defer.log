@@ -1,0 +1,30 @@
+Switched to a new branch 'research/pipeline12defer'
+[research/pipeline12defer 9cbce83] research: test the twelve-input window with delayed widening
+ 3 files changed, 82 insertions(+), 3 deletions(-)
+ create mode 100644 src/leveldb/include/leveldb/point_window.h
+9cbce835a457ebc31c6a165e0b202e4adadc0507
+14	0	src/coins.cpp
+48	3	src/leveldb/db/db_test.cc
+7	0	src/leveldb/include/leveldb/env.h
+50	0	src/leveldb/include/leveldb/point_window.h
+10	1	src/leveldb/table/table.cc
+32	0	src/leveldb/util/env_posix.cc
+27	0	src/leveldb/util/env_posix_test.cc
+ninja: Entering directory `build'
+[1/15] Generating bitcoin-build-info.h
+[2/15] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/repair.cc.o
+[3/15] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/table_cache.cc.o
+[4/15] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/builder.cc.o
+[5/15] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[6/15] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_impl.cc.o
+[7/15] Linking CXX static library lib/libbitcoin_clientversion.a
+[8/15] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/version_set.cc.o
+[9/15] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[10/15] Linking CXX static library src/libleveldb.a
+[11/15] Building CXX object src/CMakeFiles/bitcoin_common.dir/coins.cpp.o
+[12/15] Linking CXX static library lib/libbitcoin_common.a
+[13/15] Linking CXX executable bin/bitcoin-cli
+[14/15] Linking CXX executable bin/bitcoind
+[15/15] Linking CXX executable bin/test_bitcoin
+8bebd564b7b8b4e0e720987fbe9107f43c87e2504429d606136ecfe48cefe7a1  pipeline12defer/bin/bitcoind
+ec960fd8e367f5fa7ca2b8edbba3e73005bfbaecc263d675ba747e355ddbff20  pipeline12defer/libleveldb.a

@@ -33,7 +33,7 @@ def git(*a,**kw):return sp.check_output(['git','-C','bitcoin',*a],**kw).decode()
 with (project/'results/builds.csv').open('w') as f:
     out=csv.writer(f,lineterminator='\n')
     out.writerow(['arm','commit','parent','binary','archive','added','removed','test_added','test_removed'])
-    for arm in 'latest point defer pipeline4 pipeline12 tighttail widetail'.split():
+    for arm in 'latest point defer pipeline4 pipeline12 tighttail widetail pipeline12defer'.split():
         commit=Path(arm,'commit').read_text().strip()
         parent=git('rev-parse',commit+'^')
         if arm!='latest':

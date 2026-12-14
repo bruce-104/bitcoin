@@ -1,0 +1,5 @@
+PASS cap 12, eight threads, 4832 inputs, nested Gets and CRCs, mixed hits, hint failures, exhausted queue, restored scopes
+PASS cap 12, eight threads, 4832 inputs, nested Gets and CRCs, mixed hits, hint failures, exhausted queue, restored scopes
+PASS cap 12, eight threads, 4832 inputs, nested Gets and CRCs, mixed hits, hint failures, exhausted queue, restored scopes
+PASS cap 12, eight threads, 4832 inputs, nested Gets and CRCs, mixed hits, hint failures, exhausted queue, restored scopes
+PASS cap 12, eight threads, 4832 inputs, nested Gets and CRCs, mixed hits, hint failures, exhausted queue, restored scopes
