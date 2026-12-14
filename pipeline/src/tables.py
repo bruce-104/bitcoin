@@ -41,7 +41,7 @@ def matched(rows):
     # Only compare matched runs in the same tagged group.
     pairs=[]
     for name,rs in groups(rows).items():
-        for base in ('point','latest'):
+        for base in ('point','latest','defer'):
             for candidate in ('point','defer','pipeline4','pipeline12','tighttail','widetail','pipeline12defer'):
                 if base==candidate:continue
                 for row in rs:
@@ -61,5 +61,6 @@ if __name__=='__main__':
     matched(runs)
     sub={'windows':[r for r in runs if r['tag'] in ('overlap','reverse')],
          'joined':[r for r in runs if r['tag'] in ('join','confirm')],
+         'delay':[r for r in runs if r['tag'] in ('isolate','switchback')],
          'tails':[r for r in runs if r['tag']=='tails']}
     stats(sub,['latest','point'],'cohort-')

@@ -55,6 +55,7 @@ const groups={
  tail:['Table openings · 288 blocks',r=>r.tag==='tails','Single screening runs with the same precise data hints. Only the first read of a table differs.'],
  prior:['Earlier policies · 288 blocks',r=>r.tag==='control','Fresh cold controls including one wider hint on the 512th lookup.'],
  low:['Two workers · 288 blocks',r=>r.tag==='workers2','Lower concurrency on all three binaries.'],
+ delay:['Earlier delay vs window · 288 blocks',r=>['isolate','switchback'].includes(r.tag),'Two orders with the same widening rule on both arms.'],
  pressure:['Memory pressure · 36 blocks',r=>+r.blocks===36,'64 MiB database cache and an external 8 GiB anonymous allocation.'],
  warm:['Warm · 288 blocks',r=>r.condition==='warm'&&r.mode==='replay','Table pages warmed before node launch.'],
  scan:['Full UTXO scan',r=>r.mode==='scan','Cold full hash of 165,734,792 starting coins at 64 MiB database cache.'],

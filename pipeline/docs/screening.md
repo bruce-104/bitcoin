@@ -46,3 +46,15 @@ One screening group compared three policies in the order shown. All used the sam
 The small tail saved 597 MB (11.9%) but required 46,322 more requests (9.46%). The large tail saved 42,080 requests (8.59%) while adding 544 MB (10.83%). Neither improved both CPU and request counts. The [model](../results/ranges.csv) predicted 4.424 GB and 535,231 missing runs at 320 pages, 5.028 GB and 488,656 runs at 1,025 pages, and 5.575 GB and 446,456 runs at 1,664 pages. Its close fit supports the explanation that surrounding pages filled by the first footer read replace many future small reads. The fit does not establish how a different kernel, file-size distribution or smaller device read-ahead would behave.
 
 The small tail remains useful as a lower-read control. On a storage service priced per request it could be a bad choice. The large tail explicitly reads much more than the metadata for a sparse access pattern. Either policy would require tests on hosts with ordinary read-ahead settings before proposing a fixed width.
+
+## Can extra lookups replace waiting workers?
+
+This separate screening group uses the existing two-worker option for each chainstate. It is one observation per arm, with the same cold fixture and default database cache. No worker count changed in the earlier comparison.
+
+| Two workers | Time s | CPU s | Kernel CPU s | Prevout CPU s | Prevout voluntary switches | Read GB | Guest reads |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Master | 58.561 | 143.43 | 4.92 | 24.41 | 3,193 | 11.361 | 4,395 |
+| Precise | 88.751 | 171.28 | 14.64 | 36.80 | 491,879 | 5.024 | 489,531 |
+| Window 12 | 65.128 | 157.74 | 11.19 | 28.35 | 93,723 | 5.024 | 489,380 |
+
+Window 12 saved 23.623 elapsed seconds (26.6%) and 13.54 CPU seconds (7.91%) relative to precise. The worker group used 8.45 fewer CPU seconds. Kernel CPU across all threads fell by 3.45 seconds. The guest request difference was only 151 (0.03%). Versus master it still took 6.567 seconds longer (+11.2%) and spent 14.31 more CPU seconds (+10.0%). This provides evidence that the original parallel queue was already hiding some latency at eight workers. It does not establish that changing the default worker count would improve performance.
