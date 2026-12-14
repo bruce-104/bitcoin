@@ -1,0 +1,59 @@
+Switched to a new branch 'research/point-once3'
+[research/point-once3 1ac9c63] leveldb: bound a single 3 MiB hint to first use of a point reader
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+1ac9c633ceff6c1b496968b12dd613c9de66b300
+48	3	src/leveldb/db/db_test.cc
+7	0	src/leveldb/include/leveldb/env.h
+10	1	src/leveldb/table/table.cc
+25	0	src/leveldb/util/env_posix.cc
+27	0	src/leveldb/util/env_posix_test.cc
+ninja: Entering directory `build'
+[1/27] Generating bitcoin-build-info.h
+[2/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/builder.cc.o
+[3/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/log_reader.cc.o
+[4/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/filename.cc.o
+[5/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_iter.cc.o
+[6/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_impl.cc.o
+[7/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/log_writer.cc.o
+[8/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/memtable.cc.o
+[9/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/table_cache.cc.o
+[10/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table.cc.o
+[11/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/format.cc.o
+[12/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/repair.cc.o
+[13/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/version_set.cc.o
+[14/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env.cc.o
+[15/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table_builder.cc.o
+[16/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/options.cc.o
+[17/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/logging.cc.o
+[18/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[19/27] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/helpers/memenv/memenv.cc.o
+[20/27] Linking CXX static library src/libleveldb.a
+[21/27] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[22/27] Linking CXX static library lib/libbitcoin_clientversion.a
+[23/27] Linking CXX executable bin/bitcoin-cli
+[24/27] Building CXX object src/CMakeFiles/bitcoin_node.dir/dbwrapper.cpp.o
+[25/27] Linking CXX static library lib/libbitcoin_node.a
+[26/27] Linking CXX executable bin/bitcoind
+[27/27] Linking CXX executable bin/test_bitcoin
+bc770b2d0e06cc6552915ca97578551fad989500bf413de291d3b08f8b100683  once3/bin/bitcoind
+2d1375c623104ed43c6b9244e04c1a3fe0065208ab706aa7b811d28ba4b04f71  once3/libleveldb.a
+Switched to a new branch 'research/point-defer'
+[research/point-defer 849b7e2] leveldb: widen one hint after 512 point lookups on a mapping
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+849b7e24fd0cbacc675098cbe825034d129f63d5
+48	3	src/leveldb/db/db_test.cc
+7	0	src/leveldb/include/leveldb/env.h
+10	1	src/leveldb/table/table.cc
+26	0	src/leveldb/util/env_posix.cc
+27	0	src/leveldb/util/env_posix_test.cc
+ninja: Entering directory `build'
+[1/8] Generating bitcoin-build-info.h
+[2/8] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[3/8] Linking CXX static library lib/libbitcoin_clientversion.a
+[4/8] Linking CXX executable bin/bitcoin-cli
+[5/8] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[6/8] Linking CXX static library src/libleveldb.a
+[7/8] Linking CXX executable bin/bitcoind
+[8/8] Linking CXX executable bin/test_bitcoin
+435d919d77e6676d121137a966ba995b6efcd238e822c734a884b4dd93d25434  defer/bin/bitcoind
+356b53ba7688d0a21878e4b1e1fbbf4629b0782800ea4d5d14ff3c63d7155453  defer/libleveldb.a

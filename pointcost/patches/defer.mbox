@@ -1,0 +1,42 @@
+From 849b7e24fd0cbacc675098cbe825034d129f63d5 Mon Sep 17 00:00:00 2001
+From: Read-ahead lab <lab@localhost>
+Date: Mon, 14 Dec 2026 19:34:57 +0000
+Subject: [PATCH] leveldb: widen one hint after 512 point lookups on a mapping
+
+---
+ src/leveldb/util/env_posix.cc | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/src/leveldb/util/env_posix.cc b/src/leveldb/util/env_posix.cc
+index 10c54fe..6138b06 100644
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -252,10 +252,16 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+     static const size_t page_size =
+         static_cast<size_t>(::sysconf(_SC_PAGESIZE));
+     const size_t off = static_cast<size_t>(offset);
++    // Keep sparse lookups precise. Only one hint per busy mapping can
++    // widen its request, even with concurrent readers.
++    static constexpr unsigned kWarmup = 512;
++    if (points_.load(std::memory_order_relaxed) < kWarmup &&
++        points_.fetch_add(1, std::memory_order_relaxed) == kWarmup - 1) {
++      n = std::max(n, std::min(length_ / 8, size_t{3} << 20));
++    }
+     const size_t start = off - off % page_size;
+     const size_t end = off + std::min(n, length_ - off);
+-    // The kernel reads these pages and nothing around them. The page fault
+-    // that follows finds them in the page cache, so it reads nothing more.
++    // All hints are clipped to the mapping.
+     ::posix_madvise(mmap_base_ + start, end - start, POSIX_MADV_WILLNEED);
+   }
+ #endif
+@@ -265,6 +271,9 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+  private:
+   char* const mmap_base_;
+   const size_t length_;
++#if defined(__linux__)
++  mutable std::atomic<unsigned> points_{0};
++#endif
+   Limiter* const mmap_limiter_;
+   const std::string filename_;
+ };

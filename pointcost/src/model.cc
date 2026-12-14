@@ -65,6 +65,7 @@ int main() {
       if(name=="prefix" && a<param){a=0;b=std::max(b,param);}
       if(name=="periodic" && t.lookups%param==1)b=std::max(b,a+32);
       if(name=="delayed" && t.lookups==size_t(param))b=std::max(b,a+512);
+      if(name=="defer" && t.lookups==size_t(param))b=std::max(b,(int(x.off%4096)+4095+4096*std::min(768,len/8))/4096+a);
       if(name=="bucket"){
         const int width=param;
         if(b-a<width && a/width==(b-1)/width){a=a/width*width;b=a+width;}
@@ -77,6 +78,7 @@ int main() {
     }
   };
   simulate("point",0);
+  simulate("defer",512);
   for(int p:{2,3,4,8,16,32}) {simulate("align",p);simulate("bucket",p);simulate("minimum",p);}
   for(int p:{64,128,256,512,640,768,1024,2048}){simulate("once",p);simulate("periodic",p);simulate("delayed",p);simulate("prefix",p);}
 }

@@ -1,0 +1,1 @@
+leveldb: widen one hint after 512 point lookups on a mapping

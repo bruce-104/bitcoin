@@ -1,0 +1,30 @@
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -252,10 +252,15 @@
+     static const size_t page_size =
+         static_cast<size_t>(::sysconf(_SC_PAGESIZE));
+     const size_t off = static_cast<size_t>(offset);
++    // Only one point read per mapping can widen its request. This limits
++    // speculative I/O even if different readers use the same table.
++    if (!started_.load(std::memory_order_relaxed) &&
++        !started_.exchange(true, std::memory_order_relaxed)) {
++      n = std::max(n, std::min(length_ / 8, size_t{3} << 20));
++    }
+     const size_t start = off - off % page_size;
+     const size_t end = off + std::min(n, length_ - off);
+-    // The kernel reads these pages and nothing around them. The page fault
+-    // that follows finds them in the page cache, so it reads nothing more.
++    // All subsequent hints retain the exact point interval.
+     ::posix_madvise(mmap_base_ + start, end - start, POSIX_MADV_WILLNEED);
+   }
+ #endif
+@@ -265,6 +270,9 @@
+  private:
+   char* const mmap_base_;
+   const size_t length_;
++#if defined(__linux__)
++  mutable std::atomic<bool> started_{false};
++#endif
+   Limiter* const mmap_limiter_;
+   const std::string filename_;
+ };

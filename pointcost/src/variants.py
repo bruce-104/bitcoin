@@ -54,3 +54,32 @@ edit('pairs','round mapped point hints out to two-page boundaries',env,s,[
     const size_t stop = end + std::min(extra, length_ - end);'''),
 (note,'    // One aligned extent for neighbours that share these pages.'),
 ('start, end - start, POSIX_MADV_WILLNEED','start, stop - start, POSIX_MADV_WILLNEED')])
+edit('defer','widen one hint after 512 point lookups on a mapping',env,s,[
+(begin,begin+'''
+    // Keep sparse lookups precise. Only one hint per busy mapping can
+    // widen its request, even with concurrent readers.
+    static constexpr unsigned kWarmup = 512;
+    if (points_.load(std::memory_order_relaxed) < kWarmup &&
+        points_.fetch_add(1, std::memory_order_relaxed) == kWarmup - 1) {
+      n = std::max(n, std::min(length_ / 8, size_t{3} << 20));
+    }'''),
+(note,'    // All hints are clipped to the mapping.'),
+(field,'''  const size_t length_;
+#if defined(__linux__)
+  mutable std::atomic<unsigned> points_{0};
+#endif
+  Limiter* const mmap_limiter_;''')])
+edit('once3','bound a single 3 MiB hint to first use of a point reader',env,s,[
+(begin,begin+'''
+    // Only one point read per mapping can widen its request. This limits
+    // speculative I/O even if different readers use the same table.
+    if (!started_.load(std::memory_order_relaxed) &&
+        !started_.exchange(true, std::memory_order_relaxed)) {
+      n = std::max(n, std::min(length_ / 8, size_t{3} << 20));
+    }'''),
+(note,'    // All subsequent hints retain the exact point interval.'),
+(field,'''  const size_t length_;
+#if defined(__linux__)
+  mutable std::atomic<bool> started_{false};
+#endif
+  Limiter* const mmap_limiter_;''')])

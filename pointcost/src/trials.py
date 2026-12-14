@@ -80,6 +80,14 @@ if __name__=='__main__':
     p.add_argument('--condition',choices=['warm','cold'],default='cold')
     p.add_argument('--dbcache',default='default')
     p.add_argument('--ballast',type=int,default=0)
+    p.add_argument('--workers',type=int,choices=[0,1,2,3,4,8],default=None,
+                   help='Diagnostic control only. Defaults to the upstream worker count.')
     a=p.parse_args()
+    if a.workers is not None:
+        assert a.mode=='replay'
+        original_node=replay.Node
+        def node_with_workers(*args):
+            return original_node(*args, extra=(f'-prevoutfetchthreads={a.workers}',))
+        replay.Node=node_with_workers
     assert len(a.arms)==len(set(a.arms))
     run(a)
