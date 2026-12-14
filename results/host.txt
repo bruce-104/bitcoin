@@ -1,0 +1,36 @@
+Mon Dec 14 15:40:49 UTC 2026
+Linux 6.18.64 x86_64 GNU/Linux
+4096
+Architecture:                            x86_64
+CPU(s):                                  5
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Thread(s) per core:                      1
+Core(s) per socket:                      5
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+NUMA node0 CPU(s):                       0-4
+Filesystem     Type    1K-blocks     Used Available Use% Mounted on
+overlay        overlay  32978704 22996052   8288548  74% /workspace
+/sys/fs/cgroup/memory.max 17179869184
+/sys/fs/cgroup/memory.high max
+/sys/fs/cgroup/memory.swap.max max
+/sys/fs/cgroup/cpu.max 400000 100000
+/sys/block/vda/queue/logical_block_size 512
+/sys/block/vda/queue/physical_block_size 512
+/sys/block/vda/queue/read_ahead_kb 8192
+/sys/block/vda/queue/rotational 1
+/sys/block/vda/queue/scheduler [none] 
+/sys/block/vda/queue/max_sectors_kb 4096
+MemTotal:       18440076 kB
+SwapTotal:             0 kB
+16384
+65800c81b1aa85d1e5f4b0a9d515891d38cc1d15 2026-12-12 16:38:11 +0800 Merge bitcoin/bitcoin#36753: rpc: Report -rpcwhitelist denials as JSON-RPC errors
+bacb245d25dc23e0c28bb5e2b5361c3283b21315
+## research/leveldb-readahead
+Python 3.12.14
+g++ (Debian 14.2.0-19) 14.2.0
+cmake version 3.31.6
+1.13.2.git.kitware.jobserver-pipe-1
+65b5cbedd907457fc8ae0af7a7d91093c1d038ee2350ac84eeda9278e29bcb07  build/bin/bitcoind
+5bf18341c6ddbdb80d9cd4f868966ec7bc8801e81080263ab7b08eecb475d7d2  instruments/bitcoind-meter

@@ -1,0 +1,62 @@
+# Reproduction and continuation
+
+Use a Linux host, an empty working directory and a dedicated, disposable lab datadir. Keep this repository in a child named `lab`. Commands below run in its parent. The Cloud machine uses `/workspace/work` as that parent. Never pass a live node, wallet or unrelated project to these scripts. The benchmark does not need private keys. No system settings, direct peer connections or external submissions are required.
+
+## Resume on this machine
+
+Run `source env.sh`, then `export PYTHONPATH="$PWD/deps/python" HOME="$PWD/home" TMPDIR="$PWD/tmp"`. These paths hold local build tools and test dependencies. Inspect `git -C lab log --oneline`, `git -C bitcoin status -sb`, `ls data/steady/pending` and `df -h .`. The snapshot, block files and closed data directories live in `data/`, outside git. Reuse them when present. Reopening the base itself changes the manifest. Use clones only.
+
+Run `python3 lab/src/audit.py` for the offline consistency check of this project. It needs Python 3.11+ and no mainnet files. It rebuilds `lab/results/runs.csv` from completed trials, checks block order, flags and hash equality, and fails on unfinished state files. It does not validate the unavailable earlier project's archive. Use `python3 lab/src/manifest.py data/steady` with no benchmark active to rehash all starting files. This warms the guest cache. Each trial explicitly conditions it again.
+
+If the instance is lost, the compact project contains the commands, primary input checksums, patches, tests, measured data and source history. The roughly 9.47 GB source snapshot and 11.37 GB of immutable tables are deliberately outside the portable package.
+
+## Fresh build
+
+The tested build used GCC 14.2, Boost 1.83 headers, libevent development files, CMake 3.31.6, Ninja, Python 3.12 and Linux x86-64. Provide the usual upstream build dependencies including pkg-config. Python dependencies were DuckDB 2.0.1 for header assembly and plyvel 1.5.1 for the abort-on-error test. The machine needed under 32 GiB for this initial set. Allow 45 GiB or more for extra builds and deferred checks. Allow at least 16 GiB memory to reproduce the normal-cache cohort. Choose the actual guest block device for counters. The audit of the supplied data explicitly checks this guest's vda and 8192 KiB. For other machines keep results separate and adapt that host check.
+
+```bash
+mkdir -p data tmp home qa
+export HOME="$PWD/home" TMPDIR="$PWD/tmp" RA_DEVICE=vda
+bash lab/src/build.sh
+bash lab/src/host.sh
+curl -fLSs https://raw.githubusercontent.com/bitcoin-core/qa-assets/eb41c85cca75ac77eebf558bcd4ee0a63c68d4b6/unit_test_data/script_assets_test.json -o qa/script_assets_test.json
+sha256sum -c lab/results/tests/qa.txt
+DIR_UNIT_TEST_DATA="$PWD/qa" build/bin/test_bitcoin --report_level=short
+bash lab/src/functional.sh build
+```
+
+The measurement build reuses Ninja's exact object and link flags. Two transformed LevelDB translation units go into a private copy of the static library. The probe is a Linux experiment and requires environment variables supplied by replay.py. Never run it as a personal node. The patch and probe header belong together. No runtime interposer is used. All three arms have the same log flags, loopback transport and validator settings. The meter and random arms use the same binary. Stock comes from an untouched checkout.
+
+## Provision only missing data
+
+```bash
+python3 lab/src/headers.py data
+python3 lab/src/blocks.py data 288
+python3 lab/src/snapshot.py data/utxo.dat
+python3 lab/src/prepare.py data build/bin/bitcoind
+python3 lab/src/manifest.py data
+python3 lab/src/settle.py data build/bin/bitcoind
+python3 lab/src/manifest.py data/steady
+```
+
+* Header 0 through 927359 comes from the NIP-333 raw header archive. AWS Public Blockchain BTC block partitions supply the remainder. Reconstructed 80-byte headers must link from genesis to the exact 965000 and 966143 block hashes. The file's SHA-256 is in `results/headers.log`. Core independently accepts the headers through `submitheader`. Blocks from Blockstream and mempool.space must match the linked headers. Per-height byte digests, block IDs and transaction counts are in the block manifests. Core validates transactions and scripts on replay with assumevalid disabled.
+* The two snapshot mirrors are named in `results/snapshot-sha256.txt`. The downloader rechecks completed ranges on resume. The raw file SHA-256 and the UTXO commitment are distinct. Require a successful stock `loadtxoutset`, which computes the full commitment and compares against `4a8d794337118c0c615b574f817c7306c687584a537184b8d233df42bf477ec2` in chainparams. This is AssumeUTXO, not a genesis-to-tip validation. Background validation of the pre-snapshot chain remains incomplete by design.
+* In the first session, header submission finished before the snapshot download. An idle RPC connection expired. Core shut down cleanly, then loaded the saved header index on the next launch. Preparation now explicitly closes idle connections. The saved starting fixture was reopened on stock Core to drain pending compactions, shut down, and hashed. The fresh-run LevelDB filenames, metadata, obfuscation and compaction boundaries may vary. Use the same new fixture across all arms and compare its logical commitments. Save its new manifest alongside results for any new cohort.
+* Check `data/steady/fixture.json` and the saved raw checksums before comparing. A newly rebuilt fixture must have its own results directory. Do not overwrite the distributed measurements. The default runner refuses to reuse a trial ID.
+
+## Trials
+
+Run only one series at a time. An advisory lock protects the supplied replay and verification routines. Give the system time to finish other I/O. The helper scripts assume the provided layout and no running tests. Repeated experiments need unique tags.
+
+```bash
+bash lab/src/series.sh new1 --first 1
+bash lab/src/series.sh new2 --first 2
+bash lab/src/series.sh newpressure --ballast 8192 --first 2
+bash lab/src/series.sh newwarm --conditions warm --variants stock random
+bash lab/src/series.sh newlong --blocks 288 --dbs 64 --variants stock random
+python3 lab/src/mechanism.py data synthetic-new.jsonl
+```
+
+The optional 8192 MiB allocation is touched anonymous memory in the controller before conditioning. Its cost is excluded. No kernel setting changes. Only use it with ample headroom and no unrelated workload. The allocation approximates external memory contention. Other machines may swap, so measure swap and report it. A hot run reads all original table files before launch. A cold run uses per-file `POSIX_FADV_DONTNEED` on closed, synced tables. Both count pages through `mincore` before launch and again after startup. No statement about host cache temperature follows from guest residency.
+
+`--defer` holds only the private replay clones until their full hashes are checked. A stopped trial with a complete state file and an intact directory in `data/steady/pending` can be checked with `python3 lab/src/batchcheck.py data/steady build/bin/bitcoind lab/results/trials/TRIAL_ID`. It starts a separate stock process per clone, reads the full UTXO set, compares count, tip, amount and hash and disposes of those private clones only on success. It never deletes the base. At most three verifiers run together. Their scan timings include resource contention and cannot establish a sequential regression bound.
