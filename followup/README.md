@@ -52,6 +52,10 @@ The guard took 17.65 s and read 47.33 GB in the first round. Backoff took 9.82 s
 
 For 16,384 real cold prevout queries, point took 4.40 s versus 7.87 s for stock and read 1.49 versus 11.27 GB. Warm RPC comparisons reversed direction between two orders. A synthetic hot-file test isolated the extra CPU per mapped lookup at 263.59 ns for point, 37.45 ns for guard and 18.61 ns for backoff. Each used ten alternating pairs. Avoiding that overhead has value on hot pages, but cold submission and subsequent fault behaviour dominate the observed validation penalty.
 
+## Warm validation
+
+For two 288-block warm pairs, the point patch moved from 3.41% faster to 7.94% slower. Total CPU went from 4.03% lower to 7.90% higher. Kernel CPU increased in both rounds, by 0.69 and 0.64 s. The variation in user CPU was larger. Stock used 142.83 CPU seconds at the median versus 145.35 for point. Guard used 4.05% more CPU than its paired stock run and backoff used 4.36% more. No warm native run read more than 0.23 MB during validation. A consistent warm benefit is unproven.
+
 ## Sequential scans
 
 The three old-build full-hash comparisons were 3.25% to 3.88% slower, with a median 3.41% regression. The two new native comparisons were 2.37% and 0.24% slower. One of the two exceeded the 2% target. A few controls help separate causes.
@@ -61,3 +65,46 @@ The three old-build full-hash comparisons were 3.25% to 3.88% slower, with a med
 * **No hash or index.** Full statistics scans ranged from −1.02% to +0.73% versus stock. All four matched the same coin statistics. A single round does not establish equivalence or prove the hash algorithm responsible.
 
 [All scan comparisons](docs/scans.md) include exact timings, orders and controls. There is insufficient evidence to guarantee a regression below 2%.
+
+## Validation
+
+The follow-up includes 64 completed mainnet workloads. All 27 replay clones restarted with the original unmodified reader. Every submitted block matched its expected hash in order. Every endpoint matched the tip, amount, UTXO count and full hash. All 15 full scans agreed on the starting commitment. Four separate no-hash scans matched the expected statistics. All 18 lookup runs matched the same query and reply digests. Counted controls reported no unexpected advice or probe errors. A final [rehash of all 360 starting files](results/rehash.log) matched the original manifest.
+
+| Endpoint | Restarted clones | UTXOs | hash_serialized_3 |
+|---|---:|---:|---|
+| 965,036 | 9 | 165,732,866 | `e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3` |
+| 965,288 | 18 | 165,542,149 | `38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907` |
+
+Point, guard and backoff each passed 850 Bitcoin Core unit cases, 17 functional variants and the five selected LevelDB suites, including fault injection and recovery. Guard needed a repeat of the LevelDB suites. The two new controllers each passed five deterministic runs of failure handling, boundary and eight-reader concurrency tests. Original full interrupted-write crash testing belongs to the earlier point branch. The 40-cycle crash experiment was not repeated for these new branches. The current functional tests exercise reorganisation, snapshot operations, validation, reindex and IBD-related behaviour on regtest. This is not a performance measurement of complete IBD, snapshot creation or background validation on mainnet. Non-Linux builds and physical hosts remain untested.
+
+**One LevelDB assertion failed in the first guard run.** HiddenValuesAreRemoved observed an old internal version after automatic compaction had emptied level 0 before a manual pass. The unchanged test also failed on the pinned, unmodified master and once on backoff. The guard suite subsequently passed. This establishes that the problem occurs on stock. It cannot tell us whether either patch affects its probability. [The compaction investigation](docs/compaction.md) retains the failure, the stock control, all 576 focused invocations and the exact logs. No assertion or compaction behaviour was relaxed.
+
+## Research decision
+
+| Objective | Assessment |
+|---|---|
+| Halve physical reads | Physical media were inaccessible. Point saved 55.78% of process reads in the ordinary cold 288-block pairs. No actual disk or SSD claim follows. |
+| Improve IBD by 20% | Unestablished. These local mainnet validation replays exclude network download and earlier history. |
+| Add under 5% CPU | Point missed in both cold 288-block pairs. Backoff missed in its matched pair. Guard was variable and saved no meaningful cold bytes. |
+| Add under 5% memory | Peak RSS missed under pressure. Endpoint anonymous RSS was close to stock. |
+| Stay below 2% scan cost | No reliable bound. Earlier builds consistently missed. One of two new native point pairs missed. |
+| Preserve correctness | All mainnet endpoints matched. A separate intermittent compaction-test failure also reproduced on stock. No consensus, data-format or write-path changes. |
+
+Neither new gate should replace the simpler point patch. Do not enable it by default, combine it with the other projects or propose a duplicate upstream change. The useful upstream contribution would be the independent workload evidence for the existing review. General acceptance looks unlikely until the cold CPU and scan costs are bounded on ordinary storage. The KVM guest's 8 MiB read-ahead is unusual. The next test should repeat the same-executable and source-pair experiments on real NVMe, SATA SSD and HDD hosts with their ordinary settings. Compare cold request counts and reclaim as well as bytes. Avoid tuning a gate to the single guest's window.
+
+## Reproduction and records
+
+| Record | Purpose |
+|---|---|
+| [All measurements](results/measurements.md) | Every individual mainnet result, paired absolute and percentage changes, medians, ranges, syscall counters, startup and shutdown |
+| [Raw ledger](results/runs.csv) · [Pairs](results/pairs.csv) · [Repeated](results/repeated.csv) · [Original scans](results/original-scans.csv) | Per-process and guest I/O, faults, memory, hashes and comparison statistics |
+| [Replays](results/replays) · [Scans and queries](results/scans) · [Block traces](results/progress.csv) | Raw counters, compressed daemon logs, per-block timings, mapping checks and controls |
+| [CPU and lookups](docs/cpu.md) · [Scans](docs/scans.md) · [Compaction](docs/compaction.md) | Which hypotheses the data support and where they remain inconclusive |
+| [Methods](docs/method.md) · [Resume or rebuild](docs/reproduce.md) · [Test logs](results/tests) | Source pins, measurement boundaries, validation, limitations and commands |
+| [Native bundle](patches/selective-native.bundle) · [Patches](patches) · [Existing upstream patch](../patches/core-pr70.mbox) · [Harness](src) | Exact local branches relative to the pinned parent, alternative diffs and experiment sources |
+
+For the network-free audit, run the following from the parent of lab/.
+
+```bash
+bash lab/followup/src/verify.sh
+```

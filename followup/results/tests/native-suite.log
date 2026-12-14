@@ -1,0 +1,104 @@
+Switched to branch 'research/leveldb-resident'
+ninja: Entering directory `build'
+[1/8] Generating bitcoin-build-info.h
+[2/8] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[3/8] Linking CXX static library lib/libbitcoin_clientversion.a
+[4/8] Linking CXX executable bin/bitcoin-cli
+[5/8] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[6/8] Linking CXX static library src/libleveldb.a
+[7/8] Linking CXX executable bin/bitcoind
+[8/8] Linking CXX executable bin/test_bitcoin
+qa/script_assets_test.json: OK
+Running 850 test cases...
+Running 850 test cases...
+
+Test module "Bitcoin Core Test Suite" has passed with:
+  850 test cases out of 850 passed
+  27373046 assertions out of 27373046 passed
+
+Remaining jobs: [rpc_blockchain.py --v2transport]
+
+TEST                            | STATUS    | DURATION
+
+feature_assumeutxo.py           | ✓ Passed  | 14 s
+feature_reindex.py              | ✓ Passed  | 4 s
+feature_utxo_abort_on_error.py  | ✓ Passed  | 1 s
+feature_utxo_set_hash.py        | ✓ Passed  | 0 s
+rpc_blockchain.py --v1transport | ✓ Passed  | 8 s
+rpc_blockchain.py --v2transport | ✓ Passed  | 10 s
+rpc_dumptxoutset.py             | ✓ Passed  | 0 s
+rpc_invalidateblock.py          | ✓ Passed  | 0 s
+rpc_scantxoutset.py             | ✓ Passed  | 3 s
+
+ALL                             | ✓ Passed  | 40 s (accumulated) 
+Runtime: 25 s
+
+    Start  2: fault_injection_test
+1/5 Test  #2: fault_injection_test .............   Passed    0.39 sec
+    Start 11: db_test
+2/5 Test #11: db_test ..........................   Passed   53.22 sec
+    Start 15: recovery_test
+3/5 Test #15: recovery_test ....................   Passed    0.03 sec
+    Start 22: table_test
+4/5 Test #22: table_test .......................   Passed    0.56 sec
+    Start 30: env_posix_test
+5/5 Test #30: env_posix_test ...................   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  54.25 sec
+ALL                               | ✓ Passed  | 19 s (accumulated) 
+Runtime: 8 s
+
+Switched to branch 'research/leveldb-point'
+ninja: Entering directory `build'
+[1/8] Generating bitcoin-build-info.h
+[2/8] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[3/8] Linking CXX static library lib/libbitcoin_clientversion.a
+[4/8] Linking CXX executable bin/bitcoin-cli
+[5/8] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[6/8] Linking CXX static library src/libleveldb.a
+[7/8] Linking CXX executable bin/bitcoind
+[8/8] Linking CXX executable bin/test_bitcoin
+qa/script_assets_test.json: OK
+Running 850 test cases...
+Running 850 test cases...
+
+Test module "Bitcoin Core Test Suite" has passed with:
+  850 test cases out of 850 passed
+  27106656 assertions out of 27106656 passed
+
+Remaining jobs: [rpc_blockchain.py --v2transport]
+
+TEST                            | STATUS    | DURATION
+
+feature_assumeutxo.py           | ✓ Passed  | 13 s
+feature_reindex.py              | ✓ Passed  | 3 s
+feature_utxo_abort_on_error.py  | ✓ Passed  | 1 s
+feature_utxo_set_hash.py        | ✓ Passed  | 0 s
+rpc_blockchain.py --v1transport | ✓ Passed  | 7 s
+rpc_blockchain.py --v2transport | ✓ Passed  | 11 s
+rpc_dumptxoutset.py             | ✓ Passed  | 0 s
+rpc_invalidateblock.py          | ✓ Passed  | 0 s
+rpc_scantxoutset.py             | ✓ Passed  | 3 s
+
+ALL                             | ✓ Passed  | 38 s (accumulated) 
+Runtime: 24 s
+
+    Start  2: fault_injection_test
+1/5 Test  #2: fault_injection_test .............   Passed    0.39 sec
+    Start 11: db_test
+2/5 Test #11: db_test ..........................   Passed   53.48 sec
+    Start 15: recovery_test
+3/5 Test #15: recovery_test ....................   Passed    0.03 sec
+    Start 22: table_test
+4/5 Test #22: table_test .......................   Passed    0.50 sec
+    Start 30: env_posix_test
+5/5 Test #30: env_posix_test ...................   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  54.45 sec
+ALL                               | ✓ Passed  | 20 s (accumulated) 
+Runtime: 9 s
+

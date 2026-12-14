@@ -1,0 +1,28 @@
+Temporary test directory at /workspace/work/tmp/test_runner_₿_🏃_20261214_190812
+1/9 - feature_reindex.py passed, Duration: 4 s
+2/9 - rpc_dumptxoutset.py passed, Duration: 0 s
+3/9 - feature_utxo_set_hash.py passed, Duration: 0 s
+4/9 - feature_utxo_abort_on_error.py passed, Duration: 1 s
+5/9 - feature_assumeutxo.py passed, Duration: 14 s
+6/9 - rpc_blockchain.py --v1transport passed, Duration: 8 s
+7/9 - rpc_scantxoutset.py passed, Duration: 3 s
+8/9 - rpc_invalidateblock.py passed, Duration: 0 s
+9/9 - rpc_blockchain.py --v2transport passed, Duration: 10 s
+Remaining jobs: [rpc_blockchain.py --v2transport, rpc_invalidateblock.py]
+Remaining jobs: [rpc_blockchain.py --v2transport]
+
+TEST                            | STATUS    | DURATION
+
+feature_assumeutxo.py           | ✓ Passed  | 14 s
+feature_reindex.py              | ✓ Passed  | 4 s
+feature_utxo_abort_on_error.py  | ✓ Passed  | 1 s
+feature_utxo_set_hash.py        | ✓ Passed  | 0 s
+rpc_blockchain.py --v1transport | ✓ Passed  | 8 s
+rpc_blockchain.py --v2transport | ✓ Passed  | 10 s
+rpc_dumptxoutset.py             | ✓ Passed  | 0 s
+rpc_invalidateblock.py          | ✓ Passed  | 0 s
+rpc_scantxoutset.py             | ✓ Passed  | 3 s
+
+ALL                             | ✓ Passed  | 40 s (accumulated) 
+Runtime: 25 s
+
