@@ -40,7 +40,7 @@ python3 lab/src/manifest.py data/steady
 ```
 
 * Header 0 through 927359 comes from the NIP-333 raw header archive. AWS Public Blockchain BTC block partitions supply the remainder. Reconstructed 80-byte headers must link from genesis to the exact 965000 and 966143 block hashes. The file's SHA-256 is in `results/headers.log`. Core independently accepts the headers through `submitheader`. Blocks from Blockstream and mempool.space must match the linked headers. Per-height byte digests, block IDs and transaction counts are in the block manifests. Core validates transactions and scripts on replay with assumevalid disabled.
-* The two snapshot mirrors are named in `results/snapshot-sha256.txt`. The downloader rechecks completed ranges on resume. The raw file SHA-256 and the UTXO commitment are distinct. Require a successful stock `loadtxoutset`, which computes the full commitment and compares against `4a8d794337118c0c615b574f817c7306c687584a537184b8d233df42bf477ec2` in chainparams. This is AssumeUTXO, not a genesis-to-tip validation. Background validation of the pre-snapshot chain remains incomplete by design.
+* The two snapshot mirrors are named in `results/snapshot-sha256.txt`. The downloader rechecks completed ranges on resume. The raw file SHA-256 and the UTXO commitment are distinct. Require a successful stock `loadtxoutset`, which computes the full commitment and compares against `4a8d794337118c0c615b574f817c7306c687584a537184b8d233df42bf477ec2` in chainparams. The trust model is AssumeUTXO. Background validation of the pre-snapshot chain remains incomplete by design.
 * In the first session, header submission finished before the snapshot download. An idle RPC connection expired. Core shut down cleanly, then loaded the saved header index on the next launch. Preparation now explicitly closes idle connections. The saved starting fixture was reopened on stock Core to drain pending compactions, shut down, and hashed. The fresh-run LevelDB filenames, metadata, obfuscation and compaction boundaries may vary. Use the same new fixture across all arms and compare its logical commitments. Save its new manifest alongside results for any new cohort.
 * Check `data/steady/fixture.json` and the saved raw checksums before comparing. A newly rebuilt fixture must have its own results directory. Do not overwrite the distributed measurements. The default runner refuses to reuse a trial ID.
 
@@ -59,4 +59,35 @@ python3 lab/src/mechanism.py data synthetic-new.jsonl
 
 The optional 8192 MiB allocation is touched anonymous memory in the controller before conditioning. Its cost is excluded. No kernel setting changes. Only use it with ample headroom and no unrelated workload. The allocation approximates external memory contention. Other machines may swap, so measure swap and report it. A hot run reads all original table files before launch. A cold run uses per-file `POSIX_FADV_DONTNEED` on closed, synced tables. Both count pages through `mincore` before launch and again after startup. No statement about host cache temperature follows from guest residency.
 
-`--defer` holds only the private replay clones until their full hashes are checked. A stopped trial with a complete state file and an intact directory in `data/steady/pending` can be checked with `python3 lab/src/batchcheck.py data/steady build/bin/bitcoind lab/results/trials/TRIAL_ID`. It starts a separate stock process per clone, reads the full UTXO set, compares count, tip, amount and hash and disposes of those private clones only on success. It never deletes the base. At most three verifiers run together. Their scan timings include resource contention and cannot establish a sequential regression bound.
+`--defer` holds only the private replay clones until their full hashes are checked. A stopped trial with a complete state file and an intact directory in `data/steady/pending` can be checked with `python3 lab/src/batchcheck.py data/steady stock/bin/bitcoind lab/results/trials/TRIAL_ID`. Before the native build, replace stock/bin with build/bin. It starts a separate stock process per clone, reads the full UTXO set, compares count, tip, amount and hash and disposes of those private clones only on success. It never deletes the base. At most three verifiers run together. Their scan timings include resource contention and cannot establish a sequential regression bound.
+
+## Native builds and workloads
+
+Avoid Python optimisation flags. These scripts use assertions to reject invalid results. Use a separate checkout for the lab and keep earlier results read-only or archived before a fresh build. The public upstream patch has its original author and commit message. Its subtree commit, the Bitcoin commit built from it, and the stock commit have separate IDs. The application script checks exact tree identities both before and after application.
+
+Run once on the fresh topic branch after the stock and meter builds. The script takes a copy of the pristine binaries into stock/bin **before** performing an incremental rebuild. From this point on, build/bin refers to the candidate. The series runner explicitly prefers the archived stock binaries, including for all restart hashes. Avoid rerunning this step on the already patched checkout.
+
+```bash
+bash lab/src/native-pr70.sh
+sha256sum stock/bin/bitcoind prefetch/bin/bitcoind prefetch/bin/test_bitcoin > lab/results/native.sha256
+bash lab/src/native-tests.sh prefetch
+bash lab/src/series.sh compare1 --variants stock random prefetch --native prefetch/bin/bitcoind
+bash lab/src/series.sh pressure1 --first 2 --ballast 8192 --variants stock random prefetch --native prefetch/bin/bitcoind
+bash lab/src/series.sh extended1 --blocks 288 --variants stock random prefetch --native prefetch/bin/bitcoind
+bash lab/src/sustained.sh anothergrid 2 288 prefetch
+```
+
+The grid covers six cache settings with a cold and a warm launch. Each pair has its own tag. It skips a complete pair on resume and stops at a partial pair. Use a new prefix and alternate the second argument between 1 and 2 to reverse the order. Only run the grid when all other tests have finished. The full restart hashes cost at least a minute per group on the initial VM. Do not conflate that time with replay.
+
+The read-only script derives real prevouts from subsequent blocks using the upstream functional test parser. It excludes outputs created after the snapshot and chooses a reproducible sample without replacement. It submits 128 batches of 128 gettxout queries with mempool lookup disabled. It verifies the lookup tip, the presence of every coin and equality of the resulting JSON digests. The elapsed time includes the loopback calls, encoding and parsing. The reported microseconds per operation are an amortised cost. Use a fresh clone for each full gettxoutsetinfo scan and compare the recomputed hash with Core's checkpoint.
+
+```bash
+python3 lab/src/readonly.py --tag read1 --mode lookup --variants stock random prefetch
+python3 lab/src/readonly.py --tag read1 --mode lookup --condition warm --variants prefetch random stock
+python3 lab/src/readonly.py --tag check1 --mode scan --variants stock prefetch
+python3 lab/src/readonly.py --tag check2 --mode scan --variants prefetch stock
+python3 lab/src/audit.py
+python3 lab/src/summarize.py
+```
+
+For a new independent recreation, initialise a fresh results directory with the new fixture, per-block manifests, activation log and actual binary digests. The saved audit ties each row to the exact starting manifest, the binary list and this VM's queue. Keep the earlier results directory separate. Use the fixed runs.csv for analysis and comparisons.md for differences. A failed hash or a missing verification is a hard stop for using the associated result. A new test on another host needs a separate host record and audit expectations.
