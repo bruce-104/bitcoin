@@ -95,6 +95,68 @@ Every row represents a checked, restarted database. Each cohort lists medians an
 | Compactions through stop | 1.000 | 1.000 | 0.000 | +0.00% | +0.00% |
 | Full-lifetime guest GB read | 11.661 | 5.028 | 6.633 | +56.88% | +56.88% |
 
+## grid256warm · 288 blocks · dbcache 256 · warm · 0 MiB ballast
+
+| Run | Replay s | Process GB | Guest GB | CPU s | Peak MiB | Major faults | DB Gets | Table MB | Read amplification |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| grid256warm-288-256-warm-02-prefetch | 62.367 | 0.0000 | 0.0002 | 151.23 | 11473.4 | 1 | — | — | — |
+| grid256warm-288-256-warm-02-stock | 57.008 | 0.0000 | 0.0000 | 137.38 | 11452.9 | 7 | — | — | — |
+
+| Metric | stock | prefetch | Saved | Savings | Paired savings |
+|---|---:|---:|---:|---:|---:|
+| Wall s | 57.008 | 62.367 | -5.358 | -9.40% | -9.40% |
+| Connect s | 42.630 | 45.894 | -3.264 | -7.66% | -7.66% |
+| Process read GB | 0.000 | 0.000 | 0.000 | +0.00% | +0.00% |
+| Guest read GB | 0.000 | 0.000 | -0.000 | -455.56% | -455.56% |
+| Guest read requests | 9.000 | 40.000 | -31.000 | -344.44% | -344.44% |
+| Process write MB | 538.2 | 538.2 | 0.000 | +0.00% | +0.00% |
+| Guest write MB | 463.1 | 463.8 | -0.729 | -0.16% | -0.16% |
+| CPU s | 137.4 | 151.2 | -13.850 | -10.08% | -10.08% |
+| System CPU s | 3.870 | 5.570 | -1.700 | -43.93% | -43.93% |
+| Peak RSS MiB | 11,452.9 | 11,473.4 | -20.500 | -0.18% | -0.18% |
+| End anon MiB | 761.1 | 781.7 | -20.594 | -2.71% | -2.71% |
+| Major faults | 7.000 | 1.000 | 6.000 | +85.71% | +85.71% |
+| Minor faults | 426,470.0 | 436,509.0 | -10,039.0 | -2.35% | -2.35% |
+| File refaults, cgroup | 15.000 | 52.000 | -37.000 | -246.67% | -246.67% |
+| End resident % | 99.999 | 99.999 | 0.000 | +0.00% | +0.00% |
+| Startup s | 6.033 | 5.915 | 0.117 | +1.94% | +1.94% |
+| Stop s | 3.133 | 3.488 | -0.355 | -11.33% | -11.33% |
+| DB growth MB | 91.299 | 91.299 | 0.000 | +0.00% | +0.00% |
+| Compactions completed | 0.000 | 0.000 | 0.000 | — | — |
+| Compactions through stop | 1.000 | 1.000 | 0.000 | +0.00% | +0.00% |
+| Full-lifetime guest GB read | 0.000 | 0.008 | -0.008 | -13978.57% | -13978.57% |
+
+## grid512cold · 288 blocks · dbcache 512 · cold · 0 MiB ballast
+
+| Run | Replay s | Process GB | Guest GB | CPU s | Peak MiB | Major faults | DB Gets | Table MB | Read amplification |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| grid512cold-288-512-cold-01-stock | 68.892 | 11.4671 | 11.4671 | 168.18 | 11457.8 | 2,408 | — | — | — |
+| grid512cold-288-512-cold-01-prefetch | 72.948 | 5.0240 | 5.0240 | 188.98 | 5651.1 | 343 | — | — | — |
+
+| Metric | stock | prefetch | Saved | Savings | Paired savings |
+|---|---:|---:|---:|---:|---:|
+| Wall s | 68.892 | 72.948 | -4.055 | -5.89% | -5.89% |
+| Connect s | 52.216 | 55.349 | -3.132 | -6.00% | -6.00% |
+| Process read GB | 11.467 | 5.024 | 6.443 | +56.19% | +56.19% |
+| Guest read GB | 11.467 | 5.024 | 6.443 | +56.19% | +56.19% |
+| Guest read requests | 8,683.0 | 489,547.0 | -480,864.0 | -5537.99% | -5537.99% |
+| Process write MB | 538.2 | 538.2 | -0.016 | -0.00% | -0.00% |
+| Guest write MB | 463.7 | 464.1 | -0.328 | -0.07% | -0.07% |
+| CPU s | 168.2 | 189.0 | -20.800 | -12.37% | -12.37% |
+| System CPU s | 5.650 | 17.520 | -11.870 | -210.09% | -210.09% |
+| Peak RSS MiB | 11,457.8 | 5,651.1 | 5,806.7 | +50.68% | +50.68% |
+| End anon MiB | 779.0 | 752.6 | 26.398 | +3.39% | +3.39% |
+| Major faults | 2,408.0 | 343.0 | 2,065.0 | +85.76% | +85.76% |
+| Minor faults | 433,303.0 | 820,166.0 | -386,863.0 | -89.28% | -89.28% |
+| File refaults, cgroup | 25,869.0 | 5.000 | 25,864.0 | +99.98% | +99.98% |
+| End resident % | 97.254 | 44.208 | 53.046 | +54.54% | +54.54% |
+| Startup s | 8.722 | 7.865 | 0.858 | +9.83% | +9.83% |
+| Stop s | 3.744 | 3.176 | 0.569 | +15.18% | +15.18% |
+| DB growth MB | 91.299 | 91.299 | 0.000 | +0.00% | +0.00% |
+| Compactions completed | 0.000 | 0.000 | 0.000 | — | — |
+| Compactions through stop | 1.000 | 1.000 | 0.000 | +0.00% | +0.00% |
+| Full-lifetime guest GB read | 11.480 | 5.032 | 6.448 | +56.17% | +56.17% |
+
 ## grid512warm · 288 blocks · dbcache 512 · warm · 0 MiB ballast
 
 | Run | Replay s | Process GB | Guest GB | CPU s | Peak MiB | Major faults | DB Gets | Table MB | Read amplification |

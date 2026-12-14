@@ -8,6 +8,8 @@ Each row compares two independent 288-block replays from the same closed fixture
 | 64 | cold | stock → random | 63.68 | 77.75 | -14.07 | -22.1% | 11.361 → 4.404 | +61.2% | -27.2% | +55.6% |
 | 64 | warm | prefetch → stock | 56.41 | 54.45 | +1.96 | +3.5% | 0.001 → 0.000 | low I/O | +0.3% | +0.3% |
 | 256 | cold | prefetch → stock | 58.80 | 61.87 | -3.07 | -5.2% | 11.649 → 5.024 | +56.9% | -11.7% | +49.8% |
+| 256 | warm | prefetch → stock | 57.01 | 62.37 | -5.36 | -9.4% | 0.000 → 0.000 | low I/O | -10.1% | -0.2% |
+| 512 | cold | stock → prefetch | 68.89 | 72.95 | -4.06 | -5.9% | 11.467 → 5.024 | +56.2% | -12.4% | +50.7% |
 | 512 | warm | stock → prefetch | 58.40 | 60.30 | -1.90 | -3.2% | 0.000 → 0.000 | low I/O | -7.2% | +0.0% |
 | 1024 | cold | prefetch → stock | 61.10 | 61.28 | -0.18 | -0.3% | 11.361 → 5.024 | +55.8% | -7.1% | +50.5% |
 | default | cold | stock → prefetch | 55.67 | 64.69 | -9.02 | -16.2% | 11.361 → 5.027 | +55.8% | -21.5% | +50.7% |
@@ -21,6 +23,8 @@ Each row compares two independent 288-block replays from the same closed fixture
 | sustained | 64 | cold | random | 11.60 → 13.18 | 52.08 → 64.57 | 3 → 3 | 4 → 4 |
 | grid64warm | 64 | warm | prefetch | 6.44 → 6.23 | 49.97 → 48.22 | 3 → 3 | 4 → 4 |
 | grid256cold | 256 | cold | prefetch | 9.90 → 8.99 | 48.90 → 52.88 | 0 → 0 | 0 → 0 |
+| grid256warm | 256 | warm | prefetch | 6.88 → 7.38 | 50.13 → 54.99 | 0 → 0 | 0 → 0 |
+| grid512cold | 512 | cold | prefetch | 12.15 → 9.95 | 56.74 → 63.00 | 0 → 0 | 0 → 0 |
 | grid512warm | 512 | warm | prefetch | 7.31 → 9.40 | 51.08 → 50.90 | 0 → 0 | 0 → 0 |
 | grid1024cold | 1024 | cold | prefetch | 10.56 → 8.75 | 50.54 → 52.53 | 0 → 0 | 0 → 0 |
 | griddefaultcold | default | cold | prefetch | 9.79 → 9.50 | 45.88 → 55.19 | 0 → 0 | 0 → 0 |
