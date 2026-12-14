@@ -12,6 +12,11 @@ for r in data:
     if r['id'] in instant:
         t=instant[r['id']]
         r['scan']={k:t.get(k,'') for k in keys+['missing_spans','short_spans','combined_wall_s','combined_cpu_s','combined_read_bytes','combined_device_reads']}
-s=(root/'src/explorer.html').read_text()
+with (root/'results/checkpoints.csv').open() as f:
+    keys='arm blocks wall_s cpu_s system_s read_bytes device_reads'.split()
+    grid=[{k:r[k] for k in keys} for r in csv.DictReader(f)]
+assert len(grid)==80 and '</' not in json.dumps(grid)
+chart=(root/'src/crossover.js').read_text().replace('@@STAGES@@',json.dumps(grid,sort_keys=True,separators=(',',':')))
+s=(root/'src/explorer.html').read_text().replace('@@CHART@@',chart)
 assert '</' not in json.dumps(data) and s.count('@@ROWS@@')==1
 (root/'report.html').write_text(s.replace('@@ROWS@@',json.dumps(data,sort_keys=True,separators=(',',':'))))

@@ -7,7 +7,7 @@ const root = path.join(__dirname,'..');
 const html = fs.readFileSync(path.join(root,'report.html'),'utf8');
 const script=html.split('<script>')[1].split('</script>')[0];
 const elements={};
-for (const id of ['group','metric','base','headline','summary','detail','runs']) {
+for (const id of ['group','metric','base','headline','summary','detail','runs','evolution','curve','exact']) {
   elements[id]={replaceChildren(...o){this.entries=o;this.value=o[0].value}};
 }
 const context={document:{getElementById:id=>elements[id]},Option:function(t,v){this.text=t;this.value=v;}};
@@ -37,3 +37,12 @@ for (const group of elements.group.entries) {
 }
 assert.equal(hit.size,vm.runInNewContext('rows.length',context));
 console.log('PASS',n,'selector combinations,',hit.size,'linked records');
+for(const measure of elements.evolution.entries){
+ elements.evolution.value=measure.value;
+ elements.evolution.onchange();
+ const curve=elements.curve.innerHTML;
+ assert(!/NaN|undefined|Infinity/.test(curve+elements.exact.innerHTML));
+ assert.equal(curve.split('<circle').length,41);
+ assert.equal(elements.exact.innerHTML.split('<tr>').length,21);
+}
+console.log('PASS',elements.evolution.entries.length,'checkpoint charts');

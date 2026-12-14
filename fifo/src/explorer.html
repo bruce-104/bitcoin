@@ -39,6 +39,16 @@ td:first-child,th:first-child{text-align:left}a{color:#126e68;text-underline-off
 <section aria-live="polite"><h2 id="headline"></h2><p id="detail"></p>
 <div id="summary"></div>
 <p class="notes">Bars show group medians from zero. The white mark spans the minimum and maximum for repeated runs. Percentages compare medians against the selected baseline. A single observation gives no estimate of variability. The scan after validation has additional measures for the sum of both timed intervals.</p></section>
+<section>
+<h2>When does a wider hint save requests?</h2>
+<p>These four 288-block runs used 8 GiB of external pressure. This chart holds scheduling fixed and compares the two delayed builds with Ordered 12. Positive values mean more work. Each marker is a cumulative observation. Lines connect samples.</p>
+<label style="max-width:340px">Measure under pressure<select id="evolution"></select></label>
+<p><strong style="color:#176a96">○ Ordered 12 + delay</strong> &nbsp; · &nbsp; <strong style="color:#ae450b">● After compiler warning fix</strong></p>
+<div class="scroll" id="curve"></div>
+<details><summary style="cursor:pointer">Show all measurements and differences</summary>
+<div class="scroll"><table><thead><tr><th>Blocks</th><th>Ordered 12</th><th>Change with delay</th><th>Change after fix</th></tr></thead><tbody id="exact"></tbody></table></div></details>
+<p class="notes">One replay per binary. Elapsed times include the preceding checkpoint samples. <a href="results/checkpoints.csv">Download all four runs</a></p>
+</section>
 <section><h2>Individual runs</h2>
 <p class="notes">Rows appear in execution order. GB uses decimal units. Peak RSS includes mapped file pages. The prevout thread sampler runs outside the RPC timer.</p>
 <div class="scroll"><table><thead><tr><th>Run · raw JSON</th><th>Wall s</th><th>CPU s</th><th>Kernel s</th><th>Read GB</th><th>Guest reads</th><th>RSS MiB</th><th>Worker CPU s</th><th>Worker switches¹</th></tr></thead><tbody id="runs"></tbody></table></div>
@@ -47,7 +57,7 @@ td:first-child,th:first-child{text-align:left}a{color:#126e68;text-underline-off
 </main>
 <script>
 const rows=@@ROWS@@;
-const labels={latest:'Master',point:'Precise',pipeline12defer:'Nested + delay',fifoserial:'Grouped serial',fifo12:'Ordered 12',fifo48:'Ordered 48',fifo12defer:'Ordered 12 + delay',fifo12tidy:'Ordered + fix'};
+const labels={latest:'Master',point:'Precise',pipeline12defer:'Nested + delay',fifoserial:'Grouped serial',fifo12:'Ordered 12',fifo48:'Ordered 48',fifo12defer:'Ordered 12 + delay',fifo12tidy:'Delay + cleanup'};
 const metrics={cpu_s:['Total CPU · s',1,2],system_s:['Kernel CPU · s',1,2],wall_s:['Elapsed · s',1,2],read_bytes:['Process reads · GB',1e9,3],device_reads:['Guest read requests',1,0],device_read_bytes:['Guest reads · GB',1e9,3],guest_mean_read_B:['Mean guest read · KiB',1024,2],write_bytes:['Process writes · MB',1e6,2],pre:['Table pages resident at start · %',0.01,2],post:['Table pages resident at end · %',0.01,2],peak_MiB:['Peak RSS · MiB',1,0],anon_end_MiB:['Final anonymous RSS · MiB',1,0],major:['Major faults',1,0],minor:['Minor faults',1,0],cg_workingset_refault_file:['Cgroup file refaults',1,0]};
 const workerMetrics={prevout_cpu_s:['Prevout CPU · s',1,2],role_prevout_voluntary:['Worker switches · voluntary',1,0],first36_s:['First 36 blocks · s',1,3]};
 const afterMetrics={missing_spans:['Uncached spans before scan',1,0],short_spans:['Spans of 1–4 pages',1,0],combined_wall_s:['Validation + scan · s',1,2],combined_cpu_s:['Validation + scan CPU · s',1,2],combined_read_bytes:['Validation + scan reads · GB',1e9,3],combined_device_reads:['Validation + scan requests',1,0]};
@@ -101,4 +111,5 @@ function draw(){
 options('group',Object.entries(groups).filter(([_,g])=>rows.some(g[1])).map(([k,g])=>[k,g[0]]),'depth');
 options('metric',Object.entries(metrics).map(([k,m])=>[k,m[0]]),'cpu_s');
 $('group').onchange=regroup;$('metric').onchange=draw;$('base').onchange=draw;regroup()
+@@CHART@@
 </script></html>
