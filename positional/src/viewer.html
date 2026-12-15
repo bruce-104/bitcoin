@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitcoin Core · Point reads and scan costs</title>
+<style>
+:root{color-scheme:light;--ink:#102e31;--muted:#446263;--line:#d2e1db;--sea:#006555;--gold:#f6be62}
+*{box-sizing:border-box}body{margin:0;background:#f6f8f4;color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1130px,94%);margin:auto}header{background:#0f3336;color:white;padding:34px 0 30px}
+h1{font:500 clamp(28px,5vw,45px)/1.11 Georgia,serif;letter-spacing:-.8px;margin:12px 0}
+.eyebrow{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold)}
+header p{margin:7px 0 0;color:#cce1dc;max-width:80ch}.controls{display:grid;grid-template-columns:1.6fr 1fr .72fr;gap:18px;margin:25px 0 12px}
+label{color:var(--muted);font-size:13px;font-weight:600;min-width:0}
+select{display:block;width:100%;color:var(--ink);font:500 15px system-ui;border:1px solid #91aea8;padding:10px;border-radius:5px;background:white;margin-top:6px}
+select:focus-visible{outline:3px solid #ca7417}section{margin:18px 0;background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+h2{margin:0;font-size:20px;letter-spacing:-.2px;padding:16px 20px 10px}
+p{margin:8px 0}.note,footer{color:var(--muted);font-size:14px}.note{padding:6px 20px 15px}#context{min-height:3em;color:var(--muted)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+td,th{border-bottom:1px solid var(--line);padding:10px 20px}thead th{font-weight:550;color:var(--muted);font-size:13px;background:#f1f6f3}
+tbody tr:last-child>*{border-bottom:0}tr>:first-child{text-align:left}tr.ref{background:#edf5f2}tr.selected{background:#fff3d9}
+tr:hover{background:#f5f9ed}.graph{width:34%;min-width:200px}.track{position:relative;height:26px;background:#e9f0ec;border-radius:4px;overflow:hidden}
+.bar{position:absolute;inset:5px auto 5px 0;border-radius:3px}
+.point{position:absolute;width:3px;top:1px;bottom:1px;transform:translateX(-50%);border-radius:6px;background:#102e31;box-shadow:0 0 0 1px #fff8}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}footer{margin:14px 0 40px}
+@media(max-width:740px){.controls{grid-template-columns:1fr 1fr;gap:9px}.controls label:first-child{grid-column:span 2}th,td{padding:9px 11px}.graph{min-width:135px}h2,.note{padding-left:11px}header{padding:20px 0}}
+</style></head>
+<body><header><div><div class="eyebrow">Bitcoin Core &nbsp; / &nbsp; LevelDB research &nbsp; / &nbsp; f1a8c07a</div>
+<h1>What do exact point reads cost?</h1>
+<p>Compare selective mapped hints with positional reads, with and without LevelDB caching. Each run uses a private clone of a verified mainnet database.</p>
+</div></header><main>
+<div class="controls"><label>Workload<select id="workload"></select></label><label>Measurement<select id="metric"></select></label><label>Compare with<select id="baseline"></select></label></div>
+<p id="context"></p>
+<section aria-live="polite"><h2 id="title"></h2><div class="scroll"><table><thead><tr><th>Build</th><th class="graph">Zero to largest run</th><th>Median</th><th>Difference</th><th>Change</th><th>Range</th></tr></thead><tbody id="bars"></tbody></table></div>
+<div class="note" id="note"></div></section>
+<section><h2>Median by build</h2><div class="scroll"><table><thead><tr id="columns"></tr></thead><tbody id="matrix"></tbody></table></div></section>
+<section><h2>Individual runs</h2><div class="scroll"><table><thead><tr><th>Run</th><th>Build</th><th>Value</th><th>Same-order reference</th><th>Difference</th><th>Change</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>Master uses stock LevelDB. Precise hints a single data block. Copy reads that block with pread into temporary memory. Keep also permits the ordinary block cache to retain it. All four use mappings for scans when available. The virtual device counts all guest activity. These observations cannot establish physical media traffic or full IBD performance. GB and MB are decimal. Peak RSS is the node high-water mark through the phase. Two runs per build cannot establish small effects.</footer>
+</main>
+<script>
+const data=__RUNS__;
+const names={pmaster:'Master',ppoint:'Precise',rcopy:'Copy',rkeep:'Keep'};
+const colors={pmaster:'#59747a',ppoint:'#1966a1',rcopy:'#a15c18',rkeep:'#057358'};
+let arms=[];
+const $=id=>document.getElementById(id);
+const pick=$('workload'),metric=$('metric'),base=$('baseline');
+const labels={validation:'288 blocks · cold validation',live:'After 288 blocks · full UTXO hash',both:'288 blocks · all measured phases',pressure:'36 blocks · memory pressure',warm:'144 blocks · warm start',lookup:'First pass · 16,384 point RPCs',repeat:'Second pass · same RPCs',scan:'Fresh node · full UTXO hash'};
+const notes={
+validation:'Default database cache. Each node validates 1,216,665 transactions in blocks 965,001–965,288. The scan runs after this interval. File descriptors are counted at the end of validation.',
+live:'The same daemon hashes the full UTXO set after validating blocks 965,001–965,288. The cache gaps were recorded immediately before the RPC.',
+both:'The total adds startup, validation, scan and shutdown on each of the same eight nodes. It excludes harness gaps and independent verification. Guest counters include shutdown.',
+pressure:'Blocks 965,001–965,036 with a 64 MiB database cache and 8 GiB of temporary anonymous memory held outside Bitcoin Core.',
+warm:'The later checkpoint at height 965,144 starts with warm table files. Each node validates 637,198 transactions through 965,288.',
+lookup:'Each fresh node answers the same 128 batches of 128 gettxout requests. The mean per query includes RPC overhead. Batch p95 describes a group of 128 queries.',
+repeat:'Each node repeats the same outpoints in the same order. All cache layers may respond, including the Bitcoin Core coin cache.',
+scan:'Each node starts with cold source tables at 965,000 and a 64 MiB database cache. The hash covers 165,734,792 UTXOs. The RPC clock starts after launch.'};
+const native=[['wall_s','Wall time · s'],['cpu_s','CPU · s'],['system_s','Kernel CPU · s'],['user_s','User CPU · s'],['read_bytes','Process reads · GB',1e9],['device_reads','Guest requests'],['device_read_bytes','Guest reads · GB',1e9],['write_bytes','Process writes · MB',1e6],['major','Major faults'],['minor','Minor faults'],['peak_MiB','Peak RSS · MiB'],['cg_workingset_refault_file','File refaults']];
+const opening=[['startup_s','Startup · s'],['pre_read_bytes','Before timing · GB',1e9],['stop_s','Shutdown · s']];
+const resource=[['after_fd','Open descriptors'],['snapshot_fd','Snapshot descriptors'],['anon_MiB','Anonymous RSS · MiB'],['file_MiB','File RSS · MiB'],['syscr','Read system calls'],['rchar','Bytes returned · GB',1e9]];
+const specs={
+live:[...native.map(([key,label,unit])=>['scan_'+key,label,unit]),['scan_fd','Open descriptors'],['missing_spans','Gaps in table pages'],['missing_B','Missing pages · GB',1e9]],
+validation:[...native,...resource,['prevout_cpu_s','Prevout CPU · s'],['through_validation_bytes','Since launch · GB',1e9],['through_validation_device_reads','Guest requests since launch']],
+both:[['measured_phases_s','Measured total · s'],['through_last_read_bytes','Since launch · GB',1e9],['through_stop_device_reads','Guest requests to stop'],['through_stop_device_read_bytes','Guest GB to stop',1e9],['startup_s','Startup · s'],['wall_s','Validation · s'],['scan_wall_s','Full-set hash · s'],['stop_s','Shutdown · s'],['combined_wall_s','Validation + scan · s'],['combined_cpu_s','Combined CPU · s'],['combined_read_bytes','Combined reads · GB',1e9],['combined_device_reads','Combined guest requests']],
+pressure:[...native,...resource,...opening],warm:[...native,...resource,...opening],
+lookup:[...native,...resource,['mean_us','Mean per query · µs'],['p95_batch_ms','Batch p95 · ms'],...opening],
+repeat:[...native.map(([key,label,unit])=>['repeat_'+key,label,unit]),['repeat_mean_us','Mean per query · µs'],['repeat_p95_batch_ms','Batch p95 · ms']],
+scan:[...native,...resource,...opening]};
+const median=x=>{const v=[...x].sort((a,b)=>a-b);return (v[(v.length-1)>>1]+v[v.length>>1])/2};
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:Math.abs(n)>10000?1:(Math.abs(n)<0.1?6:3)});
+const signed=n=>(n>0?'+':'')+fmt(n);
+const pct=(v,b)=>b===0?'—':signed(Math.round((v/b-1)*10000)/100)+'%';
+const chip=a=>'<span class="swatch" style="background:'+colors[a]+'"></span>'+names[a];
+function options(el,rows){el.replaceChildren(...rows.map(([v,t])=>new Option(t,v)))}
+options(pick,Object.entries(labels));metric.value='cpu_s';options(base,Object.entries(names));base.value='ppoint';
+let list,fields;
+function select(){
+ const w=pick.value,mode=['both','validation'].includes(w)?'live':w==='repeat'?'lookup':w;
+ list=data.filter(r=>r.mode===mode);
+ arms=Object.keys(names).filter(a=>list.some(r=>r.arm===a));
+ const prior=base.value;
+ options(base,arms.map(a=>[a,names[a]]));
+ base.value=arms.includes(prior)?prior:'ppoint';
+ fields=specs[w].filter(([k])=>list.every(r=>Number.isFinite(r[k])));
+ const old=metric.value;
+ options(metric,fields);
+ if(fields.some(([k])=>k===old))metric.value=old;
+ $('context').textContent=notes[w];
+ display();
+}
+function display(){
+ const [k,label,scale=1]=fields.find(([v])=>v===metric.value);
+ const b=base.value,xx=(a,j=k,u=scale)=>list.filter(r=>r.arm===a).map(r=>r[j]/u);
+ const ref=median(xx(b)),max=Math.max(...list.map(r=>r[k]/scale))||1;
+ $('title').textContent=label+' compared with '+names[b];
+ $('bars').innerHTML=arms.map(a=>{
+ const v=xx(a),m=median(v);
+ return `<tr class="${a===b?'ref':''}"><th>${chip(a)}</th><td class="graph"><div class="track"><span class="bar" style="width:${99*m/max}%;background:${colors[a]}"></span>${v.map(n=>'<span class="point" style="left:'+Math.max(0.7,99*n/max)+'%"></span>').join('')}</div></td><td>${fmt(m)}</td><td>${signed(m-ref)}</td><td>${pct(m,ref)}</td><td>${fmt(Math.min(...v))} – ${fmt(Math.max(...v))}</td></tr>`
+ }).join('');
+ $('note').textContent=(xx(b).length===1?'Single observations only. ':'Bars show medians. Vertical marks show the '+xx(b).length+' individual runs per build. ')+'Changes use the selected reference. A dash indicates a zero denominator.';
+ $('columns').innerHTML='<th>Measurement</th>'+arms.map(a=>'<th>'+names[a]+'</th>').join('');
+ $('matrix').innerHTML=fields.map(([key,title,u=1])=>`<tr class="${key===k?'selected':''}"><th>${title}</th>${arms.map(a=>'<td>'+fmt(median(xx(a,key,u)))+'</td>').join('')}</tr>`).join('');
+ $('rows').innerHTML=list.map(r=>{
+ const v=r[k]/scale,paired=list.find(other=>other.arm===b&&other.tag===r.tag)[k]/scale;
+ return `<tr class="${r.arm===b?'ref':''}"><th>${r.tag}</th><td>${chip(r.arm)}</td><td>${fmt(v)}</td><td>${fmt(paired)}</td><td>${signed(v-paired)}</td><td>${pct(v,paired)}</td></tr>`
+ }).join('');
+}
+pick.onchange=select;base.onchange=metric.onchange=display;select();
+</script>
+</body></html>
