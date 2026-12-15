@@ -34,3 +34,32 @@ A separate cold 288-block comparison used the upstream default database cache an
 | Voluntary switches in prevout workers | 3,190 | 491,652 | 144,362 |
 
 Compared with Precise, Ordered 12 saved 24.65 seconds (27.25%), 15.66 CPU seconds (8.90%) and 70.64% of voluntary switches in the prevout pools. It still used 5.78% more CPU and 4.58% more wall time than master. The improvement over immediate prefetch was larger here than at eight workers, consistent with hiding waits when fewer workers would otherwise be available. The result does not justify changing the worker default.
+
+## The request cost changes sign during validation
+
+The longer pressure group keeps 8 GiB of anonymous ballast, uses the upstream default cache and records counters after 19 intermediate blocks and at the end. These are four actual node replays and [80 observations](../results/checkpoints.csv), not 80 independent experiments. Open the [interactive chart](../report.html) to compare the cumulative differences. This series isolates the options for point reads. There was no sustained-pressure master run in this group.
+
+| In execution order | Wall s | CPU s | Kernel s | Process GB | Guest requests | Peak MiB | Cgroup file refaults |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Precise | 66.189 | 168.45 | 15.89 | 5.0240 | 490,982 | 5,668 | 39 |
+| Ordered 12 | 67.119 | 160.45 | 13.30 | 5.0240 | 490,429 | 5,670 | 59 |
+| Ordered + delay | 63.037 | 155.59 | 12.80 | 5.5874 | 468,058 | 6,144 | 810 |
+| Delay + cleanup | 60.672 | 147.77 | 11.40 | 5.5871 | 467,701 | 6,126 | 850 |
+
+The [sampler](../src/checkpoints.py) takes each intermediate sample before the next submission. The measured sampling work totaled 15–26 ms per run, included in the overall time. This estimate excludes the small cost of dispatching the wrapper. No tuning or threshold change was made during the run. The last build differs from the third only by the optional-reset cleanup. It uses a byte-identical LevelDB archive. The two observations of the same hint policy help test its request pattern. They cannot establish a speedup from the compiler cleanup or control for time drift.
+
+| Blocks processed | Exact GB | Delayed GB | Exact requests | Change with delay | Change with delay after cleanup |
+|---|---:|---:|---:|---:|---:|
+| 36 | 2.0239 | 2.0298 | 81,777 | +108 | −218 |
+| 52 | 2.2781 | 2.4261 | 114,032 | +1,529 | +1,217 |
+| 64 | 2.4698 | 3.2213 | 138,574 | +7,760 | +7,395 |
+| 72 | 2.5796 | 3.3553 | 152,805 | +6,920 | +6,567 |
+| 96 | 2.9006 | 3.6482 | 194,727 | +3,254 | +2,919 |
+| 108 | 3.1985 | 3.9199 | 234,281 | −240 | −592 |
+| 120 | 3.3655 | 4.0722 | 256,665 | −2,221 | −2,555 |
+| 144 | 3.7886 | 4.4585 | 314,475 | −7,237 | −7,614 |
+| 288 | 5.0240 | 5.5874 | 490,429 | −22,371 | −22,728 |
+
+The comparator in the lower table is Ordered 12 throughout. At 64 blocks the delayed rule had added 5.6% to the guest request count and 30.4% to bytes. Both wider builds were behind at 96 blocks and ahead at 108. The exact moment is unresolved, and the 108-block differences are small compared with the difference between controls. The advantage grows subsequently. At 288 blocks widening reduced request count about 4.6%, at the cost of another 563 MB. The [model](transition.md) explains how the same action can create more requests now and fewer later. The crossover depends on access order, residency, table boundaries, device policy and subsequent demand. It is not a universal block threshold.
+
+This matters for restart or short sync tests. A workload ending near 64–96 blocks could pay for a burst of wider reads without seeing any request savings. A 36-block test largely ends before the burst. Measuring just the two endpoints would have hidden the intervening penalty.
