@@ -1,0 +1,9 @@
+arm,phase,database,original_snapshot_table,files,hints,initial,hinted_B,max_B
+sroll,start,blocks/index,other,5,245,0,127250968,524288
+sroll,hash,chainstate_snapshot,source,332,21461,0,11251172937,524288
+slead,start,blocks/index,other,7,251,7,127334380,524288
+slead,hash,chainstate_snapshot,other,1,1,1,468,468
+slead,hash,chainstate_snapshot,source,332,21793,332,11272832824,524288
+sgrow,start,blocks/index,other,7,49,7,127334380,4194304
+sgrow,hash,chainstate_snapshot,other,1,1,1,468,468
+sgrow,hash,chainstate_snapshot,source,332,3968,332,11312178516,4194304
