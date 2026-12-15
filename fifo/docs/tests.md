@@ -37,6 +37,10 @@ All five cases passed at zero-based positions [0](../results/tests/bad-coin-0.lo
 
 The first decoder reset each output optional before testing whether a value was present. GCC 14 diagnosed two possible uninitialised accesses in the inlined script destructor reached via `emplace`. The [cleanup](../patches/fifo12tidy.patch) moves `reset` to the missing case. For hits `emplace` itself replaces any previously engaged coin. The [isolated build](../src/check_reset.py) reproduced both [warnings](../results/tests/original-compile.log). The [fixed source](../results/tests/tidy-compile.log) compiled with `-Werror=maybe-uninitialized`. The [full rebuilt candidate](../results/tests/build-fifo12tidy.log) was also warning-free. The LevelDB archives match byte for byte. Earlier timing results retain their original branch names. A warning disappearing alone cannot prove memory safety.
 
+## Recovery after interrupted database writes
+
+The [fresh run](../results/tests/fifo12tidy-crash.log) of [feature_dbcrash.py](../src/crash.sh) passed all 40 regtest rounds on the warning-clean delayed build. The test requested 2,500 transactions per round. The three nodes recorded 18, 4 and 2 restarts, with 16 crashes during restart. Test processes ran alongside a separate build for part of this run. No elapsed result from this test is used in the benchmarks. The [earlier interrupted run](../results/tests/fifo12tidy-crash-partial.log) logged the start of iteration 34 and is excluded. These checks exercise simulated write interruption, restart and reorganisation in regtest.
+
 ## Limits
 
 The mainnet experiment submits a local contiguous sequence above a loaded snapshot. It does not perform a genesis-to-tip sync, simultaneous background mainnet validation, a long-running reorg or a production storage power cut. Role counts include both chainstates, even when background workers are idle. No hardware-level I/O or power-failure tester, non-Linux runtime, HDD, SATA or physical NVMe device was available.
