@@ -1,0 +1,5 @@
+Building the diagnostic binary Tue Dec 15 23:53:21 UTC 2026
+Traceback (most recent call last):
+  File "/workspace/work/lab/positional/src/diagnostics.py", line 9, in <module>
+    from ledger import extra
+ImportError: cannot import name 'extra' from 'ledger' (/workspace/work/lab/fifo/src/ledger.py). Did you mean: 'extras'?

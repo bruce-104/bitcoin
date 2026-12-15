@@ -1,0 +1,138 @@
+--- a/src/leveldb/table/table.cc
++++ b/src/leveldb/table/table.cc
+@@ -1,3 +1,4 @@
++#include "probe.h"
+ // Copyright (c) 2011 The LevelDB Authors. All rights reserved.
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file. See the AUTHORS file for names of contributors.
+@@ -171,6 +172,9 @@
+   // can add more features in the future.
+ 
+   if (s.ok()) {
++    auto& m = ra_lab::probe();
++    if (point) { m.add(17); m.add(18, handle.size() + kBlockTrailerSize); }
++    else { m.add(31); }
+     BlockContents contents;
+     if (block_cache != nullptr) {
+       char cache_key_buffer[16];
+@@ -179,12 +183,15 @@
+       Slice key(cache_key_buffer, sizeof(cache_key_buffer));
+       cache_handle = block_cache->Lookup(key);
+       if (cache_handle != nullptr) {
++        if (point) { m.add(19); m.add(20, handle.size() + kBlockTrailerSize); }
++        else { m.add(32); }
+         block = reinterpret_cast<Block*>(block_cache->Value(cache_handle));
+       } else {
+         s = ReadBlock(table->rep_->file, options, handle, &contents, point);
+         if (s.ok()) {
+           block = new Block(contents);
+           if (contents.cachable && options.fill_cache) {
++            if (point) { m.add(29); m.add(30, block->size()); }
+             cache_handle = block_cache->Insert(key, block, block->size(),
+                                                &DeleteCachedBlock);
+           }
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -1,3 +1,4 @@
++#include "probe.h"
+ // Copyright (c) 2011 The LevelDB Authors. All rights reserved.
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file. See the AUTHORS file for names of contributors.
+@@ -173,6 +174,7 @@
+ 
+   Status Read(uint64_t offset, size_t n, Slice* result,
+               char* scratch) const override {
++    ra_lab::probe().add(2); ra_lab::probe().add(3,n);
+     int fd = fd_;
+     if (!has_permanent_fd_) {
+       fd = ::open(filename_.c_str(), O_RDONLY | kOpenBaseFlags);
+@@ -232,13 +234,15 @@
+     // mapped point hint. Never reopen an SST by name.
+     // Reading the footer of a single-page table already faults its data.
+     static const long page_size = ::sysconf(_SC_PAGESIZE);
+-    if (page_size > 0 && length_ > static_cast<size_t>(page_size) &&
++    if (!getenv("LAB_MAPPED") && page_size > 0 && length_ > static_cast<size_t>(page_size) &&
+         fd_limiter->Acquire()) {
+       if (::posix_fadvise(fd, 0, 0, POSIX_FADV_RANDOM) == 0) {
++        ra_lab::probe().add(27);
+         fd_ = fd;
+         fd_limiter_ = fd_limiter;
+         return;
+       }
++      ra_lab::probe().add(28);
+       fd_limiter->Release();
+     }
+ #else
+@@ -265,6 +269,7 @@
+       return PosixError(filename_, EINVAL);
+     }
+ 
++    ra_lab::probe().add(0); ra_lab::probe().add(1,n);
+     *result = Slice(mmap_base_ + offset, n);
+     return Status::OK();
+   }
+@@ -289,7 +294,9 @@
+       return PosixError(filename_, error);
+     }
+     *result = Slice(scratch, static_cast<size_t>(count));
+-    *allow_cache = true;
++    auto& p = ra_lab::probe();
++    p.add(2); p.add(3,n); p.add(25); p.add(26,n);
++    *allow_cache = !getenv("LAB_COPY");
+     return Status::OK();
+   }
+ 
+@@ -304,7 +311,12 @@
+     const size_t end = off + std::min(n, length_ - off);
+     // The kernel reads these pages and nothing around them. The page fault
+     // that follows finds them in the page cache, so it reads nothing more.
+-    ::posix_madvise(mmap_base_ + start, end - start, POSIX_MADV_WILLNEED);
++    if (getenv("LAB_NO_HINT")) return;
++    auto& count = ra_lab::probe();
++    count.add(21);
++    count.add(22, end - start);
++    count.add(23, n);
++    if (::posix_madvise(mmap_base_ + start, end - start, POSIX_MADV_WILLNEED)) count.add(24);
+   }
+ #endif
+ 
+@@ -338,6 +350,7 @@
+   }
+ 
+   Status Append(const Slice& data) override {
++    ra_lab::probe().add(4); ra_lab::probe().add(5,data.size());
+     size_t write_size = data.size();
+     const char* write_data = data.data();
+ 
+@@ -609,6 +622,7 @@
+     if (status.ok()) {
+       void* mmap_base =
+           ::mmap(/*addr=*/nullptr, file_size, PROT_READ, MAP_SHARED, fd, 0);
++      ra_lab::probe().map(filename,mmap_base,file_size,mmap_base==MAP_FAILED?errno:0);
+       if (mmap_base != MAP_FAILED) {
+         *result = new PosixMmapReadableFile(filename,
+                                             reinterpret_cast<char*>(mmap_base),
+--- a/src/leveldb/db/db_impl.cc
++++ b/src/leveldb/db/db_impl.cc
+@@ -1,3 +1,4 @@
++#include "probe.h"
+ // Copyright (c) 2011 The LevelDB Authors. All rights reserved.
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file. See the AUTHORS file for names of contributors.
+@@ -1153,6 +1154,8 @@
+   mem->Unref();
+   if (imm != nullptr) imm->Unref();
+   current->Unref();
++  auto& p = ra_lab::probe();
++  if(dbname_==p.db){p.add(6);p.add(7,key.size());if(s.ok()){p.add(8,value->size());p.add(15);}}
+   return s;
+ }
+ 
+@@ -1195,6 +1198,7 @@
+ }
+ 
+ Status DBImpl::Write(const WriteOptions& options, WriteBatch* updates) {
++  if(updates && dbname_==ra_lab::probe().db) {ra_lab::probe().add(9,WriteBatchInternal::ByteSize(updates));ra_lab::probe().add(16);}
+   Writer w(&mutex_);
+   w.batch = updates;
+   w.sync = options.sync;

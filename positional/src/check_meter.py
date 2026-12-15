@@ -7,7 +7,7 @@ out=project/'results'
 sys.path.insert(0,str(lab/'src'))
 from replay import sha, account
 from measure import diff,labels
-from ledger import extra
+from positional_counters import extra
 labels=labels+extra
 def read(f):return json.loads(f.read_text())
 summary=[]

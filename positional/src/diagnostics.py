@@ -6,7 +6,7 @@ project=Path(__file__).resolve().parents[1]
 lab=project.parent
 sys.path[:0]=[str(lab/d) for d in ('pages/src','fifo/src','src')]
 import measure, run_replay as replay
-from ledger import extra
+from positional_counters import extra
 from descriptors import count
 measure.labels+=extra
 replay.sample=count(replay.sample)

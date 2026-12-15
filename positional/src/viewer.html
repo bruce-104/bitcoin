@@ -25,7 +25,7 @@ tr:hover{background:#f5f9ed}.graph{width:34%;min-width:200px}.track{position:rel
 </style></head>
 <body><header><div><div class="eyebrow">Bitcoin Core &nbsp; / &nbsp; LevelDB research &nbsp; / &nbsp; f1a8c07a</div>
 <h1>What do exact point reads cost?</h1>
-<p>Compare selective mapped hints with positional reads, with and without LevelDB caching. Each run uses a private clone of a verified mainnet database.</p>
+<p>All three selective readers cut process reads by 56% during cold validation. Positional reads kept more pages out of the node’s RSS but left guest request counts nearly unchanged from Precise.</p>
 </div></header><main>
 <div class="controls"><label>Workload<select id="workload"></select></label><label>Measurement<select id="metric"></select></label><label>Compare with<select id="baseline"></select></label></div>
 <p id="context"></p>

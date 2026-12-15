@@ -12,7 +12,7 @@ assert 'Expected exactly one newly opened file descriptor' in pilot
 assert '1 tests failed out of 5' in pilot
 print('Preserved the initial descriptor test failure.')
 PY_PILOT
-for name in test_records check check_meter check_layout summary tables phases findings viewer; do
+for name in test_records check check_meter check_layout summary tables phases findings check_text viewer; do
     python3 "src/$name.py"
 done
 python3 - <<'PY'
