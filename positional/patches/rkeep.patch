@@ -1,0 +1,13 @@
+diff --git a/src/leveldb/util/env_posix.cc b/src/leveldb/util/env_posix.cc
+index 93927f7..c0abd64 100644
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -289,7 +289,7 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+       return PosixError(filename_, error);
+     }
+     *result = Slice(scratch, static_cast<size_t>(count));
+-    *allow_cache = false;
++    *allow_cache = true;
+     return Status::OK();
+   }
+ 

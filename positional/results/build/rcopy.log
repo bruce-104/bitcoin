@@ -1,0 +1,41 @@
+b21f70b1ea471276f0925429e6b30353e21aae19 2026-12-15 23:03:23 +0000 research: try exact positional data reads for point cache misses and keep scans mapped
+48	3	src/leveldb/db/db_test.cc
+15	0	src/leveldb/include/leveldb/env.h
+1	0	src/leveldb/include/leveldb/table.h
+7	3	src/leveldb/table/format.cc
+2	1	src/leveldb/table/format.h
+10	4	src/leveldb/table/table.cc
+75	6	src/leveldb/util/env_posix.cc
+27	0	src/leveldb/util/env_posix_test.cc
+ninja: Entering directory `pages-build'
+[1/29] Generating bitcoin-build-info.h
+[2/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/builder.cc.o
+[3/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/filename.cc.o
+[4/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_iter.cc.o
+[5/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/log_reader.cc.o
+[6/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/log_writer.cc.o
+[7/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/memtable.cc.o
+[8/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/table_cache.cc.o
+[9/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_impl.cc.o
+[10/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/block.cc.o
+[11/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/repair.cc.o
+[12/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/format.cc.o
+[13/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/two_level_iterator.cc.o
+[14/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table.cc.o
+[15/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table_builder.cc.o
+[16/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/version_set.cc.o
+[17/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env.cc.o
+[18/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/options.cc.o
+[19/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/logging.cc.o
+[20/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[21/29] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[22/29] Linking CXX static library lib/libbitcoin_clientversion.a
+[23/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/helpers/memenv/memenv.cc.o
+[24/29] Linking CXX static library src/libleveldb.a
+[25/29] Linking CXX executable bin/bitcoin-cli
+[26/29] Building CXX object src/CMakeFiles/bitcoin_node.dir/dbwrapper.cpp.o
+[27/29] Linking CXX static library lib/libbitcoin_node.a
+[28/29] Linking CXX executable bin/bitcoind
+[29/29] Linking CXX executable bin/test_bitcoin
+0039b772977d9cb3c47777e6f019aac9b315f68859c64d22bedd3a283a223d5d  rcopy/bin/bitcoind
+786035f78de2f9bc97f65dcfd578905b0426bc9015c593e2456bcba9343caa97  rcopy/libleveldb.a

@@ -1,0 +1,23 @@
+From 09b471b26a32da62593d9c3bda3768e58b277de2 Mon Sep 17 00:00:00 2001
+From: Read-ahead lab <lab@localhost>
+Date: Tue, 15 Dec 2026 23:03:31 +0000
+Subject: [PATCH] research: allow copied point blocks to enter the normal
+ LevelDB block cache
+
+---
+ src/leveldb/util/env_posix.cc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/leveldb/util/env_posix.cc b/src/leveldb/util/env_posix.cc
+index 93927f7..c0abd64 100644
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -289,7 +289,7 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+       return PosixError(filename_, error);
+     }
+     *result = Slice(scratch, static_cast<size_t>(count));
+-    *allow_cache = false;
++    *allow_cache = true;
+     return Status::OK();
+   }
+ 

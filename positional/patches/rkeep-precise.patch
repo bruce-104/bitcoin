@@ -1,0 +1,237 @@
+diff --git a/src/leveldb/include/leveldb/env.h b/src/leveldb/include/leveldb/env.h
+index 1d69c6d..6ce9e2e 100644
+--- a/src/leveldb/include/leveldb/env.h
++++ b/src/leveldb/include/leveldb/env.h
+@@ -251,6 +251,14 @@ class LEVELDB_EXPORT RandomAccessFile {
+   // Safe for concurrent use by multiple threads.
+   virtual void Prefetch(uint64_t /*offset*/, size_t /*n*/) const {}
+ 
++  // Read a point data block on a block-cache miss. Implementations that
++  // copy a mapped block may decline a second, uncompressed cache entry.
++  virtual Status ReadPoint(uint64_t offset, size_t n, Slice* result,
++                           char* scratch, bool* /*allow_cache*/) const {
++    Prefetch(offset, n);
++    return Read(offset, n, result, scratch);
++  }
++
+   // Get a name for the file, only for error reporting
+   virtual std::string GetName() const = 0;
+ };
+diff --git a/src/leveldb/include/leveldb/table.h b/src/leveldb/include/leveldb/table.h
+index 25c6013..57d6baa 100644
+--- a/src/leveldb/include/leveldb/table.h
++++ b/src/leveldb/include/leveldb/table.h
+@@ -63,6 +63,7 @@ class LEVELDB_EXPORT Table {
+   struct Rep;
+ 
+   static Iterator* BlockReader(void*, const ReadOptions&, const Slice&);
++  static Iterator* DataBlock(void*, const ReadOptions&, const Slice&, bool);
+ 
+   explicit Table(Rep* rep) : rep_(rep) {}
+ 
+diff --git a/src/leveldb/table/format.cc b/src/leveldb/table/format.cc
+index a3d67de..181c700 100644
+--- a/src/leveldb/table/format.cc
++++ b/src/leveldb/table/format.cc
+@@ -62,7 +62,7 @@ Status Footer::DecodeFrom(Slice* input) {
+ }
+ 
+ Status ReadBlock(RandomAccessFile* file, const ReadOptions& options,
+-                 const BlockHandle& handle, BlockContents* result) {
++                 const BlockHandle& handle, BlockContents* result, bool point) {
+   result->data = Slice();
+   result->cachable = false;
+   result->heap_allocated = false;
+@@ -72,7 +72,11 @@ Status ReadBlock(RandomAccessFile* file, const ReadOptions& options,
+   size_t n = static_cast<size_t>(handle.size());
+   char* buf = new char[n + kBlockTrailerSize];
+   Slice contents;
+-  Status s = file->Read(handle.offset(), n + kBlockTrailerSize, &contents, buf);
++  bool allow_cache = true;
++  const size_t bytes = n + kBlockTrailerSize;
++  Status s = point ? file->ReadPoint(handle.offset(), bytes, &contents, buf,
++                                     &allow_cache)
++                   : file->Read(handle.offset(), bytes, &contents, buf);
+   if (!s.ok()) {
+     delete[] buf;
+     return s;
+@@ -107,7 +111,7 @@ Status ReadBlock(RandomAccessFile* file, const ReadOptions& options,
+       } else {
+         result->data = Slice(buf, n);
+         result->heap_allocated = true;
+-        result->cachable = true;
++        result->cachable = allow_cache;
+       }
+ 
+       // Ok
+diff --git a/src/leveldb/table/format.h b/src/leveldb/table/format.h
+index 3eac1d7..528bf16 100644
+--- a/src/leveldb/table/format.h
++++ b/src/leveldb/table/format.h
+@@ -88,7 +88,8 @@ struct BlockContents {
+ // Read the block identified by "handle" from "file".  On failure
+ // return non-OK.  On success fill *result and return OK.
+ Status ReadBlock(RandomAccessFile* file, const ReadOptions& options,
+-                 const BlockHandle& handle, BlockContents* result);
++                 const BlockHandle& handle, BlockContents* result,
++                 bool point = false);
+ 
+ // Implementation details follow.  Clients should ignore,
+ 
+diff --git a/src/leveldb/table/table.cc b/src/leveldb/table/table.cc
+index b4c98a3..87de544 100644
+--- a/src/leveldb/table/table.cc
++++ b/src/leveldb/table/table.cc
+@@ -154,6 +154,11 @@ static void ReleaseBlock(void* arg, void* h) {
+ // into an iterator over the contents of the corresponding block.
+ Iterator* Table::BlockReader(void* arg, const ReadOptions& options,
+                              const Slice& index_value) {
++  return DataBlock(arg, options, index_value, false);
++}
++
++Iterator* Table::DataBlock(void* arg, const ReadOptions& options,
++                           const Slice& index_value, bool point) {
+   Table* table = reinterpret_cast<Table*>(arg);
+   Cache* block_cache = table->rep_->options.block_cache;
+   Block* block = nullptr;
+@@ -176,7 +181,7 @@ Iterator* Table::BlockReader(void* arg, const ReadOptions& options,
+       if (cache_handle != nullptr) {
+         block = reinterpret_cast<Block*>(block_cache->Value(cache_handle));
+       } else {
+-        s = ReadBlock(table->rep_->file, options, handle, &contents);
++        s = ReadBlock(table->rep_->file, options, handle, &contents, point);
+         if (s.ok()) {
+           block = new Block(contents);
+           if (contents.cachable && options.fill_cache) {
+@@ -186,7 +191,7 @@ Iterator* Table::BlockReader(void* arg, const ReadOptions& options,
+         }
+       }
+     } else {
+-      s = ReadBlock(table->rep_->file, options, handle, &contents);
++      s = ReadBlock(table->rep_->file, options, handle, &contents, point);
+       if (s.ok()) {
+         block = new Block(contents);
+       }
+@@ -228,15 +233,7 @@ Status Table::InternalGet(const ReadOptions& options, const Slice& k, void* arg,
+         !filter->KeyMayMatch(handle.offset(), k)) {
+       // Not found
+     } else {
+-      if (decoded) {
+-        // A lookup needs this block only, but a page fault on a mapped table
+-        // reads the device's whole readahead window. Iterators do not
+-        // prefetch, so scans keep that readahead.
+-        rep_->file->Prefetch(
+-            handle.offset(),
+-            static_cast<size_t>(handle.size()) + kBlockTrailerSize);
+-      }
+-      Iterator* block_iter = BlockReader(this, options, iiter->value());
++      Iterator* block_iter = DataBlock(this, options, iiter->value(), true);
+       block_iter->Seek(k);
+       if (block_iter->Valid()) {
+         (*handle_result)(arg, block_iter->key(), block_iter->value());
+diff --git a/src/leveldb/util/env_posix.cc b/src/leveldb/util/env_posix.cc
+index 10c54fe..c0abd64 100644
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -222,13 +222,38 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+   // acquired the right to use one mmap region, which will be released when this
+   // instance is destroyed.
+   PosixMmapReadableFile(std::string filename, char* mmap_base, size_t length,
+-                        Limiter* mmap_limiter)
++                        Limiter* mmap_limiter, int fd, Limiter* fd_limiter)
+       : mmap_base_(mmap_base),
+         length_(length),
+         mmap_limiter_(mmap_limiter),
+-        filename_(std::move(filename)) {}
++        filename_(std::move(filename)) {
++#if defined(__linux__)
++    // Keep only a budgeted descriptor. If advice is unavailable, use the
++    // mapped point hint. Never reopen an SST by name.
++    // Reading the footer of a single-page table already faults its data.
++    static const long page_size = ::sysconf(_SC_PAGESIZE);
++    if (page_size > 0 && length_ > static_cast<size_t>(page_size) &&
++        fd_limiter->Acquire()) {
++      if (::posix_fadvise(fd, 0, 0, POSIX_FADV_RANDOM) == 0) {
++        fd_ = fd;
++        fd_limiter_ = fd_limiter;
++        return;
++      }
++      fd_limiter->Release();
++    }
++#else
++    (void)fd_limiter;
++#endif
++    ::close(fd);
++  }
+ 
+   ~PosixMmapReadableFile() override {
++#if defined(__linux__)
++    if (fd_ >= 0) {
++      ::close(fd_);
++      fd_limiter_->Release();
++    }
++#endif
+     ::munmap(static_cast<void*>(mmap_base_), length_);
+     mmap_limiter_->Release();
+   }
+@@ -245,6 +270,29 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+   }
+ 
+ #if defined(__linux__)
++  Status ReadPoint(uint64_t offset, size_t n, Slice* result, char* scratch,
++                   bool* allow_cache) const override {
++    if (offset > length_ || n > length_ - offset) {
++      *result = Slice();
++      return PosixError(filename_, EINVAL);
++    }
++    if (fd_ < 0) {
++      return RandomAccessFile::ReadPoint(offset, n, result, scratch, allow_cache);
++    }
++    ssize_t count;
++    do {
++      count = ::pread(fd_, scratch, n, static_cast<off_t>(offset));
++    } while (count < 0 && errno == EINTR);
++    if (count < 0) {
++      const int error = errno;
++      *result = Slice();
++      return PosixError(filename_, error);
++    }
++    *result = Slice(scratch, static_cast<size_t>(count));
++    *allow_cache = true;
++    return Status::OK();
++  }
++
+   void Prefetch(uint64_t offset, size_t n) const override {
+     if (offset >= length_) {
+       return;
+@@ -266,6 +314,10 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+   char* const mmap_base_;
+   const size_t length_;
+   Limiter* const mmap_limiter_;
++#if defined(__linux__)
++  int fd_ = -1;
++  Limiter* fd_limiter_ = nullptr;
++#endif
+   const std::string filename_;
+ };
+ 
+@@ -560,15 +612,15 @@ class PosixEnv : public Env {
+       if (mmap_base != MAP_FAILED) {
+         *result = new PosixMmapReadableFile(filename,
+                                             reinterpret_cast<char*>(mmap_base),
+-                                            file_size, &mmap_limiter_);
++                                            file_size, &mmap_limiter_, fd,
++                                            &fd_limiter_);
++        return Status::OK();  // The mapped reader took ownership of fd.
+       } else {
+         status = PosixError(filename, errno);
+       }
+     }
+     ::close(fd);
+-    if (!status.ok()) {
+-      mmap_limiter_.Release();
+-    }
++    mmap_limiter_.Release();
+     return status;
+   }
+ 

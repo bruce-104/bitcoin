@@ -1,0 +1,14 @@
+Switched to a new branch 'research/rcopy'
+[research/rcopy b21f70b] research: try exact positional data reads for point cache misses and keep scans mapped
+ 6 files changed, 84 insertions(+), 21 deletions(-)
+Switched to a new branch 'research/rkeep'
+[research/rkeep 09b471b] research: allow copied point blocks to enter the normal LevelDB block cache
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+/workspace/work/lab/positional/patches/positional.bundle is okay
+The bundle contains these 3 refs:
+ebb1bb701e869c09baf745f4efc122d7b165a71c refs/heads/research/ppoint
+b21f70b1ea471276f0925429e6b30353e21aae19 refs/heads/research/rcopy
+09b471b26a32da62593d9c3bda3768e58b277de2 refs/heads/research/rkeep
+The bundle requires this ref:
+f1a8c07a0728a37819f29d5d2fd3d856e948f981 
+The bundle uses this hash algorithm: sha1

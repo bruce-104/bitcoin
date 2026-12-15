@@ -1,0 +1,20 @@
+PASS rcopy unmapped fallback
+PASS rcopy descriptor lifecycle, advice rejection, EINTR, EIO, short read, CRC failure, mapped scans, 8000 concurrent comparisons
+PASS rcopy unmapped fallback
+PASS rcopy descriptor lifecycle, advice rejection, EINTR, EIO, short read, CRC failure, mapped scans, 8000 concurrent comparisons
+PASS rcopy unmapped fallback
+PASS rcopy descriptor lifecycle, advice rejection, EINTR, EIO, short read, CRC failure, mapped scans, 8000 concurrent comparisons
+PASS rcopy unmapped fallback
+PASS rcopy descriptor lifecycle, advice rejection, EINTR, EIO, short read, CRC failure, mapped scans, 8000 concurrent comparisons
+PASS rcopy unmapped fallback
+PASS rcopy descriptor lifecycle, advice rejection, EINTR, EIO, short read, CRC failure, mapped scans, 8000 concurrent comparisons
+PASS rkeep unmapped fallback
+PASS rkeep descriptor lifecycle, advice rejection, EINTR, EIO, short read, CRC failure, mapped scans, 8000 concurrent comparisons
+PASS rkeep unmapped fallback
+PASS rkeep descriptor lifecycle, advice rejection, EINTR, EIO, short read, CRC failure, mapped scans, 8000 concurrent comparisons
+PASS rkeep unmapped fallback
+PASS rkeep descriptor lifecycle, advice rejection, EINTR, EIO, short read, CRC failure, mapped scans, 8000 concurrent comparisons
+PASS rkeep unmapped fallback
+PASS rkeep descriptor lifecycle, advice rejection, EINTR, EIO, short read, CRC failure, mapped scans, 8000 concurrent comparisons
+PASS rkeep unmapped fallback
+PASS rkeep descriptor lifecycle, advice rejection, EINTR, EIO, short read, CRC failure, mapped scans, 8000 concurrent comparisons
