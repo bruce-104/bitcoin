@@ -12,7 +12,11 @@ def emit(name,rows):
         w.writerows(rows)
 def cohort(r):
     return '-'.join([r['blocks'],r['condition'],'pressure' if int(r['ballast_mib']) else 'default',r['workers']])
-fields=('wall_s cpu_s user_s system_s prevout_cpu_s prevout_kernel_s scripts_cpu_s role_prevout_voluntary '
+fields=('pre_read_bytes pre_cpu_s pre_device_reads pre_device_read_bytes pre_resident_B through_validation_bytes '
+        'through_validation_cpu_s through_validation_device_reads through_validation_device_bytes through_last_read_bytes '
+        'through_last_write_bytes through_last_cpu_s start_plus_validation_s measured_phases_s through_stop_device_reads '
+        'through_stop_device_read_bytes through_stop_device_writes through_stop_device_write_bytes through_stop_cg_workingset_refault_file '
+        'wall_s cpu_s user_s system_s prevout_cpu_s prevout_kernel_s scripts_cpu_s role_prevout_voluntary '
         'role_http_voluntary read_bytes device_reads device_read_bytes write_bytes device_write_bytes device_writes '
         'peak_MiB anon_MiB file_MiB cg_workingset_refault_file major minor first36_s post startup_s stop_s '
         'restart_s hash_s db_change_B all_compactions_finished all_batch_flushes all_flush_bytes '

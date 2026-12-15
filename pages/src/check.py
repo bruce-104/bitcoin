@@ -140,6 +140,31 @@ def one(item):
                  scan_peak_MiB=p['after']['VmHWM_KiB']/1024)
         r.update({'scan_'+k:v for k,v in {**p['delta'],**p['work']}.items()})
         for k in 'wall_s cpu_s system_s user_s read_bytes write_bytes device_reads device_read_bytes'.split():r['combined_'+k]=r[k]+r['scan_'+k]
+    # A restart can read the table footers, or most of the database, before
+    # the first submission. Retain the *absolute* process counters as well as
+    # timed deltas. The last process sample precedes shutdown.
+    b=d['before']
+    last=d['transition']['after'] if scan else d['after']
+    first_guest=d['guest_before_start']
+    end_guest=d['guest_stopped']
+    assert end_guest['cg_oom_kill']==first_guest['cg_oom_kill']
+    r.update(pre_read_bytes=b['read_bytes'],pre_write_bytes=b['write_bytes'],
+             pre_cpu_s=b['user_s']+b['system_s'],pre_peak_MiB=b['VmHWM_KiB']/1024,
+             pre_resident_B=d['pre']['resident']*4096,
+             pre_device_reads=b['device_reads']-first_guest['device_reads'],
+             pre_device_read_bytes=b['device_read_bytes']-first_guest['device_read_bytes'],
+             through_validation_bytes=d['after']['read_bytes'],
+             through_validation_cpu_s=d['after']['user_s']+d['after']['system_s'],
+             through_validation_device_reads=d['after']['device_reads']-first_guest['device_reads'],
+             through_validation_device_bytes=d['after']['device_read_bytes']-first_guest['device_read_bytes'],
+             through_last_read_bytes=last['read_bytes'],through_last_write_bytes=last['write_bytes'],
+             through_last_cpu_s=last['user_s']+last['system_s'],
+             start_plus_validation_s=d['startup_s']+d['wall_s'],
+             measured_phases_s=d['startup_s']+d['wall_s']+r.get('scan_wall_s',0)+d['stop_s'])
+    for k in ('device_reads','device_read_bytes','device_writes','device_write_bytes','cg_workingset_refault_file'):
+        r['through_stop_'+k]=end_guest[k]-first_guest[k]
+    assert r['pre_read_bytes']+r['read_bytes']==r['through_validation_bytes']<=r['through_last_read_bytes']
+    assert r['pre_device_reads']+r['device_reads']==r['through_validation_device_reads']<=r['through_stop_device_reads']
     return r
 partial='--partial' in sys.argv
 chain=load(lab/'results/blocks-288.json')
