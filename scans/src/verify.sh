@@ -12,6 +12,7 @@ python3 src/check_meter.py
 python3 src/boundaries.py
 python3 src/summary.py
 python3 src/tables.py
+python3 src/check_text.py
 python3 src/viewer.py
 python3 - <<'PY'
 from pathlib import Path

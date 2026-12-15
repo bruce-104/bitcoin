@@ -9,7 +9,7 @@ bash lab/scans/src/verify.sh
 node lab/scans/src/test_viewer.cjs
 ```
 
-The audit checks all previous studies in the archive first. It verifies fixture paths, digests, per-block tips, stock restart results, RPC reply digests, logs, counters, residency masks, test records, pairings, the isolated harness schedule and the generated tables. It rebuilds the HTML and checks the sealed files again. The controls test exercises each workload, measurement and reference setting in the portable report. These checks cannot replay missing original blocks from the ZIP.
+The audit checks all previous studies in the archive first. It verifies fixture paths, digests, per-block tips, stock restart results, RPC reply digests, logs, counters, residency masks, test records, pairings, the isolated harness schedule and the generated tables. It rebuilds the HTML and checks the sealed files again. The controls test exercises each workload, measurement and reference setting in the portable report. The printed-table check compares rounded values to the archived native, controlled and instrumented observations. If generating a new cohort, refresh the research narrative for those new observations before using that check. These checks cannot replay missing original blocks from the ZIP.
 
 The ZIP includes two separate Git bundles. The self-contained lab history includes the earlier studies. The small Bitcoin source bundle requires an existing copy of the pinned master commit. To restore them in a clean workspace, use a fresh local Bitcoin clone with no conflicting research branches.
 

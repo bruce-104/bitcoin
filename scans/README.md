@@ -38,7 +38,7 @@ Precise saved 6.165 GB (77.9%) but used 16.355 more CPU seconds (24.0%) than mas
 | Master | 81.49 / 77.04 | 79.269 | — | 79.63 | 62 | 0.103 | 600 |
 | Precise | 91.54 / 84.52 | 88.028 | +11.05% | 84.00 | 553 | 8.241 | 183,848 |
 | Rolling | 86.41 / 87.25 | 86.828 | +9.54% | 84.09 | 350.5 | 8.258 | 186,610 |
-| Lead | 86.11 / 85.48 | 85.790 | +8.23% | 84.48 | 0.5 | 8.238 | 197,286 |
+| Lead | 86.10 / 85.48 | 85.790 | +8.23% | 84.48 | 0.5 | 8.238 | 197,286 |
 
 The scan extensions were faster than Precise in the first order and slower in the second. Lead nearly eliminated major faults. Its kernel CPU rose from 2.02 to 2.97 seconds relative to Precise and it completed 13,438 more guest requests. A page can arrive before it faults while still costing CPU, device service and memory bandwidth.
 

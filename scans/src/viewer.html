@@ -25,7 +25,7 @@ tr:hover{background:#f5f9ed}.graph{width:34%;min-width:200px}.track{position:rel
 </style></head>
 <body><header><div><div class="eyebrow">Bitcoin Core &nbsp; / &nbsp; LevelDB research &nbsp; / &nbsp; f1a8c07a</div>
 <h1>What does a full UTXO scan cost?</h1>
-<p>Compare point prefetch with three forward scan strategies. Follow the cost from node startup through block validation to the full-set hash, or examine short reads on identical table pages.</p>
+<p>Precise cut read bytes by 99% under memory pressure. After validation, the full hash was still 11% slower than master. None of the three iterator changes reliably closed that gap.</p>
 </div></header><main>
 <div class="controls"><label>Workload<select id="workload"></select></label><label>Measurement<select id="metric"></select></label><label>Compare with<select id="baseline"></select></label></div>
 <p id="context"></p>
@@ -45,7 +45,7 @@ const pick=$('workload'),metric=$('metric'),base=$('baseline');
 const labels={live:'After 144 blocks · full UTXO hash',validation:'144 blocks · validation only',both:'144 blocks · all measured phases',scan:'Fresh node · full UTXO hash',lookup:'Fresh node · 16,384 point RPCs',pressure:'36 blocks · memory pressure',
 growth:'Follow-up · growing window',partial1:'Table test · first entry',partial128:'Table test · 128 entries',partial512:'Table test · 512 entries',partial4096:'Table test · 4,096 entries',partial8192:'Table test · 8,192 entries',partial32768:'Table test · 32,768 entries',partial65536:'Table test · 65,536 entries',partial0:'Table test · full walk','partial-1':'Table test · eight seeks','cold-data1':'Table test · first entry, cold data','cold-data0':'Table test · full walk, cold data',warm0:'Table test · full walk, warm data',seek1:'Seek probes · single entry',seek128:'Seek probes · 128 entries',seek512:'Seek probes · 512 entries',seekcold:'Seek probes · single entry, cold data'};
 const notes={
-growth:'Exploratory follow-up on 144 blocks and the live hash. One run per build in this group. Grow was designed after the first eight scans. The first 12 measurements cover the scan. Validation and the combined phases are listed separately.',
+growth:'Exploratory follow-up on 144 blocks and the live hash. One run per build in this group. Grow was designed after the first eight scans. Scan measurements come first. Validation and the combined phases are listed separately.',
 live:'The same daemon hashes the full UTXO set after validating blocks 965,145–965,288. The cache gaps were recorded immediately before the RPC. Master paid for most reads earlier.',
 validation:'Default database cache. These 637,198 genuine transactions start at the later checkpoint. The scan runs after this interval.',
 both:'Same eight sessions as validation and live scan. The measured total adds startup, validation, scan and shutdown. It excludes harness gaps and independent verification. Process reads stop at the last pre-shutdown sample.',
