@@ -1,0 +1,17 @@
+2026-12-15T20:02:07.145098Z TestFramework (INFO): User supplied random seed 4712510583798965244
+2026-12-15T20:02:07.145221Z TestFramework (INFO): PRNG seed is: 4712510583798965244
+2026-12-15T20:02:07.195744Z TestFramework (INFO): Initializing test directory /workspace/work/tmp/tmp0lhz0v6z/case23
+2026-12-15T20:02:07.526477Z TestFramework (INFO): Mining mature coinbase on node0
+2026-12-15T20:02:07.598656Z TestFramework (INFO): Testing 35 inputs at index 23
+2026-12-15T20:02:07.599177Z TestFramework (INFO): Preparing a spend of the mature coinbase UTXO (not broadcast)
+2026-12-15T20:02:07.612857Z TestFramework (INFO): Sync node1 up to the tip, then isolate nodes
+2026-12-15T20:02:07.832874Z TestFramework (INFO): Make UTXO unserializable in node0 database
+2026-12-15T20:02:07.990334Z TestFramework (INFO): Restart node0 — the unserializable entry is only visible during block validation, not at startup
+2026-12-15T20:02:08.145489Z TestFramework (INFO): node1 broadcasts the spend and mines a block
+2026-12-15T20:02:08.151119Z TestFramework (INFO): Connect node0 to node1 — node0 must abort when it tries to connect the spending block
+2026-12-15T20:02:08.255550Z TestFramework (INFO): node0 aborted cleanly — no silent divergence occurred
+2026-12-15T20:02:08.255655Z TestFramework (INFO): Restart node0 and verify the spending block was not permanently marked invalid
+2026-12-15T20:02:08.835642Z TestFramework (INFO): Restored coin, accepted spending block and matched full UTXO hashes
+2026-12-15T20:02:08.886798Z TestFramework (INFO): Stopping nodes
+2026-12-15T20:02:09.039290Z TestFramework (INFO): Cleaning up /workspace/work/tmp/tmp0lhz0v6z/case23 on exit
+2026-12-15T20:02:09.039336Z TestFramework (INFO): Tests successful

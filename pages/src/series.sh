@@ -13,3 +13,4 @@ run_cohort pressure ppoint pmaster pbulk pordered --blocks 36
 run_cohort reverse pordered pbulk pmaster ppoint --blocks 36
 run_cohort later pordered pbulk pmaster ppoint --blocks 144 --scan
 run_cohort reversed ppoint pmaster pbulk pordered --blocks 144 --scan
+run_cohort warm pmaster pbulk pordered ppoint --condition warm

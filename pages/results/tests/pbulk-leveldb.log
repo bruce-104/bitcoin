@@ -1,0 +1,112 @@
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for crc32c_value in crc32c
+-- Looking for crc32c_value in crc32c - not found
+-- Looking for snappy_compress in snappy
+-- Looking for snappy_compress in snappy - not found
+-- Looking for malloc in tcmalloc
+-- Looking for malloc in tcmalloc - not found
+-- Looking for fdatasync
+-- Looking for fdatasync - found
+-- Looking for F_FULLFSYNC
+-- Looking for F_FULLFSYNC - not found
+-- Looking for O_CLOEXEC
+-- Looking for O_CLOEXEC - found
+-- Performing Test HAVE_CLANG_THREAD_SAFETY
+-- Performing Test HAVE_CLANG_THREAD_SAFETY - Failed
+-- Performing Test HAVE_CXX17_HAS_INCLUDE
+-- Performing Test HAVE_CXX17_HAS_INCLUDE - Success
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (1.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/work/pages-ldb
+ninja: Entering directory `pages-ldb'
+[1/59] Building CXX object CMakeFiles/leveldb.dir/db/c.cc.o
+[2/59] Building CXX object CMakeFiles/leveldb.dir/db/builder.cc.o
+[3/59] Building CXX object CMakeFiles/leveldb.dir/db/db_iter.cc.o
+[4/59] Building CXX object CMakeFiles/leveldb.dir/db/dbformat.cc.o
+[5/59] Building CXX object CMakeFiles/leveldb.dir/db/db_impl.cc.o
+[6/59] Building CXX object CMakeFiles/leveldb.dir/db/dumpfile.cc.o
+[7/59] Building CXX object CMakeFiles/leveldb.dir/db/filename.cc.o
+[8/59] Building CXX object CMakeFiles/leveldb.dir/db/log_reader.cc.o
+[9/59] Building CXX object CMakeFiles/leveldb.dir/db/log_writer.cc.o
+[10/59] Building CXX object CMakeFiles/leveldb.dir/db/memtable.cc.o
+[11/59] Building CXX object CMakeFiles/leveldb.dir/db/table_cache.cc.o
+[12/59] Building CXX object CMakeFiles/leveldb.dir/db/repair.cc.o
+[13/59] Building CXX object CMakeFiles/leveldb.dir/db/version_edit.cc.o
+[14/59] Building CXX object CMakeFiles/leveldb.dir/db/write_batch.cc.o
+[15/59] Building CXX object CMakeFiles/leveldb.dir/db/version_set.cc.o
+[16/59] Building CXX object CMakeFiles/leveldb.dir/table/block_builder.cc.o
+[17/59] Building CXX object CMakeFiles/leveldb.dir/table/block.cc.o
+[18/59] Building CXX object CMakeFiles/leveldb.dir/table/filter_block.cc.o
+[19/59] Building CXX object CMakeFiles/leveldb.dir/table/iterator.cc.o
+[20/59] Building CXX object CMakeFiles/leveldb.dir/table/format.cc.o
+[21/59] Building CXX object CMakeFiles/leveldb.dir/table/merger.cc.o
+[22/59] Building CXX object CMakeFiles/leveldb.dir/table/table_builder.cc.o
+[23/59] Building CXX object CMakeFiles/leveldb.dir/table/table.cc.o
+[24/59] Building CXX object CMakeFiles/leveldb.dir/table/two_level_iterator.cc.o
+[25/59] Building CXX object CMakeFiles/leveldb.dir/util/arena.cc.o
+[26/59] Building CXX object CMakeFiles/leveldb.dir/util/bloom.cc.o
+[27/59] Building CXX object CMakeFiles/leveldb.dir/util/cache.cc.o
+[28/59] Building CXX object CMakeFiles/leveldb.dir/util/coding.cc.o
+[29/59] Building CXX object CMakeFiles/leveldb.dir/util/crc32c.cc.o
+[30/59] Building CXX object CMakeFiles/leveldb.dir/util/comparator.cc.o
+[31/59] Building CXX object CMakeFiles/leveldb.dir/util/filter_policy.cc.o
+[32/59] Building CXX object CMakeFiles/leveldb.dir/util/env.cc.o
+[33/59] Building CXX object CMakeFiles/leveldb.dir/util/hash.cc.o
+[34/59] Building CXX object CMakeFiles/leveldb.dir/util/options.cc.o
+[35/59] Building CXX object CMakeFiles/leveldb.dir/util/logging.cc.o
+[36/59] Building CXX object CMakeFiles/leveldb.dir/util/status.cc.o
+[37/59] Building CXX object CMakeFiles/leveldb.dir/util/env_posix.cc.o
+[38/59] Building CXX object CMakeFiles/leveldb.dir/helpers/memenv/memenv.cc.o
+[39/59] Linking CXX static library libleveldb.a
+[40/59] Building CXX object CMakeFiles/fault_injection_test.dir/util/testharness.cc.o
+[41/59] Building CXX object CMakeFiles/fault_injection_test.dir/util/testutil.cc.o
+[42/59] Building CXX object CMakeFiles/db_test.dir/util/testharness.cc.o
+[43/59] Building CXX object CMakeFiles/db_test.dir/util/testutil.cc.o
+[44/59] Building CXX object CMakeFiles/fault_injection_test.dir/db/fault_injection_test.cc.o
+[45/59] Building CXX object CMakeFiles/recovery_test.dir/util/testharness.cc.o
+[46/59] Building CXX object CMakeFiles/recovery_test.dir/util/testutil.cc.o
+[47/59] Building CXX object CMakeFiles/recovery_test.dir/db/recovery_test.cc.o
+[48/59] Building CXX object CMakeFiles/table_test.dir/util/testharness.cc.o
+[49/59] Building CXX object CMakeFiles/table_test.dir/util/testutil.cc.o
+[50/59] Building CXX object CMakeFiles/db_test.dir/db/db_test.cc.o
+[51/59] Building CXX object CMakeFiles/env_posix_test.dir/util/testharness.cc.o
+[52/59] Building CXX object CMakeFiles/env_posix_test.dir/util/testutil.cc.o
+[53/59] Building CXX object CMakeFiles/table_test.dir/table/table_test.cc.o
+[54/59] Linking CXX executable fault_injection_test
+[55/59] Linking CXX executable db_test
+[56/59] Linking CXX executable recovery_test
+[57/59] Linking CXX executable table_test
+[58/59] Building CXX object CMakeFiles/env_posix_test.dir/util/env_posix_test.cc.o
+[59/59] Linking CXX executable env_posix_test
+Internal ctest changing into directory: /workspace/work/pages-ldb
+Test project /workspace/work/pages-ldb
+    Start  2: fault_injection_test
+1/5 Test  #2: fault_injection_test .............   Passed    0.50 sec
+    Start 11: db_test
+2/5 Test #11: db_test ..........................   Passed   54.85 sec
+    Start 15: recovery_test
+3/5 Test #15: recovery_test ....................   Passed    0.04 sec
+    Start 22: table_test
+4/5 Test #22: table_test .......................   Passed    0.70 sec
+    Start 30: env_posix_test
+5/5 Test #30: env_posix_test ...................   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  56.14 sec
