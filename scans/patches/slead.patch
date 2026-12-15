@@ -1,0 +1,20 @@
+diff --git a/src/leveldb/table/two_level_iterator.cc b/src/leveldb/table/two_level_iterator.cc
+index 70acdb3..9427105 100644
+--- a/src/leveldb/table/two_level_iterator.cc
++++ b/src/leveldb/table/two_level_iterator.cc
+@@ -94,6 +94,7 @@ TwoLevelIterator::~TwoLevelIterator() = default;
+ void TwoLevelIterator::Seek(const Slice& target) {
+   ResetScan();
+   index_iter_.Seek(target);
++  if (scan_.file && index_iter_.Valid()) ReadAhead(64U << 10);
+   InitDataBlock();
+   if (data_iter_.iter() != nullptr) data_iter_.Seek(target);
+   SkipEmptyDataBlocksForward();
+@@ -102,6 +103,7 @@ void TwoLevelIterator::Seek(const Slice& target) {
+ void TwoLevelIterator::SeekToFirst() {
+   ResetScan();
+   index_iter_.SeekToFirst();
++  if (scan_.file && index_iter_.Valid()) ReadAhead(64U << 10);
+   InitDataBlock();
+   if (data_iter_.iter() != nullptr) data_iter_.SeekToFirst();
+   SkipEmptyDataBlocksForward();

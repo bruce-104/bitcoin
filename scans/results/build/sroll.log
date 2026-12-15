@@ -1,0 +1,22 @@
+f6c01e6028438f2372a4553bf5f15ecfde70e575 2026-12-15 21:23:29 +0000 research: bound read-ahead to forward table walks that cross four data blocks
+48	3	src/leveldb/db/db_test.cc
+7	0	src/leveldb/include/leveldb/env.h
+17	2	src/leveldb/table/table.cc
+41	7	src/leveldb/table/two_level_iterator.cc
+10	1	src/leveldb/table/two_level_iterator.h
+17	0	src/leveldb/util/env_posix.cc
+27	0	src/leveldb/util/env_posix_test.cc
+ninja: Entering directory `pages-build'
+[1/11] Generating bitcoin-build-info.h
+[2/11] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/two_level_iterator.cc.o
+[3/11] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table.cc.o
+[4/11] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[5/11] Linking CXX static library lib/libbitcoin_clientversion.a
+[6/11] Linking CXX executable bin/bitcoin-cli
+[7/11] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_impl.cc.o
+[8/11] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/version_set.cc.o
+[9/11] Linking CXX static library src/libleveldb.a
+[10/11] Linking CXX executable bin/bitcoind
+[11/11] Linking CXX executable bin/test_bitcoin
+0acc77f3f696ef5e3ccfa03c9a100c60e7b3d2642f325be90a236b9c2a2e51ce  sroll/bin/bitcoind
+8f3d43b6cfeba57545f6628ea94979eaf9d99c4013942947ace72bd0cddb4bb2  sroll/libleveldb.a

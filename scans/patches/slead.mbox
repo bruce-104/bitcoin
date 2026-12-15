@@ -1,0 +1,30 @@
+From 9f06e6d3d32af7a35bd64f16c26b5e7583e73860 Mon Sep 17 00:00:00 2001
+From: Read-ahead lab <lab@localhost>
+Date: Tue, 15 Dec 2026 21:23:33 +0000
+Subject: [PATCH] research: ask for a small initial range on a non-filling
+ table seek
+
+---
+ src/leveldb/table/two_level_iterator.cc | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/leveldb/table/two_level_iterator.cc b/src/leveldb/table/two_level_iterator.cc
+index 70acdb3..9427105 100644
+--- a/src/leveldb/table/two_level_iterator.cc
++++ b/src/leveldb/table/two_level_iterator.cc
+@@ -94,6 +94,7 @@ TwoLevelIterator::~TwoLevelIterator() = default;
+ void TwoLevelIterator::Seek(const Slice& target) {
+   ResetScan();
+   index_iter_.Seek(target);
++  if (scan_.file && index_iter_.Valid()) ReadAhead(64U << 10);
+   InitDataBlock();
+   if (data_iter_.iter() != nullptr) data_iter_.Seek(target);
+   SkipEmptyDataBlocksForward();
+@@ -102,6 +103,7 @@ void TwoLevelIterator::Seek(const Slice& target) {
+ void TwoLevelIterator::SeekToFirst() {
+   ResetScan();
+   index_iter_.SeekToFirst();
++  if (scan_.file && index_iter_.Valid()) ReadAhead(64U << 10);
+   InitDataBlock();
+   if (data_iter_.iter() != nullptr) data_iter_.SeekToFirst();
+   SkipEmptyDataBlocksForward();

@@ -1,0 +1,14 @@
+Switched to a new branch 'research/sroll'
+[research/sroll f6c01e6] research: bound read-ahead to forward table walks that cross four data blocks
+ 3 files changed, 58 insertions(+), 9 deletions(-)
+Switched to a new branch 'research/slead'
+[research/slead 9f06e6d] research: ask for a small initial range on a non-filling table seek
+ 1 file changed, 2 insertions(+)
+/workspace/work/lab/scans/patches/scans.bundle is okay
+The bundle contains these 3 refs:
+ebb1bb701e869c09baf745f4efc122d7b165a71c refs/heads/research/ppoint
+f6c01e6028438f2372a4553bf5f15ecfde70e575 refs/heads/research/sroll
+9f06e6d3d32af7a35bd64f16c26b5e7583e73860 refs/heads/research/slead
+The bundle requires this ref:
+f1a8c07a0728a37819f29d5d2fd3d856e948f981 
+The bundle uses this hash algorithm: sha1
