@@ -23,7 +23,7 @@ for r in read(out/'fragment/runs.csv'):
               'logical_B hints hinted_B entries payload_B median_first_ns first_total_ns').split():
         if r.get(k):data[k]=float(r[k])
     rows.append(data)
-assert len({r['id'] for r in rows})==len(rows)==176
+assert len({r['id'] for r in rows})==len(rows)==336
 doc=(base/'src/viewer.html').read_text().replace('__RUNS__',json.dumps(rows,separators=(',',':'),allow_nan=False))
 (base/'report.html').write_text(doc)
 print('Embedded',len(rows),'native and diagnostic observations.')

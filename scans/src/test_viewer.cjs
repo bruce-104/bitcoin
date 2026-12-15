@@ -13,7 +13,9 @@ const {baseline,workload,metric}=targets;
 for(let w of workload.options){
   workload.value=w.value;
   workload.onchange();
-  const count=/^(partial|cold-data|warm)/.test(workload.value)?16:8;
+  const masked=/^(partial|cold-data|warm)/.test(workload.value);
+  const count=masked?25:(workload.value==='growth'?4:8);
+  assert.equal(baseline.options.length,masked?5:4);
   assert(metric.options.length>=10);
   for(let b of baseline.options){
     baseline.value=b.value;
@@ -21,7 +23,7 @@ for(let w of workload.options){
     for(let m of metric.options){
       metric.value=m.value;
       metric.onchange();
-      assert.equal(targets.bars.innerHTML.match(/<tr /g).length,4);
+      assert.equal(targets.bars.innerHTML.match(/<tr /g).length,masked?5:4);
       assert.equal(targets.matrix.innerHTML.match(/<tr /g).length,metric.options.length);
       assert.equal(targets.rows.innerHTML.match(/<tr /g).length,count);
       assert.equal(targets.bars.innerHTML.match(/class="point"/g).length,count);
@@ -32,6 +34,6 @@ for(let w of workload.options){
     }
   }
 }
-assert.equal(workload.options.length,15);assert.equal(baseline.options.length,4);
+assert.equal(workload.options.length,19);
 assert(!html.includes('__RUNS__') && !/<script src=/.test(html));
 console.log('Verified',num,'workload, metric and reference settings.');

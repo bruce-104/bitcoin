@@ -31,7 +31,7 @@ for r in rows:
 stats=[]
 matched=[]
 comparisons=[]
-labels=['pmaster','ppoint','sroll','slead']
+labels=['pmaster','ppoint','sroll','slead','sgrow']
 for condition,g in groups.items():
     for k in fields:
         numbers={a:[float(r[k]) for r in g[a] if r.get(k)] for a in labels}

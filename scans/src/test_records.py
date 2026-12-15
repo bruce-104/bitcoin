@@ -6,8 +6,8 @@ def log(s):return (tests/s).read_text()
 import csv
 with (tests.parent/'builds.csv').open() as f: builds={r['arm']:r for r in csv.DictReader(f)}
 probes=log('probe.log').splitlines()
-assert len(probes)==18
-for idx,a in enumerate(['ppoint','sroll','slead']):
+assert len(probes)==24
+for idx,a in enumerate(['ppoint','sroll','slead','sgrow']):
     prefix=idx*6
     assert probes[prefix]==a+' '+builds[a]['archive']
     for line in probes[prefix+1:prefix+6]:
@@ -24,12 +24,12 @@ for idx,a in enumerate(['ppoint','sroll','slead']):
         assert re.search(r': '+t+r' \.+ +Passed',s)
     assert not re.search('warning:|error:',(tests.parent/f'build/{a}.log').read_text())
     print(a,'passed 853 Bitcoin unit cases, 18 functional variants and 5 LevelDB suites.')
-print('Checked all 15 focused probe runs.')
+print('Checked all 20 focused probe runs.')
 if '--partial' in __import__('sys').argv:quit()
-crash=log('slead-crash.log')
+crash=log('sgrow-crash.log')
 assert 'PRNG seed is: 4712510583798965244' in crash and 'Tests successful' in crash
 assert list(map(int,re.findall(r'Iteration (\d+), generating 2500 transactions',crash)))==list(range(40))
 assert 'Verifying utxo hash matches for all nodes' in crash
 summary=re.search(r'Restarted nodes: \[(\d+), (\d+), (\d+)\]; crashes on restart: (\d+)',crash)
 assert summary and sum(map(int,summary.groups()[:3]))>0 and int(summary.group(4))>0
-print('Checked 40 fresh interrupted-write rounds on Lead.',summary.group())
+print('Checked 40 fresh interrupted-write rounds on Grow.',summary.group())

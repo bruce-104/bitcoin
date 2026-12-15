@@ -10,10 +10,15 @@ os.chdir(build)
 objects=[]
 for fn,edits in {
  'table/two_level_iterator.cc':[
+ ('  if (bytes == window_) window_ = std::min(2 * window_, 4U << 20);',
+  '  if (getenv("LAB_GROW") && bytes == window_) window_ = std::min(2 * window_, 4U << 20);'),
  ('  scan_.file->Prefetch(start, bytes);','''  const bool first = bytes <= (64U << 10) && end_ == 0 && remaining_ == 4;
   // Diagnostic toggles only. Triggered before updating the high-water mark.
   if (getenv("LAB_NO_SCAN") || (first && getenv("LAB_NO_INITIAL"))) return;
   auto& p=ra_lab::probe();
+  static const int log = open(getenv("LAB_RANGES"),O_WRONLY|O_CREAT|O_APPEND|O_EXCL,0600);
+  if (log < 0 || dprintf(log, "%s\\t%llu\\t%zu\\t%d\\n",
+        scan_.file->GetName().c_str(), static_cast<unsigned long long>(start), bytes, int(first))<0) abort();
   p.add(17);
   p.add(18,bytes);
   if (first) { p.add(19); p.add(20,bytes); }

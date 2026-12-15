@@ -14,6 +14,6 @@ for name in "${@}";do
     bash lab/scans/src/suites.sh "$name"
     bash lab/scans/src/extra.sh "$name" > "$out/tests/$name-extra.log" 2>&1
 done
-select_build slead
+select_build sgrow
 python3 lab/scans/src/builds.py
 python3 lab/scans/src/restore_source.py > "$out/build/restored.log"

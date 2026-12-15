@@ -8,9 +8,9 @@ sys.path.insert(0,str(lab/'fifo/src'))
 import islands
 out=base/'results/fragment'
 saved=lab/'pages/results/replays/later-144-default-cold-01-ppoint'
-arms=('pmaster','ppoint','sroll','slead')
-orders=[(0,1,3,2),(1,2,0,3),(2,3,1,0),(3,0,2,1)]
-runs=[('partial',s) for s in [1,128,512,4096,0,-1]]+[('cold-data',1),('cold-data',0),('warm',0)]
+arms=('pmaster','ppoint','sroll','slead','sgrow')
+orders=[tuple((i+j)%5 for j in (0,1,4,2,3)) for i in range(5)]
+runs=[('partial',s) for s in [1,128,512,4096,8192,32768,65536,0,-1]]+[('cold-data',1),('cold-data',0),('warm',0)]
 measures='wall_ns user_us system_us read_B guest_requests guest_B settled_requests settled_B major minor blocks logical_B hints hinted_B entries payload_B crc'.split()
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()

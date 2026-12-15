@@ -8,6 +8,7 @@ python3 src/check_fragment.py
 python3 src/test_records.py
 python3 src/check.py
 python3 src/check_meter.py
+python3 src/boundaries.py
 python3 src/summary.py
 python3 src/viewer.py
 python3 - <<'PY'

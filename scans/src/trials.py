@@ -10,7 +10,7 @@ sys.path[:0]=[str(project.parent/d) for d in ('pipeline/src','fifo/src')]
 import tasks, transition
 p=argparse.ArgumentParser()
 p.add_argument('tag')
-p.add_argument('arms',nargs='+',choices=['pmaster','ppoint','sroll','slead'])
+p.add_argument('arms',nargs='+',choices=['pmaster','ppoint','sroll','slead','sgrow'])
 p.add_argument('--blocks',type=int,choices=(36,144,288),default=288)
 p.add_argument('--condition',choices=('warm','cold'),default='cold')
 p.add_argument('--workers',type=int,choices=(2,4,8),default=None)

@@ -48,13 +48,13 @@ struct Probe : RandomAccessFile {
 };
 std::string key(int i){return std::to_string(1000000+i);}
 std::string value(int i){return std::string(3000,char(i%251));}
-constexpr int count=1024;
+constexpr int count=4096;
 using Iter=std::unique_ptr<Iterator>;
 void verify(Iterator& it,int i){
   assert(it.Valid() && it.status().ok());
   assert(it.key()==key(i) && it.value()==value(i));
 }
-void exercise(Table* t,bool rolling,bool lead,bool ignore) {
+void exercise(Table* t,bool rolling,bool lead,bool grow,bool ignore) {
   record={};
   record.ignore=ignore;
   ReadOptions opts;
@@ -78,10 +78,14 @@ void exercise(Table* t,bool rolling,bool lead,bool ignore) {
   assert(!it->Valid() && it->status().ok());
   if(rolling){
     const auto& hints=record.hints;
-    assert(hints.size()>=6 && hints.size()<=8);
-    for(size_t i=1;i<hints.size();++i)
-      assert(hints[i].at==hints[i-1].at+hints[i-1].n && hints[i].n<=524288);
-    assert(hints.back().n<524288);
+    assert(grow ? hints.size()==7 : (hints.size()>=24 && hints.size()<=26));
+    unsigned window=524288;
+    for(size_t i=lead;i<hints.size();++i){
+      if(i)assert(hints[i].at==hints[i-1].at+hints[i-1].n);
+      if(i+1==hints.size())assert(hints[i].n<window);
+      else assert(hints[i].n==window);
+      if(grow)window=std::min(2*window,4U<<20);
+    }
   }else assert(record.hints.empty());
   record.hints.clear();
   it->SeekToLast();
@@ -97,12 +101,13 @@ void exercise(Table* t,bool rolling,bool lead,bool ignore) {
   assert(record.hints.empty());
   it->Next();
   assert(record.hints.size()==size_t(rolling));
+  if(rolling)assert(record.hints.front().n==524288);
   record.hints.clear();
   it->Seek(key(count-2));
   verify(*it,count-2);
   assert(record.hints.size()==size_t(lead));
   if(lead)assert(record.hints.front().n<65536);
-  // The last index separator is "2", past the final "1001023".
+  // The last index separator is "2", past the final "1004095".
   // A miss below the separator may legitimately hint the final block.
   it->Seek(key(count+1));
   assert(!it->Valid()&&it->status().ok()&&record.hints.size()==2*size_t(lead));
@@ -120,7 +125,7 @@ void exercise(Table* t,bool rolling,bool lead,bool ignore) {
 int main(int argc,char**argv){
   assert(argc==3);
   const std::string arm=argv[2];
-  bool rolling=arm=="sroll"||arm=="slead",lead=arm=="slead";
+  bool grow=arm=="sgrow",lead=grow||arm=="slead",rolling=lead||arm=="sroll";
   auto* env=Env::Default();
   Options opts;
   opts.compression=kNoCompression;
@@ -138,9 +143,9 @@ int main(int argc,char**argv){
   Table* table=nullptr;
   assert(Table::Open(opts,&f,write.FileSize(),&table).ok());
   assert(record.hints.empty());
-  for(bool ignore:{false,true})exercise(table,rolling,lead,ignore);
+  for(bool ignore:{false,true})exercise(table,rolling,lead,grow,ignore);
   std::vector<std::thread> readers;
-  for(int i=0;i<6;++i)readers.emplace_back([=]{exercise(table,rolling,lead,i%2==1);});
+  for(int i=0;i<6;++i)readers.emplace_back([=]{exercise(table,rolling,lead,grow,i%2==1);});
   for(auto& th:readers)th.join();
   for(int failure:{1,2}){
     ReadOptions r;

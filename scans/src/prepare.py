@@ -76,4 +76,11 @@ void TwoLevelIterator::SkipEmptyDataBlocksForward(bool advancing) {''')
 elif sys.argv[1]=='slead':
     for seek in ['Seek(target)','SeekToFirst()']:
         edit(impl,'  index_iter_.'+seek+';', '  index_iter_.'+seek+';\n  if (scan_.file && index_iter_.Valid()) ReadAhead(64U << 10);')
+elif sys.argv[1]=='sgrow':
+    edit(impl,'    remaining_ = 4;', '    remaining_ = 4;\n    window_ = 512U << 10;')
+    edit(impl,'  unsigned remaining_ = 4;', '  unsigned remaining_ = 4;\n  unsigned window_ = 512U << 10;')
+    edit(impl,'  end_ = start + bytes;', '  end_ = start + bytes;\n  if (bytes == window_) window_ = std::min(2 * window_, 4U << 20);')
+    edit(impl,'      ReadAhead(512U << 10);','      ReadAhead(window_);')
+    edit('table.cc','        // reads the device\'s whole readahead window. Iterators do not\n        // prefetch, so scans keep that readahead.',
+         '        // can read a much larger window. Table walks hint separately.')
 else:raise ValueError(sys.argv[1])

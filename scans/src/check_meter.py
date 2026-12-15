@@ -12,7 +12,7 @@ import islands
 labels=labels+'scan_hints scan_B initial_hints initial_B hint_calls hint_aligned_B hint_B hint_errors'.split()
 def read(f):return json.loads(f.read_text())
 summary=[]
-for tag,n in [('ppoint',144),('sroll',144),('slead',144)]:
+for tag,n in [('ppoint',144),('sroll',144),('slead',144),('sgrow',144)]:
     manifest=lab/'pages/results/fixture.json' if n==144 else lab/'results/steady-fixture.json'
     actual={Path(k).name:v['bytes'] for k,v in read(manifest).items() if k.startswith('chainstate_snapshot/') and k.endswith('.ldb')}
     folder=out/f'diagnostic/{tag}-{n}-default-cold-01-meter'
@@ -57,11 +57,11 @@ for tag,n in [('ppoint',144),('sroll',144),('slead',144)]:
     assert q['hint_calls']>0 and q['scan_hints']==0
     assert p['delta']['map_bytes']>10**10
     assert bool(p['delta']['scan_hints'])==(tag!='ppoint')
-    assert bool(p['delta']['initial_hints'])==(tag=='slead')
+    assert bool(p['delta']['initial_hints'])==(tag in ('slead','sgrow'))
     for phase,c in [('validation',q),('scan',p['delta'])]:
         assert c['hint_calls']>=c['scan_hints']>=c['initial_hints']
         assert c['initial_B']<=c['initial_hints']*(64<<10)
-        assert c['scan_B']-c['initial_B']<=(c['scan_hints']-c['initial_hints'])*(512<<10)
+        assert c['scan_B']-c['initial_B']<=(c['scan_hints']-c['initial_hints'])*((4<<20) if tag=='sgrow' else (512<<10))
         assert c['hint_aligned_B']>=c['hint_B']>=c['scan_B']>=c['initial_B']
         assert c['map_bytes']+c['pread_bytes']==c['table_bytes']>0
         assert c['amplification']==c['read_bytes']/c['table_bytes']
@@ -76,7 +76,7 @@ with (out/'logical.csv').open('w') as file:
     w=csv.DictWriter(file,fieldnames=summary[0].keys(),lineterminator='\n')
     w.writeheader()
     w.writerows(summary)
-print('Checked three independent counters-only replays and stock restart hashes.')
+print('Checked four independent counters-only replays and stock restart hashes.')
 for phase in ['validation','scan']:
     rows=[r for r in summary if r['phase']==phase]
     for k in ['db_gets','db_hits','db_key_bytes','db_value_bytes','point_calls','point_B','through_stop_batch_B']:

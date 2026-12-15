@@ -15,7 +15,7 @@ def build(test,arm,folder):
     return exe
 if __name__=='__main__':
     with tempfile.TemporaryDirectory(dir="tmp") as f:
-        for arm in ['ppoint','sroll','slead']:
+        for arm in ['ppoint','sroll','slead','sgrow']:
             exe=build('probe',arm,f)
             print(arm,hashlib.file_digest(open(arm+'/libleveldb.a','rb'),'sha256').hexdigest(),flush=True)
             for i in range(5):

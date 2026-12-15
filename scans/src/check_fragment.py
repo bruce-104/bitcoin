@@ -28,10 +28,10 @@ for i,(expect,r) in enumerate(zip(plan(),records(out/'runs.csv'),strict=True),1)
     else:assert r['median_first_ns']==r['first_total_ns']==''
     if arm in ('pmaster','ppoint'):assert int(r['hints'])==int(r['hinted_B'])==0
     if stop in (-1,1,128):
-        expected=(8 if stop<0 else 1)*len(items) if arm=='slead' else 0
+        expected=(8 if stop<0 else 1)*len(items) if arm in ('slead','sgrow') else 0
         assert int(r['hints'])==expected and int(r['hinted_B'])==expected*65536
-    if arm in ('sroll','slead') and stop in (512,4096,0):
-        assert int(r['hints'])>=len(items) and int(r['hinted_B'])<=int(r['hints'])*524288
+    if arm in ('sroll','slead','sgrow') and stop in (512,4096,8192,32768,65536,0):
+        assert int(r['hints'])>=len(items) and int(r['hinted_B'])<=int(r['hints'])*(4194304 if arm=='sgrow' else 524288)
     r['amp']=int(r['read_B'])/int(r['logical_B'])
     series[mode,stop,arm].append(r)
     work[stop].add(tuple(r[k] for k in ['blocks','logical_B','entries','payload_B','crc']))
@@ -43,7 +43,7 @@ with (out/'summary.csv').open('w') as f:
     for mode,stop in runs:
         for arm in arms:
             g=series[mode,stop,arm]
-            assert len(g)==4
+            assert len(g)==5
             for k in measures+['cpu_us','median_first_ns','first_total_ns','amp']:
                 if not g[0][k]:continue
                 numbers=[float(r[k]) for r in g]

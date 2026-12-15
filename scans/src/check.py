@@ -32,6 +32,10 @@ def plan():
             if arm.startswith('--'):break
             key=f'{tag}-{blocks}-{db}-{condition}-01-{arm}'
             yield key,tag,arm,blocks,workers,condition,db,'--scan' in args
+    post=(project/'src/post.sh').read_text()
+    assert 'growth pmaster sgrow slead ppoint --blocks 144 --scan' in post
+    for arm in ['pmaster','sgrow','slead','ppoint']:
+        yield f'growth-144-default-cold-01-{arm}','growth',arm,144,8,'cold','default',True
 def duration(s):return datetime.datetime.fromisoformat(s)
 def verify_fixture():
     checkpoint=load(lab/'pages/results/load.json')
@@ -101,7 +105,7 @@ def one(item):
     assert abs(d['prelaunch']['fraction']-int(thermal=='warm'))<=.0001
     assert not any(k.endswith(('_random','_sequential')) for name in ['flags','start_flags'] for k in d[name])
     r={k:d[k] for k in 'id arm condition dbcache blocks tx ballast_mib utc startup_s wall_s stop_s restart_s hash_s tables table_size db_start db_end blocks_end binary_sha256 fixture_sha256'.split()}
-    r.update(mode="live" if scan else "pressure",tag=tag,workers=workers,begin=965000+offset,first36_s=ts[35],db_change_B=d['db_end']-d['db_start'],
+    r.update(mode="growth" if tag=="growth" else "live" if scan else "pressure",tag=tag,workers=workers,begin=965000+offset,first36_s=ts[35],db_change_B=d['db_end']-d['db_start'],
              idle_B=d['idle_400ms']['device_read_bytes'],peak_MiB=d['after']['VmHWM_KiB']/1024,
              anon_MiB=d['after']['RssAnon_KiB']/1024,file_MiB=d['after']['RssFile_KiB']/1024,
              prelaunch=d['prelaunch']['fraction'],pre=d['pre']['fraction'],post=d['post']['fraction'],
@@ -164,9 +168,9 @@ chain=load(lab/'results/blocks-288.json')
 load_old=load(lab/'results/steady-fixture.json')
 verify_fixture()
 builds={r['arm']:r for r in records(out/'builds.csv')}
-assert set(builds)=={'pmaster','ppoint','sroll','slead'}
+assert set(builds)=={'pmaster','ppoint','sroll','slead','sgrow'} or (partial and set(builds)=={'pmaster','ppoint','sroll','slead'})
 assert builds['pmaster']['commit']=='f1a8c07a0728a37819f29d5d2fd3d856e948f981'
-assert len({r['binary'] for r in builds.values()})==4
+assert len({r['binary'] for r in builds.values()})==len(builds)
 restored=(out/'build/restored.log').read_text().splitlines()
 assert restored==['Restored research/'+r['arm']+' '+r['commit']+' '+r['tree'] for r in builds.values() if r['arm']!='pmaster']
 for arm,b in builds.items():
@@ -186,8 +190,13 @@ if not partial:
 rows=[one(item) for item in planned if item[0] in found]
 n_replays=len(rows)
 from readonly_check import check_readonly
-rows.extend(check_readonly(builds,partial))
+rpc=check_readonly(builds,partial)
+rows=[r for r in rows if r['tag']!='growth']+rpc+[r for r in rows if r['tag']=='growth']
 for left,right in zip(rows,rows[1:]):
     assert (duration(right['utc'])-duration(left['utc'])).total_seconds()>=left['wall_s']+left.get('scan_wall_s',0)
 if rows:emit('runs.csv',rows)
+if not partial:
+    assert len(rows)==36 and n_replays==20
+    assert sum(r['mode']=='live' for r in rows)==8
+    assert sum(r['mode']=='growth' for r in rows)==4
 print('Checked',n_replays,'fresh replays, ordered block tips and stock-reader hashes,',sum('scan_wall_s' in r for r in rows),'live scans.')
