@@ -72,6 +72,12 @@ table('Pressure and reclaim','pressure',[
     ('Anon MiB','anon_MiB',1,1),('File MiB','file_MiB',1,1),('Source pages resident %','post',.01,3),
     ('File refaults','cg_workingset_refault_file',1,1),('Pages scanned','cg_pgscan',1,1),
     ('Batch flushes','all_batch_flushes',1,1),('Compactions','all_compactions_finished',1,1),('Written MB','write_bytes',1e6,2)])
+table('Including launch and shutdown under pressure','pressure',[
+    ('Startup s','startup_s',1,3),('Stop s','stop_s',1,3),('Clock sum s','measured_phases_s',1,3),
+    ('Pre-validation MB','pre_read_bytes',1e6,2),('Process GB before stop','through_last_read_bytes',1e9,4),
+    ('Guest GB through stop','through_stop_device_read_bytes',1e9,4),('Requests through stop','through_stop_device_reads',1,1)])
+say('The pressure-limited processes can incur different amounts of I/O before the timed interval. Whole-device read counts through shutdown account for additional activity and are more sensitive to other guest tasks.')
+say()
 table('Warm validation from 965,144, single runs','warm',core)
 table('First 16,384 outpoints','lookup',core+[('Mean µs','mean_us',1,1),('Batch p95 ms','p95_batch_ms',1,2)])
 table('Repeated 16,384 outpoints','lookup',[(title,'repeat_'+k,scale,p) for title,k,scale,p in core]+[

@@ -18,7 +18,7 @@ fields=('pre_read_bytes pre_cpu_s pre_device_reads pre_device_read_bytes pre_res
         'through_stop_device_read_bytes through_stop_device_writes through_stop_device_write_bytes through_stop_cg_workingset_refault_file '
         'wall_s cpu_s user_s system_s prevout_cpu_s prevout_kernel_s scripts_cpu_s role_prevout_voluntary '
         'role_http_voluntary read_bytes device_reads device_read_bytes write_bytes device_write_bytes device_writes '
-        'peak_MiB anon_MiB file_MiB cg_workingset_refault_file major minor first36_s post startup_s stop_s '
+        'peak_MiB anon_MiB file_MiB cg_pgscan cg_pgsteal cg_workingset_refault_file major minor first36_s post startup_s stop_s '
         'restart_s hash_s db_change_B all_compactions_finished all_batch_flushes all_flush_bytes '
         'scan_wall_s scan_cpu_s scan_system_s scan_user_s scan_peak_MiB scan_major scan_minor scan_wall_minus_cpu scan_cg_workingset_refault_file scan_cg_pgscan post_scan_resident pre_scan_resident mean_us median_batch_ms p95_batch_ms scan_read_bytes scan_write_bytes scan_device_reads scan_device_read_bytes '
         'rchar syscr pre_fd after_fd tables_fd snapshot_fd scan_fd scan_snapshot_fd scan_syscr scan_rchar '
