@@ -4,7 +4,9 @@ source lab/fifo/src/env.sh
 ulimit -c 0
 root=lab/scans
 test -z "$(find data/steady/pending data/pages/pending -mindepth 1 -maxdepth 1 -print -quit)"
-bash "$root/src/grow.sh" >"$root/results/build/growth.log" 2>&1
+if [ "${RESTORED_GROW:-0}" != 1 ];then
+    bash "$root/src/grow.sh" >"$root/results/build/growth.log" 2>&1
+fi
 echo "FOCUSED $(date -u)"
 python3 "$root/src/probe.py" > "$root/results/tests/probe.log"
 bash "$root/src/meter.sh"
