@@ -2,7 +2,7 @@
 
 ## Source and probe boundaries
 
-All four executables use the same fresh master. The [source checks](../src/builds.py) apply each cumulative patch and commit in a temporary Git index and compare the resulting tree object with the branch. The exact subtree for Precise matches the pinned public proposal. The previous ordered lookup patch and decoder correction were applied together on this base. GCC 14 compiled all four release builds without a warning in their build logs. [Build logs](../results/build)
+All four executables use the same fresh master. The [source checks](../src/builds.py) apply each cumulative patch and commit in a temporary Git index and compare the resulting tree object with the branch. A [fresh local repository](../src/restore_source.py) with only the upstream base available [restored all three refs](../results/build/restored.log) with identical commit and tree IDs. The exact subtree for Precise matches the pinned public proposal. The previous ordered lookup patch and decoder correction were applied together on this base. GCC 14 compiled all four release builds without a warning in their build logs. [Build logs](../results/build)
 
 | Scope | Master | Precise | Ordered | Batch open |
 |---|---:|---:|---:|---:|
@@ -29,6 +29,8 @@ The last line is a separate Git diff. The change touches only `db/table_cache.h`
 | [Malformed-coin regtest](../src/bad_coin.py) | 5 / 5 |
 
 The functional variants include validation, AssumeUTXO, snapshot creation, reindexing, full UTXO hashes, scans, invalidation, mempool reorganisation and IBD-related regtest behaviour. Repeated transports count as variants. The LevelDB targets include `db_test`, `table_test`, `env_posix_test`, `fault_injection_test` and `recovery_test`. The malformed-coin cases at input positions [0](../results/tests/bad-coin-0.log), [11](../results/tests/bad-coin-11.log), [12](../results/tests/bad-coin-12.log), [23](../results/tests/bad-coin-23.log) and [34](../results/tests/bad-coin-34.log) require the intended read error, an abort, correct acceptance after repair and equal UTXO hashes. Only temporary regtest databases were changed.
+
+The [new interrupted-write test](../results/tests/pbulk-crash.log) also passed on the exact Batch open build. All 40 rounds of [feature_dbcrash.py](../src/recover.sh) ran to completion, with 2,500 transactions requested per round. The three test nodes restarted 8, 9 and 5 times, and 20 crashes occurred during recovery. The test verified the UTXO hashes across all nodes. Only temporary regtest databases were involved.
 
 The [previous delayed build](../../fifo/docs/tests.md) separately passed a full 40-round interrupted-write test after the earlier session ended during iteration 34. The incomplete log is preserved and excluded. The patch, seed and build identity for that exercise are separate from the tests in this cohort.
 

@@ -174,6 +174,8 @@ builds={r['arm']:r for r in records(out/'builds.csv')}
 assert set(builds)=={'pmaster','ppoint','pordered','pbulk'}
 assert builds['pmaster']['commit']=='f1a8c07a0728a37819f29d5d2fd3d856e948f981'
 assert len({r['binary'] for r in builds.values()})==4
+restored=(out/'build/restored.log').read_text().splitlines()
+assert restored==['Restored research/'+r['arm']+' '+r['commit']+' '+r['tree'] for r in builds.values() if r['arm']!='pmaster']
 for arm,b in builds.items():
     log=(out/f'build/{arm}.log').read_text()
     assert all(b[k] in log for k in ['binary','archive','commit'])

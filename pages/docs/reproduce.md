@@ -35,8 +35,10 @@ git -C refs70 fetch --no-tags --depth=2 origin f1fa37152556c29802428942ad4c3ab24
 git -C bitcoin worktree add --detach ../pages-core f1a8c07a0728a37819f29d5d2fd3d856e948f981
 bash lab/pages/src/build.sh pmaster >lab/pages/results/build/pmaster.log 2>&1
 bash lab/pages/src/variants.sh >lab/pages/results/build/variants.log 2>&1
+python3 lab/pages/src/restore_source.py >lab/pages/results/build/restored.log
 bash lab/pages/src/meter.sh
 bash lab/pages/src/test.sh
+bash lab/pages/src/recover.sh
 python3 lab/pages/src/checkpoint.py >lab/pages/results/checkpoint.txt
 python3 lab/pages/src/metadata.py
 python3 lab/pages/src/windows.py --write

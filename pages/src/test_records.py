@@ -31,3 +31,11 @@ for pos in [0,11,12,23,34]:
     assert f'Testing 35 inputs at index {pos}\n' in s and 'Tests successful' in s
     assert 'node0 aborted cleanly' in s and 'Restored coin, accepted spending block and matched full UTXO hashes' in s
 print('Checked both focused suites, 855 unit cases, 18 functional variants, 5 LevelDB suites, 5 malformed-coin tests.')
+
+crash=log('pbulk-crash.log')
+assert 'PRNG seed is: 4712510583798965244' in crash and 'Tests successful' in crash
+assert list(map(int,re.findall(r'Iteration (\d+), generating 2500 transactions',crash)))==list(range(40))
+assert 'Verifying utxo hash matches for all nodes' in crash
+summary=re.search(r'Restarted nodes: \[(\d+), (\d+), (\d+)\]; crashes on restart: (\d+)',crash)
+assert summary and sum(map(int,summary.groups()[:3]))>0 and int(summary.group(4))>0
+print('Checked 40 fresh interrupted-write rounds on Batch open.',summary.group())
