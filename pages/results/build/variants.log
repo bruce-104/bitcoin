@@ -1,0 +1,16 @@
+Switched to a new branch 'research/ppoint'
+Applying: prefetch the data block of a point lookup
+Switched to a new branch 'research/pordered'
+[research/pordered a63141e] research: stage ordered groups of twelve prevouts with the tested decoder cleanup
+ 16 files changed, 384 insertions(+), 66 deletions(-)
+Switched to a new branch 'research/pbulk'
+[research/pbulk 86d2825] research: bound the initial table suffix hint to staged lookup opens
+ 2 files changed, 14 insertions(+), 3 deletions(-)
+/workspace/work/pages-staging/patches/pages.bundle is okay
+The bundle contains these 3 refs:
+ebb1bb701e869c09baf745f4efc122d7b165a71c refs/heads/research/ppoint
+a63141e127bd7cd189ce567743171831f6f5bde6 refs/heads/research/pordered
+86d28257af462a69fb67d9fe24f00ea7965ba684 refs/heads/research/pbulk
+The bundle requires this ref:
+f1a8c07a0728a37819f29d5d2fd3d856e948f981 
+The bundle uses this hash algorithm: sha1

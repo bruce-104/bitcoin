@@ -1,0 +1,23 @@
+Tue Dec 15 19:57:29 UTC 2026
+Linux 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+Guest vda read_ahead_kb max_sectors_kb rotational logical_block_size
+8192
+4096
+1
+4096
+v2 memory.max cpu.max
+17179869184
+400000 100000
+Page bytes
+4096
+Cpus_allowed_list:	0-4
+Filesystem     Type    1K-blocks     Used Available Use% Mounted on
+overlay        overlay  32978704 25590236   5694364  82% /workspace
+cmake version 3.31.6
+g++ (Debian 14.2.0-19) 14.2.0
+Python 3.12.14
+f1a8c07a0728a37819f29d5d2fd3d856e948f981 2026-12-15 10:53:19 -0800 Merge bitcoin/bitcoin#36906: Detect transaction problems early during deserialization
+f1fa37152556c29802428942ad4c3ab240009844 2026-12-01 10:24:24 +0000 prefetch the data block of a point lookup
+bacb245d25dc23e0c28bb5e2b5361c3283b21315
+2ac65fe73e8b0360e6f311058b9ef936a23b67a4
+65b5cbedd907457fc8ae0af7a7d91093c1d038ee2350ac84eeda9278e29bcb07  stock/bin/bitcoind

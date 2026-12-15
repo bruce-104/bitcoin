@@ -1,0 +1,56 @@
+--- a/src/leveldb/db/table_cache.h
++++ b/src/leveldb/db/table_cache.h
+@@ -54,7 +54,8 @@
+   void Evict(uint64_t file_number);
+ 
+  private:
+-  Status FindTable(uint64_t file_number, uint64_t file_size, Cache::Handle**);
++  Status FindTable(uint64_t file_number, uint64_t file_size, Cache::Handle**,
++                   bool batch = false);
+ 
+   Env* const env_;
+   const std::string dbname_;
+--- a/src/leveldb/db/table_cache.cc
++++ b/src/leveldb/db/table_cache.cc
+@@ -3,6 +3,8 @@
+ // found in the LICENSE file. See the AUTHORS file for names of contributors.
+ 
+ #include "db/table_cache.h"
++
++#include <algorithm>
+ 
+ #include "db/filename.h"
+ #include "leveldb/env.h"
+@@ -39,7 +41,7 @@
+ TableCache::~TableCache() { delete cache_; }
+ 
+ Status TableCache::FindTable(uint64_t file_number, uint64_t file_size,
+-                             Cache::Handle** handle) {
++                             Cache::Handle** handle, bool batch) {
+   Status s;
+   char buf[sizeof(file_number)];
+   EncodeFixed64(buf, file_number);
+@@ -57,6 +59,14 @@
+       }
+     }
+     if (s.ok()) {
++      // Only a staged lookup can request a wider first read. Include the
++      // footer and cap speculative data at a fifth of this table or 6 MiB.
++      // Scalar reads, cache hits and iteration keep their existing policy.
++      if (batch) {
++        const size_t tail = static_cast<size_t>(
++            std::min<uint64_t>(file_size / 5, 6U << 20));
++        if (tail != 0) file->Prefetch(file_size - tail, tail);
++      }
+       s = Table::Open(options_, file, file_size, &table);
+     }
+ 
+@@ -114,7 +124,7 @@
+ Status TableCache::Prepare(uint64_t number, uint64_t size, const Slice& key,
+                            Pending* p) {
+   Cache::Handle* handle = nullptr;
+-  Status s = FindTable(number, size, &handle);
++  Status s = FindTable(number, size, &handle, /*batch=*/true);
+   if (!s.ok()) return s;
+   auto* table = static_cast<TableAndFile*>(cache_->Value(handle))->table;
+   s = table->PrepareGet(key, &p->index);

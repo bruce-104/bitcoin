@@ -1,0 +1,25 @@
+{
+ "parent": "fd914dcfdb11e04d9339bd72348dcfcb9aea72b91faf235559e09d0917ba8816",
+ "reader": "65b5cbedd907457fc8ae0af7a7d91093c1d038ee2350ac84eeda9278e29bcb07",
+ "tx": 579467,
+ "utxo": {
+  "bestblock": "000000000000000000022fd18c49e4ac8b7719930bb94e119e273f78d821517e",
+  "bogosize": 12972561362,
+  "disk_size": 11411252600,
+  "hash_serialized_3": "11f734a4f50f53663c8703a22a2379af8e62e2108212783a73e97822c593d39f",
+  "height": 965144,
+  "total_amount": 20078348.00875042,
+  "transactions": 114611449,
+  "txouts": 165619874
+ },
+ "work": {
+  "batch_flushes": 11,
+  "compactions_finished": 3,
+  "compactions_started": 3,
+  "connect_ms": 55274.75,
+  "flush_bytes": 43063791,
+  "generated_bytes": 72981906,
+  "tips": 144,
+  "trivial_moves": 2
+ }
+}

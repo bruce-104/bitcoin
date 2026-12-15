@@ -1,0 +1,15 @@
+verified 965012
+verified 965024
+verified 965036
+verified 965048
+verified 965060
+verified 965072
+verified 965084
+verified 965096
+verified 965108
+verified 965120
+verified 965132
+verified 965144
+{'height': 965144, 'bestblock': '000000000000000000022fd18c49e4ac8b7719930bb94e119e273f78d821517e', 'txouts': 165619874, 'bogosize': 12972561362, 'hash_serialized_3': '11f734a4f50f53663c8703a22a2379af8e62e2108212783a73e97822c593d39f', 'total_amount': 20078348.00875042, 'transactions': 114611449, 'disk_size': 11411252600}
+b46517c88cc4f0fa0251b385316b4adc0a7a747cb63c89c01420aafed60ed6c6 362 files 11828004903 bytes
+Closed checkpoint ready

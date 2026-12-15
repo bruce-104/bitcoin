@@ -1,0 +1,35 @@
+# How to interpret these runs
+
+## Changes from the last cohort
+
+This cohort uses [Bitcoin Core f1a8c07a](https://github.com/bitcoin/bitcoin/commit/f1a8c07a0728a37819f29d5d2fd3d856e948f981), the head of master checked at the start of this round. Its transaction deserialisation differs from the previous master. All four executables are rebuilt on that commit. Nothing in this directory pools absolute times from the old master.
+
+| Name | Source |
+|---|---|
+| Master | Unmodified upstream |
+| Precise | Exact subtree from [will's PR 70](https://github.com/bitcoin-core/leveldb-subtree/pull/70), revision `f1fa37152556c29802428942ad4c3ab240009844` |
+| Ordered | Precise plus the earlier [bounded groups of 12](../../fifo/docs/design.md) and the [decoder cleanup](../../fifo/patches/tidy.patch). No widening. |
+| Batch open | Ordered plus the [new table cache change](../patches/pbulk.patch) |
+
+The decoder cleanup was previously tested with a delayed policy. Here it applies to both staged builds. The same bundled file reader and the same per-point checksum and data path operate in both builds. The only source difference between them is the initial hint on a staged table cache miss. A call to `Prepare` passes the extra flag to `FindTable`. Only after successfully opening the random-access file, and before `Table::Open` demands the footer, does this path request one contiguous suffix of the smaller of a fifth of the file and 6 MiB. The file implementation aligns down to a page. An ignored or failed hint still goes through the usual read and validation. No new thread, persistent mapping policy, rolling counter, cache, kernel setting or user option was added.
+
+A miss in a **group** is the trigger. It is not a detector for memory pressure, a particular device, or even a high hit rate. It can cover a singleton remaining after cache filtering. The hint can be issued before a Bloom rejection, and a concurrent miss or reopening can repeat the hint. The first opener wins under normal cache reuse. A scalar lookup or iterator that opens a table does not request the suffix. Later users of a shared open table can still see different page residency. This is why the same-node scan is important. The pre-existing group API is substantially larger than PR 70, even though the incremental experiment is small.
+
+## Inputs and isolation
+
+This is a continuation of the [independent replication](../../README.md). The personal Library link did not make the original restart archive available here. The original snapshot and block data were independently obtained and verified in the earlier study. Only these existing files were used this round. The Disk I/O and UTXO Writes projects remain separate. No remote was modified.
+
+The 965,000 [closed fixture](../../results/steady-fixture.json) has 165,734,792 UTXOs. The 965,144 [later fixture](../results/fixture.json) is a stock-reader clone after 579,467 transactions. It was stopped, reopened and hashed, then stopped again. Its [full commitment](../results/load.json) covers 165,619,874 UTXOs. The [setup log](../results/checkpoint.log.gz) includes three compactions. Of its 332 source SSTables, 330 are byte-identical to files in the earlier fixture, accounting for 99.67% of its source table bytes. This tests a later restart, changed metadata and a different validation horizon. It cannot establish behaviour for an independently populated database. The later 144 blocks are a subset of the full 288.
+
+The [schedule](../src/series.sh) runs one daemon at a time. Each uses a fresh directory. Mutable files are copied and checked. Closed immutable SSTables share backing inodes for disk economy. No production code inspects hard links. The [timer](../src/run_replay.py) matches the earlier one. The [protocol check](../src/protocol.py) pins the changes for the second height and four verification readers. Per-table fdatasync, file-scoped DONTNEED and mincore checks for cold starts precede launch. This controls the guest file cache for source chainstate tables, leaving hypervisor caches, block files, indexes and hardware caches uncontrolled. Pressure is a temporary 8 GiB anonymous allocation held from before eviction to after shutdown in the harness. No global cache drop, device tuning or cgroup configuration change is used.
+
+The harness verifies each submitted block payload against its digest, prepares the JSON requests in advance and measures from first local RPC submission to the last response. The code checks the ordered UpdateTip sequence and daemon results. It records startup, shutdown, idle activity, residency, per-block elapsed times, compactions and flushes separately. The live scan requests `gettxoutsetinfo hash_serialized_3` after the validation clock ends, before shutdown. The gap includes unmeasured page accounting and instrumentation. The sum of the two intervals excludes that gap. The scan can flush the updated coin cache. Clones are verified after shutdown by a separate stock reader pinned to `65800c81b1aa85d1e5f4b0a9d515891d38cc1d15`. Up to four readers run together, outside all timed measurements. The unmodified endpoint references require the correct height, tip, UTXO count, amount and full hash.
+
+## Counters
+
+* Seconds are elapsed or aggregate CPU as labelled. Per-thread CPU uses task ticks with a stable thread check. CPU includes validation and the RPC server. Individual scheduler effects cannot be inferred from counters alone.
+* Decimal GB of process reads are Linux `/proc/PID/io` read_bytes. Whole-guest reads and requests are deltas from `/sys/block/vda/stat`. Other guest activity can enter these counters. They do not identify physical device requests, seek times or SSD controller traffic. This Linux guest has a reported 8 MiB read-ahead setting. It does not provide a physical HDD, SATA SSD or NVMe comparison.
+* Process rchar and wchar measure syscall transfers. They omit reads served by mapped loads. The [earlier trace](../../pointcost/docs/trace.md) reports actual requested point bytes from a separate instrumented run. The current native timing runs have no per-access logical meter. Their table, batch, write and compaction log counts are reported separately. There is no derived physical amplification ratio.
+* MiB means 2²⁰ bytes. Peak RSS is process VmHWM through the end of that phase, including shared file-backed pages. The separate anonymous sample is at the endpoint. Guest cgroup refaults include other processes. The pressure allocation is outside the node.
+* A comparison of medians takes a separate median for each metric. Each relative change uses the named baseline as denominator. Two opposite orders can expose order effects but provide little statistical precision. Outcomes near a target require more repetitions.
+* The replays are genuine above-snapshot mainnet validation with networking disabled, `-assumevalid=0`, `-par=3`, `-maxmempool=8` and default prevout workers unless explicitly labelled. These tests do not establish genesis-to-tip IBD, concurrent full background sync, power-failure safety, non-Linux performance or a physical storage speedup.
