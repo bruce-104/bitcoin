@@ -21,6 +21,8 @@ git -C bitcoin fetch ../lab/pages/patches/pages.bundle 'refs/heads/research/*:re
 git -C bitcoin diff --stat research/pordered research/pbulk
 ```
 
+The diagnostic replay uses one separate executable with counters. The first control disables the opening intervention only in this executable. It does not change the timed builds. Use the unmodified timer for native comparisons.
+
 ## New measurements
 
 Use a **separate copy** for measurements. Move its saved `lab/pages/results` tree aside first so input hashes and archived results cannot be confused with new runs. The script paths below assume a common parent containing `lab/`, `bitcoin/`, `refs70/`, `qa/`, `stock/`, and `data/steady/`. Follow the [original setup](../../README.md) and [ordered study](../../fifo/docs/reproduce.md) to provision dependencies, the unmodified reference reader at `65800c81b1aa85d1e5f4b0a9d515891d38cc1d15`, QA data and the original verified 965,000 starting fixture. The personal restart archive is not required. None of the mainnet files, binaries or user data is in the ZIP. The Git checkout used for building should be fresh, without the research branches fetched in the inspection example. Fetch the two specified immutable objects if necessary. Do not alter an active node's data directory.

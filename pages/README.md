@@ -80,3 +80,33 @@ All four runs started from the 965,000 fixture with the source tables warmed. Me
 | Precise | 57.159 | 139.56 | 5.07 | 94,208 | 25 |
 
 The warm pass gives no convincing evidence of a performance gain from staging or widening. Its small storage counters can be affected by other guest activity. Additional randomised repetitions would be needed to quantify the cost of hot lookups.
+
+## Why the request reduction disappeared
+
+A separate [instrumented executable](patches/counters.patch) ran two full diagnostic passes with the suffix suppressed or enabled and one later restart with it enabled. The node’s timings from these passes are excluded. The [logical counters](results/logical.csv) distinguish requested data from bytes attributed to process storage reads.
+
+| During validation | Exact control, 288 | Batch open, 288 | Batch open, later 144 |
+|---|---:|---:|---:|
+| Distinct original tables already mapped before validation | 1 | 1 | 332 |
+| Chainstate key lookups | 721,013 | 721,013 | 382,500 |
+| Data-block hints | 721,525 | 721,525 | 385,331 |
+| Logical data-block GB including trailers | 2.983 | 2.983 | 1.592 |
+| Additional suffix hints | 0 | 354 | 0 |
+| Requested suffix GB before alignment | 0 | 2.202 | 0 |
+| Mapped LevelDB read GB including metadata | 3.338 | 3.336 | 1.592 |
+| Process GB per logical table GB | 1.505 | 1.636 | 1.100 |
+| LevelDB append bytes in validation | 0 | 0 | 0 |
+
+At 965,000 the additional requests cover data that overlap with ordinary footer reads and later point reads. Their summed hint lengths are much larger than the extra guest traffic. Multiple workers can miss the same table cache concurrently. The diagnostic counted opening calls, not distinct table files. Point hints can also outnumber successful key lookups because more than one candidate table can be searched. The two full diagnostic runs requested exactly the same key bytes, value bytes and data-block bytes. None reported an advice error.
+
+At 965,144 the active node had mapped all 332 original tables by the pre-validation sample. It issued 42,115 point hints before timing began. **No new table mapping or suffix hint occurred during the 144 blocks.** The first-open policy had no opportunity to act. Small timing differences on this workload are not evidence of a faster opening strategy.
+
+The counters cover chainstate DB keys and values, plus process-wide LevelDB random-file reads and file appends, with separate storage counters. Through shutdown the two full diagnostic runs each counted 124,965,847 LevelDB append bytes and 62,068,276 chainstate write-batch bytes. These counters overlap and should not be added. They exclude Core writes outside LevelDB. The ratio uses instrumented table bytes as the denominator. It is sensitive to what the page cache holds before measurement. It cannot establish physical amplification. Flush activity through stop is reported separately.
+
+## Verification and recommendation
+
+The [suite report](docs/checks.md) and [source ledger](results/builds.csv) detail 855 Core unit cases, 18 functional variants, five LevelDB suites, five malformed-coin regtests, the two focused harnesses and the exact builds. The [reproduction guide](docs/reproduce.md) covers the offline audit, a new checkout, the two startup fixtures and independent reader checks. The original personal Library archive was inaccessible. All mainnet data used here were independently reconstructed in the earlier study and reused locally.
+
+A full scan following validation erased the byte savings and missed the elapsed-time target on this guest. The next useful experiment is a separate scan study on partially resident tables. Compare exact point hints and unmodified master first. Measure the timing of the first iterator reads, missing runs, scans stopped early and complete scans on independently populated, narrow-window SSD and seek-limited storage. A change to scan scheduling should be rejected if it merely shifts work outside the timer, increases sparse-read traffic or affects correctness. Avoid further fixed-width tuning on this same trace.
+
+The simple precise proposal remains the practical reference because it captures the pressure benefit with 34 production additions. The warning-clean Ordered patch reduces kernel CPU in the long cold comparisons, at the cost of a much larger API change. Its overall CPU and live scan results still miss the targets. Neither experimental branch is ready for upstream submission. No combined development, publication or remote push was performed.

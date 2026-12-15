@@ -63,3 +63,12 @@ with (out/'logical.csv').open('w') as file:
     w.writeheader()
     w.writerows(summary)
 print('Checked three independent counters-only replays and stock restart hashes.')
+a,b,later=summary
+for k in ('db_gets','db_hits','db_key_bytes','db_value_bytes','point_calls','point_B',
+          'through_stop_append_B','through_stop_batch_B','groups','grouped_keys'):
+    assert a[k]==b[k],k
+assert a['point_calls']==721525 and b['point_B']==2982501845 and a['db_gets']==721013
+assert a['suffix_calls']==0 and b['suffix_calls']==354
+assert later['startup_distinct_tables']==332 and later['db_gets']==382500
+assert later['mappings']==later['batch_opens']==later['suffix_calls']==0
+assert later['startup_batch_opens']==0
