@@ -2,7 +2,7 @@ import csv, gzip, json, subprocess, sys, tempfile
 from pathlib import Path
 assert sys.byteorder=='little' and __debug__
 project=Path(__file__).resolve().parents[1]
-lab=project.parent if project.parent.name=='lab' else project.parent/'lab'
+lab=project.parent
 trace=lab/'pointcost/results/replays/capture-288-default-cold-01-pointtrace'
 meta=list(csv.DictReader((project/'results/metadata.csv').open()))
 files=[(int(r['number']),int(r['bytes']),int(r['filter_offset'])) for r in meta]

@@ -4,7 +4,6 @@ from pathlib import Path
 src=Path(__file__).resolve().parent
 lab=src.parents[1]
 original=lab/'src'
-if not (original/'replay.py').exists() and src.parent.name=='pages-staging':original=lab/'lab/src'
 for name in ['replay','batchcheck']:
     body=(original/f'{name}.py').read_text()
     if name=='replay':
