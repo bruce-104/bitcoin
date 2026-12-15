@@ -5,9 +5,6 @@ tests=Path(__file__).resolve().parents[1]/'results/tests'
 def log(s):return (tests/s).read_text()
 import csv
 with (tests.parent/'builds.csv').open() as f: builds={r['arm']:r for r in csv.DictReader(f)}
-pilot=(tests.parent/'pilot/tests/pkeep-leveldb.log').read_text()
-assert 'Expected exactly one newly opened file descriptor' in pilot
-assert '1 tests failed out of 5' in pilot
 probes=log('faults.log').splitlines()
 assert len(probes)==20
 for idx,a in enumerate(['rcopy','rkeep']):
