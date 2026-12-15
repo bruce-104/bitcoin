@@ -1,0 +1,71 @@
+FOCUSED Tue Dec 15 22:14:38 UTC 2026
+MASKS Tue Dec 15 22:14:48 UTC 2026
+1 partial 1 pmaster 24 0 19 131248128 35.19
+2 partial 1 ppoint 24 0 19 131248128 40.16
+3 partial 1 sgrow 24 24 0 1253376 3.26
+4 partial 1 sroll 24 0 19 131248128 45.01
+5 partial 1 slead 24 24 0 1253376 3.02
+6 partial 128 pmaster 3072 0 24 165863424 47.86
+7 partial 128 ppoint 3072 0 24 165863424 59.69
+8 partial 128 sgrow 3072 24 0 1253376 3.48
+9 partial 128 sroll 3072 0 24 165863424 55.77
+10 partial 128 slead 3072 24 0 1253376 6.29
+11 partial 512 pmaster 12288 0 24 165863424 70.46
+12 partial 512 ppoint 12288 0 24 165863424 65.07
+13 partial 512 sgrow 12288 48 0 11706368 9.57
+14 partial 512 sroll 12288 24 24 165863424 76.49
+15 partial 512 slead 12288 48 0 11706368 8.67
+16 partial 4096 pmaster 98304 0 24 165863424 58.47
+17 partial 4096 ppoint 98304 0 24 165863424 108.71
+18 partial 4096 sgrow 98304 48 0 11706368 17.67
+19 partial 4096 sroll 98304 24 24 165863424 60.25
+20 partial 4096 slead 98304 48 0 11706368 16.69
+21 partial 8192 pmaster 196608 0 24 165863424 62.91
+22 partial 8192 ppoint 196608 0 24 165863424 69.46
+23 partial 8192 sgrow 196608 72 0 32595968 29.43
+24 partial 8192 sroll 196608 48 24 165863424 70.86
+25 partial 8192 slead 196608 72 0 21975040 31.24
+26 partial 32768 pmaster 786432 0 24 165863424 99.81
+27 partial 32768 ppoint 786432 0 24 165863424 101.92
+28 partial 32768 sgrow 786432 96 0 73940992 83.96
+29 partial 32768 sroll 786432 120 24 165863424 106.08
+30 partial 32768 slead 786432 144 0 53166080 82.85
+31 partial 65536 pmaster 1572864 0 24 165863424 211.38
+32 partial 65536 ppoint 1572864 0 24 165863424 173.36
+33 partial 65536 sgrow 1572864 120 0 156721152 159.54
+34 partial 65536 sroll 1572864 216 24 165863424 145.93
+35 partial 65536 slead 1572864 240 0 94654464 180.38
+36 partial 0 pmaster 12082936 0 44 600342528 1567.58
+37 partial 0 ppoint 12082936 0 44 600342528 1176.93
+38 partial 0 sgrow 12082936 288 0 600342528 1145.92
+39 partial 0 sroll 12082936 1560 24 600342528 1105.31
+40 partial 0 slead 12082936 1584 0 600342528 1018.02
+41 partial -1 pmaster 192 0 117 586752000 344.41
+42 partial -1 ppoint 192 0 117 586752000 166.52
+43 partial -1 sgrow 192 192 0 9592832 24.19
+44 partial -1 sroll 192 0 117 586752000 342.78
+45 partial -1 slead 192 192 0 9592832 27.78
+46 cold-data 1 pmaster 24 0 24 201326592 53.52
+47 cold-data 1 ppoint 24 0 24 201326592 46.76
+48 cold-data 1 sgrow 24 24 0 1572864 3.76
+49 cold-data 1 sroll 24 0 24 201326592 57.48
+50 cold-data 1 slead 24 24 0 1572864 3.75
+51 cold-data 0 pmaster 12082936 0 24 804380672 1304.62
+52 cold-data 0 ppoint 12082936 0 24 804380672 1067.42
+53 cold-data 0 sgrow 12082936 288 0 804380672 1314.03
+54 cold-data 0 sroll 12082936 1560 24 804380672 1085.64
+55 cold-data 0 slead 12082936 1584 0 804380672 1367.83
+56 warm 0 pmaster 12082936 0 0 0 1166.74
+data/pages/base/chainstate_snapshot/000287.ldb mismatched residency stage=0 missing=1 extra=0
+Traceback (most recent call last):
+  File "/workspace/work/lab/scans/src/fragment.py", line 81, in <module>
+    run()
+  File "/workspace/work/lab/scans/src/fragment.py", line 66, in run
+    nums=list(map(int,sp.check_output([executables[arm],str(stop)],input=stream).split()))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '[PosixPath('/workspace/work/tmp/tmpbjlr6pob/ppoint'), '0']' died with <Signals.SIGABRT: 6>.

@@ -10,7 +10,7 @@ def build(test,arm,folder):
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:tar.extractall(tree,filter='data')
     ldb=tree/'src/leveldb'
     sp.run(['g++',*(['-DORIGINAL'] if arm=='pmaster' else []),'-std=c++20','-O2','-pthread','-DLEVELDB_PLATFORM_POSIX=1','-I'+str(ldb),
-        '-I'+str(ldb/'include'),str(base/f'src/{test}.cc'),arm+'/libleveldb.a',
+        '-I'+str(ldb/'include'),str(test if isinstance(test,Path) else base/f'src/{test}.cc'),arm+'/libleveldb.a',
         'pages-build/src/libcrc32c.a','-o',exe],check=True)
     return exe
 if __name__=='__main__':

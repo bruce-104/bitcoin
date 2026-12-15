@@ -1,0 +1,52 @@
+--- a/src/masked.cc
++++ b/src/masked.cc
+@@ -38,6 +38,7 @@
+   }
+ };
+ Counts total;
++int budget=0;
+ struct Source : RandomAccessFile {
+   std::unique_ptr<RandomAccessFile> real;
+   std::unique_ptr<Table> table;
+@@ -53,6 +54,11 @@
+   }
+ #endif
+   Status Read(uint64_t pos,size_t n,Slice* result,char* scratch) const override {
++#ifndef ORIGINAL
++    // Only this file wrapper supplies exact hints. No counter is active
++    // during table opening, metadata selection or subsequent Next calls.
++    if(budget>0){--budget;Prefetch(pos,n);}
++#endif
+     ++total.blocks;total.logical+=n;
+     return real->Read(pos,n,result,scratch);
+   }
+@@ -142,8 +148,11 @@
+ long us(const timeval& t){return t.tv_sec*1000000L+t.tv_usec;}
+ }
+ int main(int argc,char**argv){
+-  assert(argc==2 && sysconf(_SC_PAGESIZE)==4096);
++  assert(argc==3 && sysconf(_SC_PAGESIZE)==4096);
+   int stop=std::stoi(argv[1]);
++  assert(stop<0);
++  std::string policy=argv[2];
++  int credit=policy=="first" ? 1 : policy=="each" ? INT32_MAX : 0;
+   int n;
+   assert(std::cin>>n && n>0);
+   InternalKeyComparator cmp(BytewiseComparator());
+@@ -164,9 +173,14 @@
+     Iter it(f.table->NewIterator(read));
+     if(stop<0){
+       for(const auto& target:f.targets){
++        budget=credit;
+         it->Seek(target);
+-        assert(it->Valid());
+-        total.take(*it);
++        budget=0;
++        for(int j=0;j < -stop;++j){
++          if(j)it->Next();
++          assert(it->Valid());
++          total.take(*it);
++        }
+       }
+     }else{
+       auto t=Clock::now();

@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 sha256sum --quiet -c SHA256SUMS
 bash ../pages/src/verify.sh
 python3 src/check_fragment.py
+python3 src/check_seeks.py
 python3 src/test_records.py
 python3 src/check.py
 python3 src/check_meter.py

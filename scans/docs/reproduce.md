@@ -47,6 +47,7 @@ bash lab/scans/src/series.sh
 RESTORED_GROW=1 bash lab/scans/src/post.sh
 python3 lab/scans/src/check.py
 python3 lab/scans/src/summary.py
+python3 lab/scans/src/tables.py
 python3 lab/scans/src/test_records.py
 python3 lab/scans/src/viewer.py
 node lab/scans/src/test_viewer.cjs
@@ -56,4 +57,4 @@ The restored bundle already contains the Grow commit. Setting RESTORED_GROW skip
 
 Native timers are serial. Turn off any other workloads you control during the series. `bash lab/scans/src/series.sh second` selects just one named group. If all four stopped states of a validation group exist but hashing was interrupted, the inherited [batch verifier](../../pages/src/run_batchcheck.py) can resume the stopped private clones. For example, from the common directory with the environment sourced, run `python3 lab/pages/src/run_batchcheck.py data/pages stock/bin/bitcoind lab/scans/results/replays/first-*` for the first group alone. The pressure groups use `data/steady`. The verifier frees the temporary clones after checking their endpoints. It never modifies the closed bases. The independent read-only RPC groups have no pending clones. `python3 lab/scans/src/check.py --partial` checks completed records during a series. A partial inventory cannot pass the final audit.
 
-`post.sh` runs the focused correctness checks, builds the diagnostic executable, runs the controlled table walks, runs a new four-arm 144-block group, replays the instrumented sessions, rehashes both fixtures and runs interrupted-write recovery on throwaway regtest nodes. The standalone tests should be rerun only in a separate measurement directory or with distinct output paths. The full [archive builder](../src/package.sh) requires a clean committed lab and a sealed `SHA256SUMS` file. It verifies the extracted results and clones the embedded lab bundle before creating an external checksum.
+`post.sh` runs the focused correctness checks, builds the diagnostic executable, runs the controlled table walks and isolated seek probes, runs a new four-arm 144-block group, replays the instrumented sessions, rehashes both fixtures and runs interrupted-write recovery on throwaway regtest nodes. The standalone tests should be rerun only in a separate measurement directory or with distinct output paths. The full [archive builder](../src/package.sh) requires a clean committed lab and a sealed `SHA256SUMS` file. It verifies the extracted results and clones the embedded lab bundle before creating an external checksum.

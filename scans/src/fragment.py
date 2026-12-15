@@ -44,6 +44,17 @@ def plan():
         for mode,stop in (runs if cycle%2 else runs[::-1]):
             for i in order:
                 yield cycle,mode,stop,arms[i]
+def timed(command,stream,folder,seq):
+    for attempt in range(1,5):
+        proc=sp.run(command,input=stream,capture_output=True)
+        if proc.returncode==75 and b'mismatched residency' in proc.stderr and not proc.stdout:
+            with (folder/'staging.log').open('a') as f:
+                print(seq,attempt,proc.stderr.decode().strip(),file=f)
+            continue
+        if proc.stderr:print(proc.stderr.decode(),file=sys.stderr)
+        proc.check_returncode()
+        return list(map(int,proc.stdout.split()))
+    raise RuntimeError(f'Unable to match residency before run {seq}')
 def run():
     items=data()
     folder=Path('data/pages/base/chainstate_snapshot')
@@ -63,7 +74,7 @@ def run():
                     stream+=f"{folder/name} {m['bytes']}\n".encode()+b
                 row=dict(seq=seq,cycle=cycle,mode=mode,stop=stop,arm=arm,utc=str(datetime.datetime.now(datetime.UTC)),
                     mask=by_mode[mode]['sha256'],archive=sha(Path(arm,'libleveldb.a')))
-                nums=list(map(int,sp.check_output([executables[arm],str(stop)],input=stream).split()))
+                nums=timed([executables[arm],str(stop)],stream,out,seq)
                 row.update(zip(measures,nums[:len(measures)],strict=True))
                 lat=nums[len(measures):]
                 assert len(lat)==(len(items) if stop>=0 else 0)

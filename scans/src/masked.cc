@@ -10,6 +10,7 @@
 #include <cassert>
 #include <chrono>
 #include <cstdio>
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <memory>
@@ -72,7 +73,9 @@ struct Source : RandomAccessFile {
       for(size_t i=0;i<wanted.size();){
         if(wanted[i]==0){++i;continue;}
         size_t j=i+1;
-        while(j<wanted.size() && wanted[j])++j;
+        // Bound the staging request so a long run is entirely submitted,
+        // even when the kernel caps a single WILLNEED request.
+        while(j<wanted.size() && wanted[j] && j-i<512)++j;
         assert(!posix_madvise(map+i*4096,(j-i)*4096,POSIX_MADV_WILLNEED));
         i=j;
       }
@@ -88,7 +91,7 @@ struct Source : RandomAccessFile {
         missing+=got[i]<wanted[i];extra+=got[i]>wanted[i];
       }
       std::cerr<<name<<" mismatched residency stage="<<stage<<" missing="<<missing<<" extra="<<extra<<"\n";
-      std::abort();
+      std::exit(75);  // retry in a new process before the timer starts
     }
     assert(munmap(map,len)==0 && close(fd)==0);
   }
