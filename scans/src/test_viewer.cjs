@@ -2,7 +2,7 @@
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict'), vm=require('node:vm');
 const html=fs.readFileSync(path.join(__dirname,'..','report.html'),'utf8');
 const targets={};
-for(const id of ['workload','baseline','metric','bars','context','title','matrix','rows','note']){
+for(const id of ['workload','baseline','metric','bars','context','title','matrix','columns','rows','note']){
   assert(html.includes('id="'+id+'"'));
   targets[id]={replaceChildren(...options){this.options=options;this.value=options[0].value}};
 }
@@ -13,7 +13,7 @@ const {baseline,workload,metric}=targets;
 for(let w of workload.options){
   workload.value=w.value;
   workload.onchange();
-  const masked=/^(partial|cold-data|warm)/.test(workload.value);
+  const masked=/^(partial|cold-data|warm|seek)/.test(workload.value);
   const count=masked?25:(workload.value==='growth'?4:8);
   assert.equal(baseline.options.length,masked?5:4);
   assert(metric.options.length>=10);
@@ -34,6 +34,6 @@ for(let w of workload.options){
     }
   }
 }
-assert.equal(workload.options.length,19);
+assert.equal(workload.options.length,23);
 assert(!html.includes('__RUNS__') && !/<script src=/.test(html));
 console.log('Verified',num,'workload, metric and reference settings.');

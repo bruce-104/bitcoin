@@ -31,19 +31,19 @@ tr:hover{background:#f5f9ed}.graph{width:34%;min-width:200px}.track{position:rel
 <p id="context"></p>
 <section aria-live="polite"><h2 id="title"></h2><div class="scroll"><table><thead><tr><th>Build</th><th class="graph">Zero to largest run</th><th>Median</th><th>Difference</th><th>Change</th><th>Range</th></tr></thead><tbody id="bars"></tbody></table></div>
 <div class="note" id="note"></div></section>
-<section><h2>Median by build</h2><div class="scroll"><table><thead><tr><th>Measurement</th><th>Master</th><th>Precise</th><th>Rolling</th><th>Lead</th><th>Grow</th></tr></thead><tbody id="matrix"></tbody></table></div></section>
+<section><h2>Median by build</h2><div class="scroll"><table><thead><tr id="columns"></tr></thead><tbody id="matrix"></tbody></table></div></section>
 <section><h2>Individual runs</h2><div class="scroll"><table><thead><tr><th>Run</th><th>Build</th><th>Value</th><th>Same-order reference</th><th>Difference</th><th>Change</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <footer>Master uses stock LevelDB. Precise hints a single point block. Rolling adds 512 KiB windows after four forward block crossings. Lead also hints up to 64 KiB on a seek. Grow doubles later windows to 4 MiB. The virtual device counts all guest activity. The initial two orders and the growing window follow-up are shown separately. These observations cannot establish physical media traffic, IBD performance or a reliable population effect. GB and MB are decimal. Peak RSS is the node high-water mark at the end of a phase.</footer>
 </main>
 <script>
 const data=__RUNS__;
-const names={pmaster:'Master',ppoint:'Precise',sroll:'Rolling',slead:'Lead',sgrow:'Grow'};
-const colors={pmaster:'#59747a',ppoint:'#1966a1',sroll:'#a15c18',slead:'#057358',sgrow:'#7753a0'};
+const names={pmaster:'Master',ppoint:'Precise',sroll:'Rolling',slead:'Lead',sgrow:'Grow',first:'First',each:'Each'};
+const colors={pmaster:'#59747a',ppoint:'#1966a1',sroll:'#a15c18',slead:'#057358',sgrow:'#7753a0',first:'#923b59',each:'#5b7514'};
 let arms=[];
 const $=id=>document.getElementById(id);
 const pick=$('workload'),metric=$('metric'),base=$('baseline');
 const labels={live:'After 144 blocks · full UTXO hash',validation:'144 blocks · validation only',both:'144 blocks · all measured phases',scan:'Fresh node · full UTXO hash',lookup:'Fresh node · 16,384 point RPCs',pressure:'36 blocks · memory pressure',
-growth:'Follow-up · growing window',partial1:'Table test · first entry',partial128:'Table test · 128 entries',partial512:'Table test · 512 entries',partial4096:'Table test · 4,096 entries',partial8192:'Table test · 8,192 entries',partial32768:'Table test · 32,768 entries',partial65536:'Table test · 65,536 entries',partial0:'Table test · full walk','partial-1':'Table test · eight seeks','cold-data1':'Table test · first entry, cold data','cold-data0':'Table test · full walk, cold data',warm0:'Table test · full walk, warm data'};
+growth:'Follow-up · growing window',partial1:'Table test · first entry',partial128:'Table test · 128 entries',partial512:'Table test · 512 entries',partial4096:'Table test · 4,096 entries',partial8192:'Table test · 8,192 entries',partial32768:'Table test · 32,768 entries',partial65536:'Table test · 65,536 entries',partial0:'Table test · full walk','partial-1':'Table test · eight seeks','cold-data1':'Table test · first entry, cold data','cold-data0':'Table test · full walk, cold data',warm0:'Table test · full walk, warm data',seek1:'Seek probes · single entry',seek128:'Seek probes · 128 entries',seek512:'Seek probes · 512 entries',seekcold:'Seek probes · single entry, cold data'};
 const notes={
 growth:'Exploratory follow-up on 144 blocks and the live hash. One run per build in this group. Grow was designed after the first eight scans. The first 12 measurements cover the scan. Validation and the combined phases are listed separately.',
 live:'The same daemon hashes the full UTXO set after validating blocks 965,145–965,288. The cache gaps were recorded immediately before the RPC. Master paid for most reads earlier.',
@@ -52,6 +52,9 @@ both:'Same eight sessions as validation and live scan. The measured total adds s
 pressure:'Blocks 965,001–965,036 with a 64 MiB database cache and 8 GiB of temporary anonymous memory held outside Bitcoin Core.',
 lookup:'Each fresh node answers the same 128 batches of 128 gettxout requests. The mean per query includes RPC overhead. Batch p95 describes a group of 128 queries.',
 scan:'Each node starts with cold source tables at 965,000 and a 64 MiB database cache. The hash covers 165,734,792 UTXOs. The RPC clock starts after launch.'};
+for(const mode of ['seek1','seek128','seek512','seekcold']){
+ notes[mode]='Test-only file wrapper. For 192 synthetic iterator seeks, First hints the first block and Each hints every block needed to position. Neither hints during subsequent Next calls. Lead uses the native 64 KiB start. '+(mode==='seekcold'?'Only file tails start resident.':'The initial mask comes from an earlier real validation.');
+}
 const native=[['wall_s','Wall time · s'],['cpu_s','CPU · s'],['system_s','Kernel CPU · s'],['user_s','User CPU · s'],['read_bytes','Process reads · GB',1e9],['device_reads','Guest requests'],['device_read_bytes','Guest reads · GB',1e9],['write_bytes','Process writes · MB',1e6],['major','Major faults'],['minor','Minor faults'],['peak_MiB','Peak RSS · MiB'],['cg_workingset_refault_file','File refaults']];
 const opening=[['startup_s','Startup · s'],['pre_read_bytes','Before timing · GB',1e9],['through_last_read_bytes','Since launch · GB',1e9],['stop_s','Shutdown · s']];
 const specs={
@@ -92,8 +95,9 @@ function display(){
  const v=xx(a),m=median(v);
  return `<tr class="${a===b?'ref':''}"><th>${chip(a)}</th><td class="graph"><div class="track"><span class="bar" style="width:${99*m/max}%;background:${colors[a]}"></span>${v.map(n=>'<span class="point" style="left:'+Math.max(0.7,99*n/max)+'%"></span>').join('')}</div></td><td>${fmt(m)}</td><td>${signed(m-ref)}</td><td>${pct(m,ref)}</td><td>${fmt(Math.min(...v))} – ${fmt(Math.max(...v))}</td></tr>`
  }).join('');
- $('note').textContent=(xx(b).length===1?'Single observations only. ':'Bars show medians. Vertical marks show the '+xx(b).length+' individual runs per build. ')+'Changes use the selected reference. A dash indicates an untested build or a zero denominator.';
- $('matrix').innerHTML=fields.map(([key,title,u=1])=>`<tr class="${key===k?'selected':''}"><th>${title}</th>${Object.keys(names).map(a=>'<td>'+(arms.includes(a)?fmt(median(xx(a,key,u))):'—')+'</td>').join('')}</tr>`).join('');
+ $('note').textContent=(xx(b).length===1?'Single observations only. ':'Bars show medians. Vertical marks show the '+xx(b).length+' individual runs per build. ')+'Changes use the selected reference. A dash indicates a zero denominator.';
+ $('columns').innerHTML='<th>Measurement</th>'+arms.map(a=>'<th>'+names[a]+'</th>').join('');
+ $('matrix').innerHTML=fields.map(([key,title,u=1])=>`<tr class="${key===k?'selected':''}"><th>${title}</th>${arms.map(a=>'<td>'+fmt(median(xx(a,key,u)))+'</td>').join('')}</tr>`).join('');
  $('rows').innerHTML=list.map(r=>{
  const v=r[k]/scale,paired=list.find(other=>other.arm===b&&other.tag===r.tag)[k]/scale;
  return `<tr class="${r.arm===b?'ref':''}"><th>${r.tag}</th><td>${chip(r.arm)}</td><td>${fmt(v)}</td><td>${fmt(paired)}</td><td>${signed(v-paired)}</td><td>${pct(v,paired)}</td></tr>`

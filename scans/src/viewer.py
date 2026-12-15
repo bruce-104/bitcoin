@@ -17,13 +17,16 @@ for r in read(out/'runs.csv'):
               'scan_cg_workingset_refault_file combined_wall_s combined_cpu_s combined_read_bytes combined_device_reads').split():
         if r.get(k):data[k]=float(r[k])
     rows.append(data)
-for r in read(out/'fragment/runs.csv'):
-    data=dict(arm=r['arm'],mode=r['mode']+r['stop'],tag='cycle '+r['cycle'],id='mask '+r['seq'])
+for r in read(out/'fragment/runs.csv')+read(out/'seeks/runs.csv'):
+    if 'length' in r:
+        data=dict(arm=r['arm'],mode='seek'+('cold' if r['mode']=='cold-data' else r['length']),tag='cycle '+r['cycle'],id='seek '+r['seq'])
+    else:
+        data=dict(arm=r['arm'],mode=r['mode']+r['stop'],tag='cycle '+r['cycle'],id='mask '+r['seq'])
     for k in ('wall_ns user_us system_us cpu_us read_B guest_requests guest_B settled_requests settled_B major minor blocks '
               'logical_B hints hinted_B entries payload_B median_first_ns first_total_ns').split():
         if r.get(k):data[k]=float(r[k])
     rows.append(data)
-assert len({r['id'] for r in rows})==len(rows)==336
+assert len({r['id'] for r in rows})==len(rows)==436
 doc=(base/'src/viewer.html').read_text().replace('__RUNS__',json.dumps(rows,separators=(',',':'),allow_nan=False))
 (base/'report.html').write_text(doc)
 print('Embedded',len(rows),'native and diagnostic observations.')
