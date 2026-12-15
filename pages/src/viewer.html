@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitcoin Core · Selective read-ahead results</title>
+<style>
+:root{color-scheme:light;--ink:#152e3c;--muted:#415d69;--line:#d8e2e5;--paper:#f1f5f6;--good:#00644f;--bad:#9d3b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1180px;margin:auto;padding:22px 32px}header{background:#102d3a;color:#fff;border-bottom:5px solid #28b4a2}
+h1{font-size:clamp(1.75rem,4vw,2.6rem);margin:.15em 0;letter-spacing:-.04em}h2{font-size:1.2em;margin:0 0 .25em}
+header p{color:#c2dbe1;margin:0 0 8px}.label{font-weight:720;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:#78ddcd}
+nav{display:flex;gap:14px;flex-wrap:wrap}label{display:grid;font-weight:600;font-size:.84rem;color:var(--muted);gap:4px;flex:1 1 195px}
+select{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:white;border:1px solid #96acb2;padding:9px;border-radius:5px}
+section{background:white;border:1px solid var(--line);border-radius:9px;padding:20px;margin:15px 0;overflow-x:auto}p{margin:.4em 0}
+.note,small{color:var(--muted);font-size:.9rem}.up{color:var(--bad)}.down{color:var(--good)}table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:right;padding:9px;border-bottom:1px solid var(--line);font-size:.91rem}th{font-weight:650}td:first-child,th:first-child{text-align:left}
+thead th{color:var(--muted);font-size:.83rem}tr:last-child td{border:none}tr.base{background:#eef4f7}
+.track{width:36%}.track div{height:15px;background:#eef4f7;border-radius:3px}.track span{display:block;height:100%;border-radius:3px}
+#context{margin:15px 0 0}.line{border-radius:3px;display:inline-block;width:10px;height:10px;margin-right:7px}
+details{margin:18px 0}summary{cursor:pointer;font-weight:bold}svg{display:block;width:100%;min-width:520px;max-height:340px}svg text{font:14px system-ui;fill:#415d69}
+footer{padding:0 0 20px}code{font-size:.9em}button:focus,select:focus,summary:focus{outline:3px solid #008783;outline-offset:3px}
+@media(max-width:650px){main,header>div{padding:16px}section{padding:13px}td,th{padding:7px}.track{min-width:110px}}
+</style>
+<header><div>
+<div class="label">Bitcoin Core &nbsp; / &nbsp; LevelDB research</div>
+<h1>How much does a wider first read cost?</h1>
+<p>Four native builds on one Linux VM &nbsp;·&nbsp; master <code>f1a8c07a</code> &nbsp;·&nbsp; real mainnet blocks</p>
+</div></header>
+<main>
+<nav aria-label="Comparison controls">
+<label>Workload<select id="workload"></select></label>
+<label>Compare with<select id="baseline"></select></label>
+<label>Metric<select id="metric"></select></label>
+</nav>
+<p id="context" class="note"></p>
+<section aria-live="polite"><h2 id="title"></h2><p class="note">Bars start at zero. A negative change means less of the selected quantity.</p>
+<table><thead><tr><th>Build</th><th class="track">Median</th><th>Value</th><th>Change</th><th>Change %</th><th>Min – max</th></tr></thead>
+<tbody id="bars"></tbody></table><p id="outcomes" class="note"></p></section>
+<section><h2>Validation medians</h2><p class="note">CPU covers all threads. Each column is a separate median. Storage requests cover the whole guest.</p>
+<table><thead><tr><th>Build</th><th>Runs</th><th>Wall s</th><th>CPU s</th><th>Kernel s</th><th>Read GB</th><th>Guest requests</th><th>Peak MiB</th><th>File refaults</th></tr></thead>
+<tbody id="matrix"></tbody></table></section>
+<section><h2>Time through each block</h2><p class="note">Cumulative validation seconds by block. Thin lines are individual runs. The scan is outside these curves.</p>
+<div id="plot"></div><p id="legend" class="note"></p></section>
+<section><h2>Individual runs in execution order</h2><p class="note" id="detail"></p>
+<table><thead><tr><th>Build</th><th>Round</th><th>Value</th><th>Paired change</th><th>Wall s</th><th>CPU s</th><th>Read GB</th><th>Guest requests</th></tr></thead>
+<tbody id="rows"></tbody></table></section>
+<details open><summary>How the four builds differ</summary>
+<p><strong>Master</strong> uses its ordinary kernel read-ahead. <strong>Precise</strong> uses the exact Linux point-prefetch patch from LevelDB subtree PR 70. <strong>Ordered</strong> also stages groups of up to twelve prevout inputs. <strong>Batch open</strong> adds one initial contiguous read hint for a staged table cache miss. It asks for a fifth of the table, capped at 6 MiB. Subsequent point hints stay exact.</p>
+</details>
+<footer class="note">All data are embedded for offline use. Process read GB are decimal Linux storage bytes. Guest requests do not measure physical media. The guest read-ahead setting is 8 MiB. Peak process RSS includes reclaimable mapped pages. The 144-block restart shares 99.67% of source table bytes with the original fixture. The small sample sizes limit precision. The full archive contains patch files, raw logs, test evidence and counter definitions.</footer>
+</main>
+<script>
+'use strict';
+const runs=__RUNS__;
+const arms={pmaster:['Master','#526974'],ppoint:['Precise','#3865ae'],pordered:['Ordered','#037f75'],pbulk:['Batch open','#b56324']};
+const modes={
+  cold:['288 blocks · Cold','965,001–965,288 · 1,216,665 transactions · Default database cache · Opposite orders'],
+  pressure:['36 blocks · Pressure','965,001–965,036 · 171,454 transactions · 64 MiB database cache · 8 GiB held by the harness · Opposite orders'],
+  later:['144 blocks · Live scan','965,145–965,288 · 637,198 transactions · Later cold restart · Default database cache · Full UTXO hash in the same node after validation'],
+  warm:['288 blocks · Warm','965,001–965,288 · Default database cache · One warm screening run per build']
+};
+const metrics={
+ device_reads:['Guest read requests',1,1],read_bytes:['Process reads in GB',1e9,4],cpu_s:['Process CPU seconds',1,3],
+ system_s:['Kernel CPU seconds',1,3],wall_s:['Elapsed seconds',1,3],first36_s:['First 36 blocks in seconds',1,3],
+ peak_MiB:['Peak RSS in MiB',1,1],anon_MiB:['Anonymous RSS at end in MiB',1,1],file_MiB:['File RSS at end in MiB',1,1],
+ cg_workingset_refault_file:['Cgroup file refaults',1,1],minor:['Minor faults',1,1],major:['Major faults',1,1],
+ prevout_cpu_s:['Prevout CPU seconds',1,3],role_prevout_voluntary:['Voluntary prevout switches',1,1],
+ device_read_bytes:['Guest reads in GB',1e9,4],write_bytes:['Process writes in MB',1e6,3],
+ scan_wall_s:['Live scan seconds',1,3],scan_cpu_s:['Live scan CPU seconds',1,3],
+ scan_device_reads:['Live scan guest read requests',1,1],scan_read_bytes:['Live scan process reads in GB',1e9,5],
+ missing_spans:['Missing spans before scan',1,1],combined_wall_s:['Validation and scan seconds',1,3],
+ combined_cpu_s:['Validation and scan CPU seconds',1,3],combined_read_bytes:['Combined process reads in GB',1e9,4],
+ combined_device_reads:['Combined guest read requests',1,1]
+};
+const el=id=>document.getElementById(id);
+const mode=el('workload'),base=el('baseline'),metric=el('metric');
+const keys=Object.keys(arms);
+const fmt=(n,d=2)=>n.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+const med=a=>{const v=a.slice().sort((a,b)=>a-b);return (v[Math.floor((v.length-1)/2)]+v[Math.floor(v.length/2)])/2};
+const delta=(n,d)=>'<span class="'+(n<0?'down':'up')+'">'+(n>0?'+':'')+fmt(n,d)+'</span>';
+const pct=(a,b)=>b?delta((a/b-1)*100,2)+'%':'—';
+const tag=a=>'<span class="line" style="background:'+arms[a][1]+'"></span>'+arms[a][0];
+const tr=(a,cols)=>'<tr class="'+(a===base.value?'base':'')+'"><td>'+tag(a)+'</td>'+cols.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+function choose(s,v){s.replaceChildren(...Object.entries(v).map(([k,x])=>new Option(x[0],k)))}
+function draw(){
+ const a=base.value,k=metric.value,[label,scale,dp]=metrics[k],data=runs.filter(r=>r.mode===mode.value);
+ const item=x=>data.filter(r=>r.arm===x), nums=x=>item(x).map(r=>r[k]/scale),val=x=>med(nums(x));
+ const ref=val(a),max=Math.max(...keys.map(val)),main=['wall_s','cpu_s','system_s','read_bytes','device_reads','peak_MiB','cg_workingset_refault_file'];
+ const peer=r=>data.find(q=>q.tag===r.tag&&q.arm===a);
+ el('context').textContent=modes[mode.value][1];
+ el('title').textContent=label+' compared with '+arms[a][0];
+ el('bars').innerHTML=keys.map(x=>{
+   let v=val(x),ns=nums(x),bar='<div><span style="width:'+(max?100*v/max:0)+'%;background:'+arms[x][1]+'"></span></div>';
+   let range=ns.length>1?fmt(Math.min(...ns),dp)+' – '+fmt(Math.max(...ns),dp):'One run';
+   return tr(x,[bar,fmt(v,dp),x===a?'Base':delta(v-ref,dp),x===a?'—':pct(v,ref),range]).replace('<td><div>','<td class="track"><div>');
+ }).join('');
+ el('matrix').innerHTML=keys.map(x=>tr(x,[item(x).length,...main.map(m=>fmt(med(item(x).map(r=>r[m]))/metrics[m][1],metrics[m][2]))])).join('');
+ el('outcomes').textContent='Lower values than '+arms[a][0]+' by matched round · '+keys.filter(x=>x!==a).map(x=>arms[x][0]+' '+item(x).filter(r=>r[k]<peer(r)[k]).length+'/'+item(x).length).join(' · ');
+ el('detail').textContent=label+'. Matched changes compare to '+arms[a][0]+' in the same round.';
+ el('rows').innerHTML=data.map(r=>tr(r.arm,[r.tag,fmt(r[k]/scale,dp),r.arm===a?'—':pct(r[k],peer(r)[k]),fmt(r.wall_s,3),fmt(r.cpu_s,2),fmt(r.read_bytes/1e9,4),fmt(r.device_reads,0)])).join('');
+ let N=data[0].times.length,upper=5*Math.ceil(Math.max(...data.map(r=>r.wall_s))/5);
+ let svg='<svg viewBox="0 0 940 275" role="img" aria-label="Cumulative validation time by block">';
+ for(let i=0;i<=4;i++){
+   const y=238-54*i,x=60+210*i;
+   svg+='<path stroke="#dde6ea" d="M60 '+y+'H900"/><text x="52" text-anchor="end" y="'+(y+5)+'">'+fmt(upper*i/4,1)+'s</text><text text-anchor="middle" x="'+x+'" y="262">'+N*i/4+'</text>';
+ }
+ for(let r of data)svg+='<polyline fill="none" stroke="'+arms[r.arm][1]+'" stroke-width="'+(r.arm===a?2.9:1.85)+'" opacity="0.82" points="60,238 '+r.times.map((s,i)=>(60+(i+1)*840/N).toFixed(1)+','+(238-216*s/upper).toFixed(1)).join(' ')+'"/>';
+ el('plot').innerHTML=svg+'</svg>';el('legend').innerHTML=keys.map(tag).join(' &nbsp; ');
+}
+function update(){const prior=metric.value,chosen=runs.find(r=>r.mode===mode.value);choose(metric,Object.fromEntries(Object.entries(metrics).filter(([k])=>k in chosen)));if(prior in chosen)metric.value=prior;draw()}
+choose(mode,modes);choose(base,arms);base.value='pordered';mode.onchange=update;base.onchange=draw;metric.onchange=draw;update();
+</script>
+</html>
