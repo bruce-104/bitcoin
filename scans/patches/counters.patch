@@ -1,0 +1,104 @@
+--- a/src/leveldb/table/two_level_iterator.cc
++++ b/src/leveldb/table/two_level_iterator.cc
+@@ -1,3 +1,4 @@
++#include "probe.h"
+ // Copyright (c) 2011 The LevelDB Authors. All rights reserved.
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file. See the AUTHORS file for names of contributors.
+@@ -142,9 +143,19 @@
+   const uint64_t start = std::max(end_, block.offset());
+   if (start >= scan_.limit) return;
+   bytes = static_cast<size_t>(std::min<uint64_t>(bytes, scan_.limit - start));
++  const bool first = bytes <= (64U << 10) && end_ == 0 && remaining_ == 4;
++  // Diagnostic toggles only. Triggered before updating the high-water mark.
++  if (getenv("LAB_NO_SCAN") || (first && getenv("LAB_NO_INITIAL"))) return;
++  auto& p=ra_lab::probe();
++  static const int log = open(getenv("LAB_RANGES"),O_WRONLY|O_CREAT|O_APPEND|O_EXCL,0600);
++  if (log < 0 || dprintf(log, "%s\t%llu\t%zu\t%d\n",
++        scan_.file->GetName().c_str(), static_cast<unsigned long long>(start), bytes, int(first))<0) abort();
++  p.add(17);
++  p.add(18,bytes);
++  if (first) { p.add(19); p.add(20,bytes); }
+   scan_.file->Prefetch(start, bytes);
+   end_ = start + bytes;
+-  if (bytes == window_) window_ = std::min(2 * window_, 4U << 20);
++  if (getenv("LAB_GROW") && bytes == window_) window_ = std::min(2 * window_, 4U << 20);
+ }
+ 
+ void TwoLevelIterator::SkipEmptyDataBlocksForward(bool advancing) {
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -1,3 +1,4 @@
++#include "probe.h"
+ // Copyright (c) 2011 The LevelDB Authors. All rights reserved.
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file. See the AUTHORS file for names of contributors.
+@@ -173,6 +174,7 @@
+ 
+   Status Read(uint64_t offset, size_t n, Slice* result,
+               char* scratch) const override {
++    ra_lab::probe().add(2); ra_lab::probe().add(3,n);
+     int fd = fd_;
+     if (!has_permanent_fd_) {
+       fd = ::open(filename_.c_str(), O_RDONLY | kOpenBaseFlags);
+@@ -240,6 +242,7 @@
+       return PosixError(filename_, EINVAL);
+     }
+ 
++    ra_lab::probe().add(0); ra_lab::probe().add(1,n);
+     *result = Slice(mmap_base_ + offset, n);
+     return Status::OK();
+   }
+@@ -256,7 +259,11 @@
+     const size_t end = off + std::min(n, length_ - off);
+     // The kernel reads these pages and nothing around them. The page fault
+     // that follows finds them in the page cache, so it reads nothing more.
+-    ::posix_madvise(mmap_base_ + start, end - start, POSIX_MADV_WILLNEED);
++    auto& count = ra_lab::probe();
++    count.add(21);
++    count.add(22, end - start);
++    count.add(23, n);
++    if (::posix_madvise(mmap_base_ + start, end - start, POSIX_MADV_WILLNEED)) count.add(24);
+   }
+ #endif
+ 
+@@ -286,6 +293,7 @@
+   }
+ 
+   Status Append(const Slice& data) override {
++    ra_lab::probe().add(4); ra_lab::probe().add(5,data.size());
+     size_t write_size = data.size();
+     const char* write_data = data.data();
+ 
+@@ -557,6 +565,7 @@
+     if (status.ok()) {
+       void* mmap_base =
+           ::mmap(/*addr=*/nullptr, file_size, PROT_READ, MAP_SHARED, fd, 0);
++      ra_lab::probe().map(filename,mmap_base,file_size,mmap_base==MAP_FAILED?errno:0);
+       if (mmap_base != MAP_FAILED) {
+         *result = new PosixMmapReadableFile(filename,
+                                             reinterpret_cast<char*>(mmap_base),
+--- a/src/leveldb/db/db_impl.cc
++++ b/src/leveldb/db/db_impl.cc
+@@ -1,3 +1,4 @@
++#include "probe.h"
+ // Copyright (c) 2011 The LevelDB Authors. All rights reserved.
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file. See the AUTHORS file for names of contributors.
+@@ -1153,6 +1154,8 @@
+   mem->Unref();
+   if (imm != nullptr) imm->Unref();
+   current->Unref();
++  auto& p = ra_lab::probe();
++  if(dbname_==p.db){p.add(6);p.add(7,key.size());if(s.ok()){p.add(8,value->size());p.add(15);}}
+   return s;
+ }
+ 
+@@ -1195,6 +1198,7 @@
+ }
+ 
+ Status DBImpl::Write(const WriteOptions& options, WriteBatch* updates) {
++  if(updates && dbname_==ra_lab::probe().db) {ra_lab::probe().add(9,WriteBatchInternal::ByteSize(updates));ra_lab::probe().add(16);}
+   Writer w(&mutex_);
+   w.batch = updates;
+   w.sync = options.sync;

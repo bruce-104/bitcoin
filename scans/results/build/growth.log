@@ -1,0 +1,63 @@
+Switched to a new branch 'research/sgrow'
+[research/sgrow c615c9d] research: double the scan window only after issuing each full range
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+/workspace/work/lab/scans/patches/scans.bundle is okay
+The bundle contains these 4 refs:
+ebb1bb701e869c09baf745f4efc122d7b165a71c refs/heads/research/ppoint
+f6c01e6028438f2372a4553bf5f15ecfde70e575 refs/heads/research/sroll
+9f06e6d3d32af7a35bd64f16c26b5e7583e73860 refs/heads/research/slead
+c615c9d04176755d543d1aff2979f31233ea44a8 refs/heads/research/sgrow
+The bundle requires this ref:
+f1a8c07a0728a37819f29d5d2fd3d856e948f981 
+The bundle uses this hash algorithm: sha1
+Already on 'research/sgrow'
+ninja: Entering directory `pages-build'
+[1/6] Generating bitcoin-build-info.h
+qa/script_assets_test.json: OK
+Running 853 test cases...
+Running 853 test cases...
+
+Test module "Bitcoin Core Test Suite" has passed with:
+  853 test cases out of 853 passed
+  26993323 assertions out of 26993323 passed
+
+
+TEST                            | STATUS    | DURATION
+
+feature_assumeutxo.py           | ✓ Passed  | 15 s
+feature_block.py                | ✓ Passed  | 29 s
+feature_reindex.py              | ✓ Passed  | 4 s
+feature_utxo_abort_on_error.py  | ✓ Passed  | 1 s
+feature_utxo_set_hash.py        | ✓ Passed  | 1 s
+rpc_blockchain.py --v1transport | ✓ Passed  | 9 s
+rpc_blockchain.py --v2transport | ✓ Passed  | 8 s
+rpc_dumptxoutset.py             | ✓ Passed  | 0 s
+rpc_invalidateblock.py          | ✓ Passed  | 1 s
+rpc_scantxoutset.py             | ✓ Passed  | 3 s
+
+ALL                             | ✓ Passed  | 71 s (accumulated) 
+Runtime: 38 s
+
+    Start  2: fault_injection_test
+1/5 Test  #2: fault_injection_test .............   Passed    0.46 sec
+    Start 11: db_test
+2/5 Test #11: db_test ..........................   Passed   53.27 sec
+    Start 15: recovery_test
+3/5 Test #15: recovery_test ....................   Passed    0.05 sec
+    Start 22: table_test
+4/5 Test #22: table_test .......................   Passed    0.56 sec
+    Start 30: env_posix_test
+5/5 Test #30: env_posix_test ...................   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  54.39 sec
+Already on 'research/sgrow'
+ninja: Entering directory `pages-build'
+[1/6] Generating bitcoin-build-info.h
+Verified pmaster f1a8c07a0728a37819f29d5d2fd3d856e948f981 0 0 0 0
+Verified ppoint ebb1bb701e869c09baf745f4efc122d7b165a71c 34 1 75 3
+Verified sroll f6c01e6028438f2372a4553bf5f15ecfde70e575 92 10 75 3
+Verified slead 9f06e6d3d32af7a35bd64f16c26b5e7583e73860 94 10 75 3
+Verified sgrow c615c9d04176755d543d1aff2979f31233ea44a8 96 10 75 3
+Independent reader 65b5cbedd907457fc8ae0af7a7d91093c1d038ee2350ac84eeda9278e29bcb07

@@ -1,0 +1,28 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/work/scan-ldb
+ninja: Entering directory `scan-ldb'
+[1/8] Building CXX object CMakeFiles/leveldb.dir/table/two_level_iterator.cc.o
+[2/8] Building CXX object CMakeFiles/leveldb.dir/table/table.cc.o
+[3/8] Linking CXX static library libleveldb.a
+[4/8] Linking CXX executable db_test
+[5/8] Linking CXX executable fault_injection_test
+[6/8] Linking CXX executable recovery_test
+[7/8] Linking CXX executable table_test
+[8/8] Linking CXX executable env_posix_test
+Internal ctest changing into directory: /workspace/work/scan-ldb
+Test project /workspace/work/scan-ldb
+    Start  2: fault_injection_test
+1/5 Test  #2: fault_injection_test .............   Passed    0.46 sec
+    Start 11: db_test
+2/5 Test #11: db_test ..........................   Passed   53.27 sec
+    Start 15: recovery_test
+3/5 Test #15: recovery_test ....................   Passed    0.05 sec
+    Start 22: table_test
+4/5 Test #22: table_test .......................   Passed    0.56 sec
+    Start 30: env_posix_test
+5/5 Test #30: env_posix_test ...................   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  54.39 sec

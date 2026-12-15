@@ -16,3 +16,9 @@ PASS slead, four crossings, clipped range, seeks, reversal, ignored advice, chec
 PASS slead, four crossings, clipped range, seeks, reversal, ignored advice, checksum and I/O failures, six concurrent readers
 PASS slead, four crossings, clipped range, seeks, reversal, ignored advice, checksum and I/O failures, six concurrent readers
 PASS slead, four crossings, clipped range, seeks, reversal, ignored advice, checksum and I/O failures, six concurrent readers
+sgrow af42cfe86435d105f805c4acba3eedebb3012209bcfcf879a576ce0af7db84ff
+PASS sgrow, four crossings, clipped range, seeks, reversal, ignored advice, checksum and I/O failures, six concurrent readers
+PASS sgrow, four crossings, clipped range, seeks, reversal, ignored advice, checksum and I/O failures, six concurrent readers
+PASS sgrow, four crossings, clipped range, seeks, reversal, ignored advice, checksum and I/O failures, six concurrent readers
+PASS sgrow, four crossings, clipped range, seeks, reversal, ignored advice, checksum and I/O failures, six concurrent readers
+PASS sgrow, four crossings, clipped range, seeks, reversal, ignored advice, checksum and I/O failures, six concurrent readers
