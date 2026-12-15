@@ -27,8 +27,9 @@ The default public LevelDB method iterates scalar Gets. A caller needing a consi
 | Ordered 12 | 12 | 12 in Core | Exact |
 | Ordered 48 | 48 | 16 in Core | Exact |
 | Ordered 12 + delay | 12 | 12 in Core | Delayed |
+| Delay + cleanup | 12 | 12 in Core | Delayed |
 
-Grouped serial retains the cache batching, request arrays, snapshot and publication pattern. It passes a null pending pointer so that a hint is followed by its own read. Ordered 48 changes claim size and can fill all sixteen LevelDB slots, confounding these two effects. Eight workers can claim up to 96 inputs in Ordered 12 and 384 in Ordered 48. Actual reads are affected by cache hits, filters and multi-table lookups. These are upper bounds on application work. They do not describe device queue depth.
+The cleanup changes when an existing coin output is reset. Its LevelDB archive is identical to the delayed build. Grouped serial retains the cache batching, request arrays, snapshot and publication pattern. It passes a null pending pointer so that a hint is followed by its own read. Ordered 48 changes claim size and can fill all sixteen LevelDB slots, confounding these two effects. Eight workers can claim up to 96 inputs in Ordered 12 and 384 in Ordered 48. Actual reads are affected by cache hits, filters and multi-table lookups. These are upper bounds on application work. They do not describe device queue depth.
 
 The [delayed rule](../patches/fifo12defer.patch) is identical to the [earlier policy](../../pointcost/patches/defer.patch). At the 512th eligible point hint on a mapped file a relaxed atomic counter allows one caller to request up to one eighth of the file, capped at 3 MiB and clipped to EOF. A longer underlying read remains covered. Earlier and later hints stay precise. No extra syscall is required for the wider range. Table reopening resets the count. The counter is neither an eviction sensor nor a memory-pressure signal. Other mapped LevelDB point workloads can also trigger it.
 

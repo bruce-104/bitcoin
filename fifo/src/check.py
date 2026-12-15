@@ -1,5 +1,5 @@
 """Full offline verification of the staged point lookup cohort. No checkout or full node needed."""
-import collections,csv,gzip,hashlib,json,re,statistics,struct,sys
+import collections,csv,gzip,re,sys
 from pathlib import Path
 if not __debug__:raise RuntimeError('Assertions required')
 project=Path(__file__).resolve().parents[1]
@@ -8,8 +8,9 @@ sys.path.insert(0,str(project.parent/'followup/src'))
 import report as old
 import measure
 from after import transition
-after_rows=[]
+from replay import account
 import checkpoints
+after_rows=[]
 progress_rows=[]
 read=old.read
 sha=old.prior.hashfile
@@ -26,6 +27,11 @@ def runfiles():
               'fifoserial':(351,57),'fifo12defer':(360,57),'fifo12tidy':(362,57)}
     assert set(arms)==set(expected) and len(set(arms.values()))==len(arms)
     trees=(res/'tests/trees.log').read_text()
+    assert trees==(res/'tests/trees-recheck.log').read_text()
+    assert '9cbb313207efe4cb5a72134e82daa72c2477633a' in trees
+    builds={r['arm']:r for r in records(bfile)}
+    assert builds['fifo12defer']['archive']==builds['fifo12tidy']['archive']
+    assert builds['fifo12']['archive']==builds['fifo48']['archive']
     point=oldcontrols['point']['commit']
     first=next(b['commit'] for b in records(bfile) if b['arm']=='fifo12')
     delay=next(b['commit'] for b in records(bfile) if b['arm']=='fifo12defer')
@@ -53,6 +59,7 @@ def runfiles():
             assert args==([f'-prevoutfetchthreads={expected}'] if expected else [])
             r['workers']=expected or 8
             log=gzip.open(f.parent/'debug.log.gz','rb').read().decode()
+            assert account(log)==d['work_all']
             assert f"Block input prevout fetching uses {r['workers']} additional threads" in log
             assert r['ballast_mib']==int(options.get('--ballast',0))
             assert r['dbcache']==('64' if r['blocks']==36 else 'default')

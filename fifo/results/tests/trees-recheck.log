@@ -1,0 +1,25 @@
+qa/script_assets_test.json: OK
+checked latest 9cbb313207efe4cb5a72134e82daa72c2477633a 0 0 0 0
+checked point 68df0982e77cb40cb1a6a1cf582a20af48d635a9 34 1 75 3
+checked defer 849b7e24fd0cbacc675098cbe825034d129f63d5 43 1 75 3
+checked pipeline12 8623e34711a54b2434ab08ad9c05127377985099 104 1 75 3
+checked pipeline12defer 9cbce835a457ebc31c6a165e0b202e4adadc0507 113 1 75 3
+checked fifo12 8f89e8e93fc1e50944e045c30f8adcab5cb769f3 351 57 130 3
+checked fifoserial 87233b79f0bbc6c2f02cb84b7f99d6fd445ea854 351 57 130 3
+checked fifo48 cbedcf114f456f5c0e027ca0213b5399339688c1 351 57 130 3
+checked fifo12defer 604e2ebc4625b95eca717c31a5d911016a55c836 360 57 130 3
+checked fifo12tidy e498c1982eab20208fdb19c16039cce8b2f35f7d 362 57 130 3
+/workspace/work/lab/fifo/patches/fifo.bundle is okay
+The bundle contains these 9 refs:
+68df0982e77cb40cb1a6a1cf582a20af48d635a9 refs/heads/research/leveldb-point
+849b7e24fd0cbacc675098cbe825034d129f63d5 refs/heads/research/point-defer
+8623e34711a54b2434ab08ad9c05127377985099 refs/heads/research/pipeline12
+9cbce835a457ebc31c6a165e0b202e4adadc0507 refs/heads/research/pipeline12defer
+8f89e8e93fc1e50944e045c30f8adcab5cb769f3 refs/heads/research/fifo12
+87233b79f0bbc6c2f02cb84b7f99d6fd445ea854 refs/heads/research/fifoserial
+cbedcf114f456f5c0e027ca0213b5399339688c1 refs/heads/research/fifo48
+604e2ebc4625b95eca717c31a5d911016a55c836 refs/heads/research/fifo12defer
+e498c1982eab20208fdb19c16039cce8b2f35f7d refs/heads/research/fifo12tidy
+The bundle requires this ref:
+9cbb313207efe4cb5a72134e82daa72c2477633a 
+The bundle uses this hash algorithm: sha1

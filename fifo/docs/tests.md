@@ -2,6 +2,15 @@
 
 All source changes, binary digests, counts and [test logs](../results/tests) are local. These tests cover the observed builds and Linux test environment. They cannot prove every platform, concurrency interleaving, corruption mode or power-loss outcome.
 
+## Mainnet commitments
+
+All 39 private replay clones reopened under the independent unmodified reader. All 31 long replays and eight short ones matched each ordered block tip and the final transaction output count, amount and hash. The eight additional in-process scans matched the 288-block commitment before shutdown. The raw records include every per-block elapsed checkpoint and the separate verification times.
+
+| Height | UTXOs | hash_serialized_3 |
+|---|---:|---|
+| [965,036](../../results/result-36.json) | 165,732,866 | `e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3` |
+| [965,288](../../results/result-288.json) | 165,542,149 | `38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907` |
+
 ## Independent checks
 
 | Build | Linked LevelDB probe | Overlay and database wrapper cases | Full Core suite | Functional variants | LevelDB suites |
