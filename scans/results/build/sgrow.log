@@ -1,0 +1,20 @@
+c615c9d04176755d543d1aff2979f31233ea44a8 2026-12-15 22:13:29 +0000 research: double the scan window only after issuing each full range
+48	3	src/leveldb/db/db_test.cc
+7	0	src/leveldb/include/leveldb/env.h
+16	2	src/leveldb/table/table.cc
+46	7	src/leveldb/table/two_level_iterator.cc
+10	1	src/leveldb/table/two_level_iterator.h
+17	0	src/leveldb/util/env_posix.cc
+27	0	src/leveldb/util/env_posix_test.cc
+ninja: Entering directory `pages-build'
+[1/9] Generating bitcoin-build-info.h
+[2/9] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/two_level_iterator.cc.o
+[3/9] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table.cc.o
+[4/9] Linking CXX static library src/libleveldb.a
+[5/9] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[6/9] Linking CXX static library lib/libbitcoin_clientversion.a
+[7/9] Linking CXX executable bin/bitcoin-cli
+[8/9] Linking CXX executable bin/bitcoind
+[9/9] Linking CXX executable bin/test_bitcoin
+f1734716f565ba83144c2bacad8f17465cec5dad227aa2d2742a48ed3568edca  sgrow/bin/bitcoind
+af42cfe86435d105f805c4acba3eedebb3012209bcfcf879a576ce0af7db84ff  sgrow/libleveldb.a

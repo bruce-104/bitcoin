@@ -60,7 +60,10 @@ struct Source : RandomAccessFile {
     const int fd=open(name.c_str(),O_RDONLY);
     struct stat st;
     assert(fd>=0 && fstat(fd,&st)==0 && uint64_t(st.st_size)==len);
-    if(stage)assert(posix_fadvise(fd,0,0,POSIX_FADV_DONTNEED)==0);
+    if(stage){
+      assert(fdatasync(fd)==0);
+      assert(posix_fadvise(fd,0,0,POSIX_FADV_DONTNEED)==0);
+    }
     auto* map=static_cast<char*>(mmap(nullptr,len,PROT_READ,MAP_PRIVATE,fd,0));
     assert(map!=MAP_FAILED);
     if(stage){

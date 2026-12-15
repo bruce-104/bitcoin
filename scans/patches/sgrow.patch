@@ -1,0 +1,51 @@
+diff --git a/src/leveldb/table/table.cc b/src/leveldb/table/table.cc
+index 5c980ff..e6d437b 100644
+--- a/src/leveldb/table/table.cc
++++ b/src/leveldb/table/table.cc
+@@ -236,8 +236,7 @@ Status Table::InternalGet(const ReadOptions& options, const Slice& k, void* arg,
+     } else {
+       if (decoded) {
+         // A lookup needs this block only, but a page fault on a mapped table
+-        // reads the device's whole readahead window. Iterators do not
+-        // prefetch, so scans keep that readahead.
++        // can read a much larger window. Table walks hint separately.
+         rep_->file->Prefetch(
+             handle.offset(),
+             static_cast<size_t>(handle.size()) + kBlockTrailerSize);
+diff --git a/src/leveldb/table/two_level_iterator.cc b/src/leveldb/table/two_level_iterator.cc
+index 9427105..76dcab0 100644
+--- a/src/leveldb/table/two_level_iterator.cc
++++ b/src/leveldb/table/two_level_iterator.cc
+@@ -58,6 +58,7 @@ class TwoLevelIterator : public Iterator {
+   void SkipEmptyDataBlocksForward(bool advancing = false);
+   void ResetScan() {
+     remaining_ = 4;
++    window_ = 512U << 10;
+     end_ = 0;
+   }
+   void ReadAhead(size_t bytes);
+@@ -70,6 +71,7 @@ class TwoLevelIterator : public Iterator {
+   const ReadOptions options_;
+   const ScanRange scan_;
+   unsigned remaining_ = 4;
++  unsigned window_ = 512U << 10;
+   uint64_t end_ = 0;
+   Status status_;
+   IteratorWrapper index_iter_;
+@@ -142,6 +144,7 @@ void TwoLevelIterator::ReadAhead(size_t bytes) {
+   bytes = static_cast<size_t>(std::min<uint64_t>(bytes, scan_.limit - start));
+   scan_.file->Prefetch(start, bytes);
+   end_ = start + bytes;
++  if (bytes == window_) window_ = std::min(2 * window_, 4U << 20);
+ }
+ 
+ void TwoLevelIterator::SkipEmptyDataBlocksForward(bool advancing) {
+@@ -154,7 +157,7 @@ void TwoLevelIterator::SkipEmptyDataBlocksForward(bool advancing) {
+     index_iter_.Next();
+     if (advancing && scan_.file && index_iter_.Valid() &&
+         (remaining_ == 0 || --remaining_ == 0)) {
+-      ReadAhead(512U << 10);
++      ReadAhead(window_);
+     }
+     InitDataBlock();
+     if (data_iter_.iter() != nullptr) data_iter_.SeekToFirst();

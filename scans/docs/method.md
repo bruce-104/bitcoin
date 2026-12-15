@@ -10,6 +10,7 @@ The [source ledger](../results/builds.csv) ties every timed program and LevelDB 
 | ppoint | [Precise](../patches/ppoint-master.patch), exact PR 70 at `f1fa37152556c29802428942ad4c3ab240009844` | +34 / −1 | +75 / −3 |
 | sroll | [Rolling](../patches/sroll-precise.patch), added to Precise | +92 / −10 | +75 / −3 |
 | slead | [Lead](../patches/slead.patch), two calls added to Rolling | +94 / −10 | +75 / −3 |
+| sgrow | [Grow](../patches/sgrow-master.patch), capped geometric expansion | +96 / −10 | +75 / −3 |
 
 Precise asks Linux for just the data block of an indexed point read after the Bloom filter permits it. The experiments preserve the point-read logic. The old comment in `Table::InternalGet` about iterators never issuing hints describes the reference only. The Grow patch also updates that comment.
 
