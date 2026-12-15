@@ -1,0 +1,49 @@
+2026-12-15T22:41:06.654370Z TestFramework (INFO): User supplied random seed 4712510583798965244
+2026-12-15T22:41:06.654525Z TestFramework (INFO): PRNG seed is: 4712510583798965244
+2026-12-15T22:41:06.705166Z TestFramework (INFO): Initializing test directory /workspace/work/tmp/crash-scans.k6bOaU/chain
+2026-12-15T22:41:08.001261Z TestFramework (INFO): Prepped 5000 utxo entries
+2026-12-15T22:41:08.513410Z TestFramework (INFO): Iteration 0, generating 2500 transactions [0, 0, 0]
+2026-12-15T22:41:20.466967Z TestFramework (INFO): Iteration 1, generating 2500 transactions [0, 0, 0]
+2026-12-15T22:41:32.725653Z TestFramework (INFO): Iteration 2, generating 2500 transactions [0, 0, 0]
+2026-12-15T22:41:48.069657Z TestFramework (INFO): Iteration 3, generating 2500 transactions [0, 0, 0]
+2026-12-15T22:42:01.469143Z TestFramework (INFO): Iteration 4, generating 2500 transactions [0, 0, 0]
+2026-12-15T22:42:15.397560Z TestFramework (INFO): Iteration 5, generating 2500 transactions [0, 0, 0]
+2026-12-15T22:42:30.360653Z TestFramework (INFO): Iteration 6, generating 2500 transactions [1, 0, 0]
+2026-12-15T22:42:43.559269Z TestFramework (INFO): Iteration 7, generating 2500 transactions [1, 1, 0]
+2026-12-15T22:42:58.728728Z TestFramework (INFO): Iteration 8, generating 2500 transactions [1, 1, 0]
+2026-12-15T22:43:12.205478Z TestFramework (INFO): Iteration 9, generating 2500 transactions [2, 2, 0]
+2026-12-15T22:43:25.280044Z TestFramework (INFO): Iteration 10, generating 2500 transactions [2, 2, 0]
+2026-12-15T22:43:42.561101Z TestFramework (INFO): Iteration 11, generating 2500 transactions [3, 2, 0]
+2026-12-15T22:43:57.332129Z TestFramework (INFO): Iteration 12, generating 2500 transactions [4, 3, 0]
+2026-12-15T22:44:10.921438Z TestFramework (INFO): Iteration 13, generating 2500 transactions [4, 3, 0]
+2026-12-15T22:44:24.171093Z TestFramework (INFO): Iteration 14, generating 2500 transactions [4, 3, 0]
+2026-12-15T22:44:37.564375Z TestFramework (INFO): Iteration 15, generating 2500 transactions [4, 3, 0]
+2026-12-15T22:44:54.151542Z TestFramework (INFO): Iteration 16, generating 2500 transactions [4, 4, 0]
+2026-12-15T22:45:08.560038Z TestFramework (INFO): Iteration 17, generating 2500 transactions [4, 4, 1]
+2026-12-15T22:45:23.024112Z TestFramework (INFO): Iteration 18, generating 2500 transactions [5, 4, 1]
+2026-12-15T22:45:45.785156Z TestFramework (INFO): Iteration 19, generating 2500 transactions [6, 5, 1]
+2026-12-15T22:45:59.522449Z TestFramework (INFO): Iteration 20, generating 2500 transactions [7, 5, 1]
+2026-12-15T22:46:13.300066Z TestFramework (INFO): Iteration 21, generating 2500 transactions [7, 5, 1]
+2026-12-15T22:46:28.427939Z TestFramework (INFO): Iteration 22, generating 2500 transactions [7, 5, 1]
+2026-12-15T22:46:42.359366Z TestFramework (INFO): Iteration 23, generating 2500 transactions [7, 5, 1]
+2026-12-15T22:46:56.850543Z TestFramework (INFO): Iteration 24, generating 2500 transactions [7, 5, 2]
+2026-12-15T22:47:10.638445Z TestFramework (INFO): Iteration 25, generating 2500 transactions [7, 5, 2]
+2026-12-15T22:47:24.396538Z TestFramework (INFO): Iteration 26, generating 2500 transactions [8, 5, 2]
+2026-12-15T22:47:38.499223Z TestFramework (INFO): Iteration 27, generating 2500 transactions [8, 5, 2]
+2026-12-15T22:47:53.006943Z TestFramework (INFO): Iteration 28, generating 2500 transactions [9, 5, 2]
+2026-12-15T22:48:06.937545Z TestFramework (INFO): Iteration 29, generating 2500 transactions [9, 5, 2]
+2026-12-15T22:48:21.333237Z TestFramework (INFO): Iteration 30, generating 2500 transactions [9, 5, 2]
+2026-12-15T22:48:35.366636Z TestFramework (INFO): Iteration 31, generating 2500 transactions [10, 5, 2]
+2026-12-15T22:48:50.128131Z TestFramework (INFO): Iteration 32, generating 2500 transactions [10, 5, 2]
+2026-12-15T22:49:08.961949Z TestFramework (INFO): Iteration 33, generating 2500 transactions [10, 5, 2]
+2026-12-15T22:49:24.391102Z TestFramework (INFO): Iteration 34, generating 2500 transactions [11, 5, 2]
+2026-12-15T22:49:39.961596Z TestFramework (INFO): Iteration 35, generating 2500 transactions [11, 6, 2]
+2026-12-15T22:49:55.191652Z TestFramework (INFO): Iteration 36, generating 2500 transactions [11, 6, 2]
+2026-12-15T22:50:11.269392Z TestFramework (INFO): Iteration 37, generating 2500 transactions [12, 7, 2]
+2026-12-15T22:50:27.022374Z TestFramework (INFO): Iteration 38, generating 2500 transactions [13, 7, 2]
+2026-12-15T22:50:42.951397Z TestFramework (INFO): Iteration 39, generating 2500 transactions [14, 8, 2]
+2026-12-15T22:50:57.755858Z TestFramework (INFO): Verifying utxo hash matches for all nodes
+2026-12-15T22:50:57.876660Z TestFramework (INFO): Restarted nodes: [14, 8, 2]; crashes on restart: 29
+2026-12-15T22:50:57.966420Z TestFramework (INFO): Stopping nodes
+2026-12-15T22:50:58.175525Z TestFramework (INFO): Cleaning up /workspace/work/tmp/crash-scans.k6bOaU/chain on exit
+2026-12-15T22:50:58.175655Z TestFramework (INFO): Tests successful
