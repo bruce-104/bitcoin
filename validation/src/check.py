@@ -28,8 +28,6 @@ def plan():
         condition=args[args.index('--condition')+1] if '--condition' in args else 'cold'
         par=int(args[args.index('--par')+1]) if '--par' in args else 3
         db='64' if blocks==36 else 'default'
-        if blocks==36 and tag in ('five','six') and 'vorder' not in args:
-            args.insert(2 if tag=='five' else 1,'vorder')
         for arm in args:
             if arm.startswith('--'):break
             key=f'{tag}-{blocks}-{db}-{condition}-01-{arm}'

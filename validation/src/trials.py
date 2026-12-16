@@ -15,9 +15,6 @@ p.add_argument('--condition',choices=('warm','cold'),default='cold')
 p.add_argument('--workers',type=int,choices=(2,4,8),default=None)
 p.add_argument('--par',type=int,choices=(3,4),default=3)
 a=p.parse_args()
-# Add the Ordered 12 control in both pressure orders, before the first pressure run.
-if a.blocks==36 and a.tag in ('five','six') and 'vorder' not in a.arms:
-    a.arms.insert(2 if a.tag=='five' else 1,'vorder')
 assert len(set(a.arms))==len(a.arms)
 folder='pages' if a.blocks==144 else 'steady'
 data=Path('data',folder).resolve()
