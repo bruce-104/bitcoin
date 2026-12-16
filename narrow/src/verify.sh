@@ -1,6 +1,7 @@
 #!/bin/bash
 # No external service or node required. Run in an extracted copy.
 set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
 cd "$(dirname "$0")/.."
 sha256sum --quiet -c SHA256SUMS
 bash ../positional/src/verify.sh
