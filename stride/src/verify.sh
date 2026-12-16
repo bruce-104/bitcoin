@@ -5,7 +5,7 @@ export PYTHONDONTWRITEBYTECODE=1
 cd "$(dirname "$0")/.."
 sha256sum --quiet -c SHA256SUMS
 bash ../validation/src/verify.sh
-for name in test_records check summary periods model_check tables viewer; do
+for name in test_records check summary periods density model_check tables viewer; do
     python3 "src/$name.py"
 done
 python3 - <<'PY'
