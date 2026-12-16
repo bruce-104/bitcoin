@@ -27,3 +27,9 @@ For live records [check.py](../src/check.py) verifies ordered tips, snapshots, p
 ## POSIX branch exercise
 
 A [separate build](../src/portable.sh) compiles only the POSIX environment object with the Linux reader guards disabled, on the same Linux host. It checks for the absence of references to the two advice functions, substitutes the object in a private copy of Keep’s library and [runs the reader checks](../results/tests/portable.log) five times each with and without mapping. The mapped test verifies the ordinary read, a complete checksummed walk, no retained descriptor and zero advice calls. The unmapped test verifies that positional reads still work. These ten branch checks do not replace native CI on other operating systems. Both original Linux configurations also passed the expanded harness again.
+
+## Interrupted writes and restart
+
+On Keep the upstream [feature_dbcrash test](../src/recover.sh) generated 2,500 transactions in each of 40 regtest iterations. The three entries in its [restart summary](../results/tests/rkeep-crash.log) were 15, 6 and 4. It also recorded 22 crashes during restart. All nodes agreed on the final UTXO hash. The upstream five-suite LevelDB runs include fault injection and recovery on both corrected builds. A separate 40-round Core crash run was performed only on Keep. It cannot establish behaviour under every kind of physical power loss.
+
+All four native builds were independently restarted on the populated chainstate. The four extra counter runs were also rechecked by stock readers. The [steady](../results/steady-after.log) and [later](../results/pages-after.log) fixture manifests are verified after the study. No working clone is used as an input to a later trial.

@@ -86,3 +86,7 @@ for cap,arm,phase,metric,v in [
     eq(v,details[cap,arm,phase,metric])
     assert v in readme
 print('Checked logical and new-layout claims.')
+for name,values in [('Precise',['818,079','669','30.995','10.495']),('Copy',['276,177','721,682','30.245','19.405'])]:
+    compare(values,value('live',name,'minor syscr prevout_cpu_s prevout_kernel_s'))
+    assert all(x in readme for x in values)
+print('CPU breakdown agrees with the worker clocks.')
