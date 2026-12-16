@@ -1,0 +1,6 @@
+HEAD is now at 8e69dc82 Merge bitcoin/bitcoin#37227: test: Rework temp run dir structure
+Switched to a new branch 'research/vpoint'
+Applying: prefetch the data block of a point lookup
+Switched to a new branch 'research/vorder'
+Applying: research: stage ordered groups of twelve prevouts with the tested decoder cleanup
+Wed Dec 16 08:04:01 UTC 2026

@@ -1,0 +1,927 @@
+diff --git a/src/coins.cpp b/src/coins.cpp
+index 6f8b2d64..1d694777 100644
+--- a/src/coins.cpp
++++ b/src/coins.cpp
+@@ -12,6 +12,8 @@
+ #include <util/threadpool.h>
+ #include <util/trace.h>
+ 
++#include <algorithm>
++#include <array>
+ #include <ranges>
+ #include <unordered_set>
+ 
+@@ -40,6 +42,19 @@ std::optional<Coin> CCoinsViewCache::PeekCoin(const COutPoint& outpoint) const
+     return base->PeekCoin(outpoint);
+ }
+ 
++void CCoinsViewCache::PeekCoins(std::span<CoinQuery> queries) const
++{
++    size_t misses{0};
++    for (const auto q : queries) {
++        if (auto it{cacheCoins.find(*q.outpoint)}; it != cacheCoins.end()) {
++            *q.result = it->second.coin.IsSpent() ? std::nullopt : std::optional{it->second.coin};
++        } else {
++            queries[misses++] = q;
++        }
++    }
++    if (misses) base->PeekCoins(queries.first(misses));
++}
++
+ CCoinsViewCache::CCoinsViewCache(CCoinsView* in_base, bool deterministic) :
+     CCoinsViewBacked(in_base), m_deterministic(deterministic),
+     cacheCoins(0, SaltedCoinsCacheHasher{/*deterministic=*/deterministic}, CCoinsMap::key_equal{}, &m_cache_coins_memory_resource)
+@@ -373,6 +388,32 @@ void CCoinsViewCache::SanityCheck() const
+     assert(recomputed_usage == cachedCoinsUsage);
+ }
+ 
++bool CoinsViewOverlay::ProcessInput() noexcept
++{
++#if defined(__linux__)
++    constexpr uint32_t WIDTH{12};
++#else
++    constexpr uint32_t WIDTH{1};
++#endif
++    const auto first{m_input_head.fetch_add(WIDTH, std::memory_order_relaxed)};
++    if (first >= m_inputs.size()) return false;
++    auto inputs{std::span{m_inputs}.subspan(first, std::min<size_t>(WIDTH, m_inputs.size() - first))};
++    if (inputs.size() == 1) {
++        inputs.front().coin = base->PeekCoin(inputs.front().outpoint);
++    } else {
++        std::array<CoinQuery, WIDTH> queries;
++        for (size_t i = 0; i < inputs.size(); ++i) {
++            queries[i] = {&inputs[i].outpoint, &inputs[i].coin};
++        }
++        base->PeekCoins(std::span{queries}.first(inputs.size()));
++    }
++    for (auto& input : inputs) {
++        Assert(!input.ready.test_and_set(std::memory_order_release));
++        input.ready.notify_one();
++    }
++    return true;
++}
++
+ CCoinsViewCache::ResetGuard CoinsViewOverlay::StartFetching(const CBlock& block LIFETIMEBOUND) noexcept
+ {
+     Assert(m_futures.empty());
+@@ -455,3 +496,8 @@ std::optional<Coin> CCoinsViewErrorCatcher::PeekCoin(const COutPoint& outpoint)
+ {
+     return ExecuteBackedWrapper<std::optional<Coin>>([&]() { return CCoinsViewBacked::PeekCoin(outpoint); }, m_err_callbacks);
+ }
++
++void CCoinsViewErrorCatcher::PeekCoins(std::span<CoinQuery> queries) const
++{
++    ExecuteBackedWrapper<void>([&] { base->PeekCoins(queries); }, m_err_callbacks);
++}
+diff --git a/src/coins.h b/src/coins.h
+index 9e75b396..107762aa 100644
+--- a/src/coins.h
++++ b/src/coins.h
+@@ -28,6 +28,7 @@
+ #include <future>
+ #include <memory>
+ #include <optional>
++#include <span>
+ #include <unordered_map>
+ #include <utility>
+ #include <vector>
+@@ -366,6 +367,17 @@ public:
+     //! Does not populate the cache. Use GetCoin() to cache the result.
+     virtual std::optional<Coin> PeekCoin(const COutPoint& outpoint) const = 0;
+ 
++    struct CoinQuery {
++        const COutPoint* outpoint;
++        std::optional<Coin>* result;
++    };
++
++    //! Non-caching reads. Implementations may compact the scratch array.
++    virtual void PeekCoins(std::span<CoinQuery> queries) const
++    {
++        for (auto& q : queries) *q.result = PeekCoin(*q.outpoint);
++    }
++
+     //! Just check whether a given outpoint is unspent.
+     //! May populate the cache. Use PeekCoin() to perform a non-caching lookup.
+     virtual bool HaveCoin(const COutPoint& outpoint) const = 0;
+@@ -487,6 +499,7 @@ public:
+     // Standard CCoinsView methods
+     std::optional<Coin> GetCoin(const COutPoint& outpoint) const override;
+     std::optional<Coin> PeekCoin(const COutPoint& outpoint) const override;
++    void PeekCoins(std::span<CoinQuery> queries) const override;
+     bool HaveCoin(const COutPoint& outpoint) const override;
+     uint256 GetBestBlock() const override;
+     void SetBestBlock(const uint256& block_hash);
+@@ -607,15 +620,10 @@ public:
+  * objects. StartFetching then submits worker tasks to a ThreadPool and keeps the returned futures alive until fetching
+  * is stopped.
+  *
+- * ProcessInput() atomically fetches and increments m_input_head, so each thread can only access a single element of the
+- * m_inputs vector at a time. Workers race to claim inputs, so they may fetch elements in any order. If the fetched
+- * index is greater than or equal to the size of m_inputs, no more inputs can be fetched and false is returned.
+- *
+- * The worker claims the InputToFetch at this index, fetches the coin with base->PeekCoin() and moves it into the
+- * InputToFetch object. The ready flag is then set with a release memory order. This allows the ready flag to be
+- * used as a memory fence, guaranteeing the coin being written to the object will have happened before another
+- * thread tests the flag with an acquire memory order.
+- * This assumes all base->PeekCoin() paths are safe for concurrent readers.
++ * A worker atomically claims a bounded contiguous group, reads the coins without
++ * modifying the base view, then publishes each result in input order. Different
++ * workers may finish out of order. The ready flag pairs release with acquire.
++ * Concurrent read access to all base views is required.
+  *
+  * The main thread is the only consumer of the fetched coins. FetchCoinFromBase is called when a coin is requested on
+  * the main thread and is not already in the cache. It checks whether the next unconsumed entry in m_inputs has the
+@@ -683,24 +691,8 @@ private:
+     //! Must only be mutated when m_futures is empty. Elements may be mutated when m_futures is not empty.
+     std::vector<InputToFetch> m_inputs{};
+ 
+-    /**
+-     * Claim and fetch the next input in the queue.
+-     *
+-     * @return true if an input prevout was fetched
+-     * @return false if there are no more input prevouts in the queue to fetch
+-     */
+-    bool ProcessInput() noexcept
+-    {
+-        const auto i{m_input_head.fetch_add(1, std::memory_order_relaxed)};
+-        if (i >= m_inputs.size()) return false;
+-
+-        auto& input{m_inputs[i]};
+-        input.coin = base->PeekCoin(input.outpoint);
+-        // Use release so writing coin above happens before the main thread acquires.
+-        Assert(!input.ready.test_and_set(std::memory_order_release));
+-        input.ready.notify_one();
+-        return true;
+-    }
++    //! Fetch one bounded group. Return false when no inputs remain.
++    bool ProcessInput() noexcept;
+ 
+     //! Stop all worker threads and clear fetching data.
+     //! Calling this is idempotent, and may safely be called if not fetching.
+@@ -815,6 +807,7 @@ public:
+     std::optional<Coin> GetCoin(const COutPoint& outpoint) const override;
+     bool HaveCoin(const COutPoint& outpoint) const override;
+     std::optional<Coin> PeekCoin(const COutPoint& outpoint) const override;
++    void PeekCoins(std::span<CoinQuery> queries) const override;
+ 
+ private:
+     /** A list of callbacks to execute upon leveldb read error. */
+diff --git a/src/dbwrapper.cpp b/src/dbwrapper.cpp
+index 1ec41f12..ef307e78 100644
+--- a/src/dbwrapper.cpp
++++ b/src/dbwrapper.cpp
+@@ -26,6 +26,7 @@
+ #include <util/strencodings.h>
+ 
+ #include <algorithm>
++#include <array>
+ #include <cassert>
+ #include <cstdarg>
+ #include <cstdint>
+@@ -358,6 +359,29 @@ std::optional<std::string> CDBWrapper::ReadImpl(std::span<const std::byte> key)
+     return strValue;
+ }
+ 
++void CDBWrapper::ReadBatch(std::span<ReadEntry> entries) const
++{
++    Assert(entries.size() <= READ_GROUP);
++    std::array<leveldb::DB::ReadRequest, READ_GROUP> requests;
++    for (size_t i = 0; i < entries.size(); ++i) {
++        const auto& key{entries[i].key};
++        requests[i].key = leveldb::Slice(CharCast(key.data()), key.size());
++    }
++    DBContext().pdb->GetMany(DBContext().readoptions, requests.data(), entries.size());
++    for (size_t i = 0; i < entries.size(); ++i) {
++        auto& req{requests[i]};
++        if (req.status.IsNotFound()) {
++            entries[i].value.reset();
++        } else if (!req.status.ok()) {
++            LogError("LevelDB read failure: %s", req.status.ToString());
++            HandleError(req.status);
++        } else {
++            entries[i].value.emplace(std::move(req.value));
++            m_obfuscation(MakeWritableByteSpan(*entries[i].value));
++        }
++    }
++}
++
+ bool CDBWrapper::ExistsImpl(std::span<const std::byte> key) const
+ {
+     leveldb::Slice slKey(CharCast(key.data()), key.size());
+diff --git a/src/dbwrapper.h b/src/dbwrapper.h
+index f2cf39bd..f0e728a5 100644
+--- a/src/dbwrapper.h
++++ b/src/dbwrapper.h
+@@ -230,6 +230,14 @@ public:
+ 
+     using ReadStatus = util::Expected<bool, ReadFailure>;
+ 
++    struct ReadEntry {
++        DataStream key;
++        std::optional<std::string> value;
++    };
++    static constexpr size_t READ_GROUP{16};
++    //! Fill deobfuscated values. Only a missing key gives nullopt.
++    void ReadBatch(std::span<ReadEntry> entries) const;
++
+     /**
+      * Read and deserialize a value from the database, with explicit error discrimination.
+      *
+diff --git a/src/leveldb/db/db_impl.cc b/src/leveldb/db/db_impl.cc
+index 5a85e2cd..c3626b2c 100644
+--- a/src/leveldb/db/db_impl.cc
++++ b/src/leveldb/db/db_impl.cc
+@@ -9,6 +9,7 @@
+ 
+ #include <algorithm>
+ #include <atomic>
++#include <optional>
+ #include <set>
+ #include <string>
+ #include <vector>
+@@ -1156,6 +1157,66 @@ Status DBImpl::Get(const ReadOptions& options, const Slice& key,
+   return s;
+ }
+ 
++void DBImpl::GetMany(const ReadOptions& options, ReadRequest* requests,
++                     size_t count) {
++  if (count == 0) return;
++  MutexLock l(&mutex_);
++  const auto snapshot = options.snapshot
++      ? static_cast<const SnapshotImpl*>(options.snapshot)->sequence_number()
++      : versions_->LastSequence();
++  MemTable* mem = mem_;
++  MemTable* imm = imm_;
++  Version* current = versions_->current();
++  mem->Ref();
++  if (imm) imm->Ref();
++  current->Ref();
++
++  struct Slot {
++    std::optional<LookupKey> key;
++    Version::Pending pending;
++    Version::GetStats stats;
++    bool on_disk = false;
++  };
++  while (count) {
++    constexpr size_t kMax = 16;
++    Slot slots[kMax];
++    const size_t n = std::min(count, kMax);
++    mutex_.Unlock();
++    for (size_t i = 0; i < n; ++i) {
++      auto& req = requests[i];
++      auto& slot = slots[i];
++      req.status = Status::OK();
++      auto& key = slot.key.emplace(req.key, snapshot);
++      if (mem->Get(key, &req.value, &req.status) ||
++          (imm && imm->Get(key, &req.value, &req.status))) {
++        continue;
++      }
++      slot.on_disk = true;
++      req.status = current->Get(options, key, &req.value, &slot.stats,
++                                &slot.pending);
++    }
++    for (size_t i = 0; i < n; ++i) {
++      auto& slot = slots[i];
++      if (slot.pending.file) {
++        auto& req = requests[i];
++        req.status = current->Get(options, *slot.key, &req.value, &slot.stats,
++                                  &slot.pending);
++      }
++    }
++    mutex_.Lock();
++    for (size_t i = 0; i < n; ++i) {
++      if (slots[i].on_disk && current->UpdateStats(slots[i].stats)) {
++        MaybeScheduleCompaction();
++      }
++    }
++    count -= n;
++    requests += n;
++  }
++  mem->Unref();
++  if (imm) imm->Unref();
++  current->Unref();
++}
++
+ Iterator* DBImpl::NewIterator(const ReadOptions& options) {
+   SequenceNumber latest_snapshot;
+   uint32_t seed;
+diff --git a/src/leveldb/db/db_impl.h b/src/leveldb/db/db_impl.h
+index 685735c7..44ce4dc5 100644
+--- a/src/leveldb/db/db_impl.h
++++ b/src/leveldb/db/db_impl.h
+@@ -42,6 +42,7 @@ class DBImpl : public DB {
+   Status Write(const WriteOptions& options, WriteBatch* updates) override;
+   Status Get(const ReadOptions& options, const Slice& key,
+              std::string* value) override;
++  void GetMany(const ReadOptions&, ReadRequest*, size_t count) override;
+   Iterator* NewIterator(const ReadOptions&) override;
+   const Snapshot* GetSnapshot() override;
+   void ReleaseSnapshot(const Snapshot* snapshot) override;
+diff --git a/src/leveldb/db/db_test.cc b/src/leveldb/db/db_test.cc
+index 16e8ecb9..f1b6ba7b 100644
+--- a/src/leveldb/db/db_test.cc
++++ b/src/leveldb/db/db_test.cc
+@@ -119,6 +119,7 @@ class SpecialEnv : public EnvWrapper {
+ 
+   bool count_random_reads_;
+   AtomicCounter random_read_counter_;
++  AtomicCounter prefetch_counter_;
+ 
+   explicit SpecialEnv(Env* base)
+       : EnvWrapper(base),
+@@ -208,22 +209,30 @@ class SpecialEnv : public EnvWrapper {
+      private:
+       RandomAccessFile* target_;
+       AtomicCounter* counter_;
++      AtomicCounter* prefetch_counter_;
+ 
+      public:
+-      CountingFile(RandomAccessFile* target, AtomicCounter* counter)
+-          : target_(target), counter_(counter) {}
++      CountingFile(RandomAccessFile* target, AtomicCounter* counter,
++                   AtomicCounter* prefetch_counter)
++          : target_(target),
++            counter_(counter),
++            prefetch_counter_(prefetch_counter) {}
+       ~CountingFile() override { delete target_; }
+       Status Read(uint64_t offset, size_t n, Slice* result,
+                   char* scratch) const override {
+         counter_->Increment();
+         return target_->Read(offset, n, result, scratch);
+       }
++      void Prefetch(uint64_t offset, size_t n) const override {
++        prefetch_counter_->Increment();
++        target_->Prefetch(offset, n);
++      }
+       std::string GetName() const override { return ""; }
+     };
+ 
+     Status s = target()->NewRandomAccessFile(f, r);
+     if (s.ok() && count_random_reads_) {
+-      *r = new CountingFile(*r, &random_read_counter_);
++      *r = new CountingFile(*r, &random_read_counter_, &prefetch_counter_);
+     }
+     return s;
+   }
+@@ -1873,6 +1882,42 @@ TEST(DBTest, FilesDeletedAfterCompaction) {
+   ASSERT_EQ(CountFiles(), num_files);
+ }
+ 
++TEST(DBTest, GetPrefetchesDataBlock) {
++  env_->count_random_reads_ = true;
++  Options options = CurrentOptions();
++  options.env = env_;
++  options.block_cache = NewLRUCache(0);  // Prevent cache hits
++  Reopen(&options);
++
++  const int N = 1000;
++  for (int i = 0; i < N; i++) {
++    ASSERT_OK(Put(Key(i), Key(i)));
++  }
++  Compact("a", "z");
++  ASSERT_EQ(Key(0), Get(Key(0)));  // Open the table
++
++  env_->random_read_counter_.Reset();
++  env_->prefetch_counter_.Reset();
++  for (int i = 0; i < N; i++) {
++    ASSERT_EQ(Key(i), Get(Key(i)));
++  }
++  ASSERT_EQ(env_->random_read_counter_.Read(), N);
++  ASSERT_EQ(env_->prefetch_counter_.Read(), N);
++
++  env_->prefetch_counter_.Reset();
++  Iterator* iter = db_->NewIterator(ReadOptions());
++  int count = 0;
++  for (iter->SeekToFirst(); iter->Valid(); iter->Next()) {
++    count++;
++  }
++  delete iter;
++  ASSERT_EQ(count, N);
++  ASSERT_EQ(env_->prefetch_counter_.Read(), 0);
++
++  Close();
++  delete options.block_cache;
++}
++
+ TEST(DBTest, BloomFilter) {
+   env_->count_random_reads_ = true;
+   Options options = CurrentOptions();
+diff --git a/src/leveldb/db/table_cache.cc b/src/leveldb/db/table_cache.cc
+index 2cd6592b..aa60b295 100644
+--- a/src/leveldb/db/table_cache.cc
++++ b/src/leveldb/db/table_cache.cc
+@@ -111,6 +111,29 @@ Status TableCache::Get(const ReadOptions& options, uint64_t file_number,
+   return s;
+ }
+ 
++Status TableCache::Prepare(uint64_t number, uint64_t size, const Slice& key,
++                           Pending* p) {
++  Cache::Handle* handle = nullptr;
++  Status s = FindTable(number, size, &handle);
++  if (!s.ok()) return s;
++  auto* table = static_cast<TableAndFile*>(cache_->Value(handle))->table;
++  s = table->PrepareGet(key, &p->index);
++  if (p->index) {
++    p->table = table;
++    p->index->RegisterCleanup(&UnrefEntry, cache_, handle);
++  } else {
++    cache_->Release(handle);
++  }
++  return s;
++}
++
++Status TableCache::Finish(const ReadOptions& options, const Slice& key,
++                          Pending* p, void* arg,
++                          void (*result)(void*, const Slice&, const Slice&)) {
++  auto index = std::move(p->index);
++  return p->table->FinishGet(options, key, index.get(), arg, result);
++}
++
+ void TableCache::Evict(uint64_t file_number) {
+   char buf[sizeof(file_number)];
+   EncodeFixed64(buf, file_number);
+diff --git a/src/leveldb/db/table_cache.h b/src/leveldb/db/table_cache.h
+index 93069c88..5d8c47b8 100644
+--- a/src/leveldb/db/table_cache.h
++++ b/src/leveldb/db/table_cache.h
+@@ -9,6 +9,7 @@
+ 
+ #include <stdint.h>
+ 
++#include <memory>
+ #include <string>
+ 
+ #include "db/dbformat.h"
+@@ -41,6 +42,14 @@ class TableCache {
+              uint64_t file_size, const Slice& k, void* arg,
+              void (*handle_result)(void*, const Slice&, const Slice&));
+ 
++  struct Pending {
++    Table* table = nullptr;
++    std::unique_ptr<Iterator> index;  // Pins the table via iterator cleanup.
++  };
++  Status Prepare(uint64_t number, uint64_t size, const Slice& key, Pending* p);
++  Status Finish(const ReadOptions&, const Slice& key, Pending* p, void* arg,
++                void (*result)(void*, const Slice&, const Slice&));
++
+   // Evict any entry for the specified file number
+   void Evict(uint64_t file_number);
+ 
+diff --git a/src/leveldb/db/version_set.cc b/src/leveldb/db/version_set.cc
+index e4ef7ac2..52cf96d1 100644
+--- a/src/leveldb/db/version_set.cc
++++ b/src/leveldb/db/version_set.cc
+@@ -323,9 +323,11 @@ void Version::ForEachOverlapping(Slice user_key, Slice internal_key, void* arg,
+ }
+ 
+ Status Version::Get(const ReadOptions& options, const LookupKey& k,
+-                    std::string* value, GetStats* stats) {
+-  stats->seek_file = nullptr;
+-  stats->seek_file_level = -1;
++                    std::string* value, GetStats* stats, Pending* pending) {
++  if (!pending || !pending->file) {
++    stats->seek_file = nullptr;
++    stats->seek_file_level = -1;
++  }
+ 
+   struct State {
+     Saver saver;
+@@ -338,10 +340,16 @@ Status Version::Get(const ReadOptions& options, const LookupKey& k,
+     VersionSet* vset;
+     Status s;
+     bool found;
++    Pending* pending;
++    FileMetaData* skip_through = nullptr;
+ 
+     static bool Match(void* arg, int level, FileMetaData* f) {
+       State* state = reinterpret_cast<State*>(arg);
+ 
++      if (state->skip_through) {
++        if (f == state->skip_through) state->skip_through = nullptr;
++        return true;
++      }
+       if (state->stats->seek_file == nullptr &&
+           state->last_file_read != nullptr) {
+         // We have had more than one seek for this read.  Charge the 1st file.
+@@ -352,9 +360,26 @@ Status Version::Get(const ReadOptions& options, const LookupKey& k,
+       state->last_file_read = f;
+       state->last_file_read_level = level;
+ 
+-      state->s = state->vset->table_cache_->Get(*state->options, f->number,
+-                                                f->file_size, state->ikey,
+-                                                &state->saver, SaveValue);
++      auto* cache = state->vset->table_cache_;
++      if (auto* p = state->pending) {
++        if (!p->file) {
++          state->s = cache->Prepare(f->number, f->file_size, state->ikey,
++                                    &p->read);
++          if (state->s.ok() && !p->read.index) return true;
++          if (p->read.index) {
++            p->file = f;
++            p->level = level;
++          }
++          state->found = true;
++          return false;
++        }
++        state->s = cache->Finish(*state->options, state->ikey, &p->read,
++                                   &state->saver, SaveValue);
++        state->pending = nullptr;
++      } else {
++        state->s = cache->Get(*state->options, f->number, f->file_size,
++                              state->ikey, &state->saver, SaveValue);
++      }
+       if (!state->s.ok()) {
+         state->found = true;
+         return false;
+@@ -395,6 +420,15 @@ Status Version::Get(const ReadOptions& options, const LookupKey& k,
+   state.saver.user_key = k.user_key();
+   state.saver.value = value;
+ 
++  state.pending = pending;
++  if (pending && pending->file) {
++    if (!State::Match(&state, pending->level, pending->file)) {
++      return state.found ? state.s : Status::NotFound(Slice());
++    }
++    // A false positive. Resume in the same immutable file order, without
++    // re-reading any earlier table, index or Bloom filter.
++    state.skip_through = pending->file;
++  }
+   ForEachOverlapping(state.saver.user_key, state.ikey, &state, &State::Match);
+ 
+   return state.found ? state.s : Status::NotFound(Slice());
+diff --git a/src/leveldb/db/version_set.h b/src/leveldb/db/version_set.h
+index 69f3d701..763ced19 100644
+--- a/src/leveldb/db/version_set.h
++++ b/src/leveldb/db/version_set.h
+@@ -20,6 +20,7 @@
+ #include <vector>
+ 
+ #include "db/dbformat.h"
++#include "db/table_cache.h"
+ #include "db/version_edit.h"
+ #include "port/port.h"
+ #include "port/thread_annotations.h"
+@@ -72,8 +73,15 @@ class Version {
+   // REQUIRES: This version has been saved (see VersionSet::SaveTo)
+   void AddIterators(const ReadOptions&, std::vector<Iterator*>* iters);
+ 
++  struct Pending {
++    TableCache::Pending read;
++    FileMetaData* file = nullptr;
++    int level = -1;
++  };
++  // If supplied, a fresh Pending suspends on the first possible data block.
++  // Resume exactly once with the same arguments and pinned Version if file is set.
+   Status Get(const ReadOptions&, const LookupKey& key, std::string* val,
+-             GetStats* stats);
++             GetStats* stats, Pending* pending = nullptr);
+ 
+   // Adds "stats" into the current state.  Returns true if a new
+   // compaction may need to be triggered, false otherwise.
+diff --git a/src/leveldb/include/leveldb/db.h b/src/leveldb/include/leveldb/db.h
+index d1fa1624..fd22282f 100644
+--- a/src/leveldb/include/leveldb/db.h
++++ b/src/leveldb/include/leveldb/db.h
+@@ -8,6 +8,8 @@
+ #include <stdint.h>
+ #include <stdio.h>
+ 
++#include <string>
++
+ #include "leveldb/export.h"
+ #include "leveldb/iterator.h"
+ #include "leveldb/options.h"
+@@ -87,6 +89,21 @@ class LEVELDB_EXPORT DB {
+   virtual Status Get(const ReadOptions& options, const Slice& key,
+                      std::string* value) = 0;
+ 
++  struct ReadRequest {
++    Slice key;
++    std::string value;
++    Status status;
++  };
++  // The caller retains the keys until this call completes. Results are in
++  // input order. Supply an explicit snapshot for consistency across backends.
++  virtual void GetMany(const ReadOptions& options, ReadRequest* requests,
++                       size_t count) {
++    for (size_t i = 0; i < count; ++i) {
++      auto& req = requests[i];
++      req.status = Get(options, req.key, &req.value);
++    }
++  }
++
+   // Return a heap-allocated iterator over the contents of the database.
+   // The result of NewIterator() is initially invalid (caller must
+   // call one of the Seek methods on the iterator before using it).
+diff --git a/src/leveldb/include/leveldb/env.h b/src/leveldb/include/leveldb/env.h
+index 96c21b39..1d69c6da 100644
+--- a/src/leveldb/include/leveldb/env.h
++++ b/src/leveldb/include/leveldb/env.h
+@@ -244,6 +244,13 @@ class LEVELDB_EXPORT RandomAccessFile {
+   virtual Status Read(uint64_t offset, size_t n, Slice* result,
+                       char* scratch) const = 0;
+ 
++  // Hint that the "n" bytes starting at "offset" are about to be read, so
++  // that the implementation can fetch exactly those. Does not change what
++  // Read() returns.
++  //
++  // Safe for concurrent use by multiple threads.
++  virtual void Prefetch(uint64_t /*offset*/, size_t /*n*/) const {}
++
+   // Get a name for the file, only for error reporting
+   virtual std::string GetName() const = 0;
+ };
+diff --git a/src/leveldb/include/leveldb/table.h b/src/leveldb/include/leveldb/table.h
+index 25c60131..09977b5c 100644
+--- a/src/leveldb/include/leveldb/table.h
++++ b/src/leveldb/include/leveldb/table.h
+@@ -7,6 +7,8 @@
+ 
+ #include <stdint.h>
+ 
++#include <memory>
++
+ #include "leveldb/export.h"
+ #include "leveldb/iterator.h"
+ 
+@@ -73,6 +75,10 @@ class LEVELDB_EXPORT Table {
+                      void (*handle_result)(void* arg, const Slice& k,
+                                            const Slice& v));
+ 
++  Status PrepareGet(const Slice& key, std::unique_ptr<Iterator>* index);
++  Status FinishGet(const ReadOptions&, const Slice& key, Iterator* index,
++                   void* arg, void (*result)(void*, const Slice&, const Slice&));
++
+   void ReadMeta(const Footer& footer);
+   void ReadFilter(const Slice& filter_handle_value);
+ 
+diff --git a/src/leveldb/table/table.cc b/src/leveldb/table/table.cc
+index 3a8b5d63..9238d4a3 100644
+--- a/src/leveldb/table/table.cc
++++ b/src/leveldb/table/table.cc
+@@ -216,31 +216,39 @@ Iterator* Table::NewIterator(const ReadOptions& options) const {
+ Status Table::InternalGet(const ReadOptions& options, const Slice& k, void* arg,
+                           void (*handle_result)(void*, const Slice&,
+                                                 const Slice&)) {
+-  Status s;
+-  Iterator* iiter = rep_->index_block->NewIterator(rep_->options.comparator);
+-  iiter->Seek(k);
+-  if (iiter->Valid()) {
+-    Slice handle_value = iiter->value();
+-    FilterBlockReader* filter = rep_->filter;
+-    BlockHandle handle;
+-    if (filter != nullptr && handle.DecodeFrom(&handle_value).ok() &&
+-        !filter->KeyMayMatch(handle.offset(), k)) {
+-      // Not found
+-    } else {
+-      Iterator* block_iter = BlockReader(this, options, iiter->value());
+-      block_iter->Seek(k);
+-      if (block_iter->Valid()) {
+-        (*handle_result)(arg, block_iter->key(), block_iter->value());
+-      }
+-      s = block_iter->status();
+-      delete block_iter;
++  std::unique_ptr<Iterator> index;
++  Status s = PrepareGet(k, &index);
++  if (!index) return s;
++  return FinishGet(options, k, index.get(), arg, handle_result);
++}
++
++Status Table::PrepareGet(const Slice& k, std::unique_ptr<Iterator>* index) {
++  std::unique_ptr<Iterator> it(
++      rep_->index_block->NewIterator(rep_->options.comparator));
++  it->Seek(k);
++  if (!it->Valid()) return it->status();
++  Slice value = it->value();
++  BlockHandle handle;
++  if (handle.DecodeFrom(&value).ok()) {
++    if (rep_->filter && !rep_->filter->KeyMayMatch(handle.offset(), k)) {
++      return it->status();
+     }
++    rep_->file->Prefetch(handle.offset(),
++                         static_cast<size_t>(handle.size()) + kBlockTrailerSize);
+   }
+-  if (s.ok()) {
+-    s = iiter->status();
+-  }
+-  delete iiter;
+-  return s;
++  // Even a malformed handle must reach the normal BlockReader error path.
++  *index = std::move(it);
++  return Status::OK();
++}
++
++Status Table::FinishGet(const ReadOptions& options, const Slice& k,
++                        Iterator* index, void* arg,
++                        void (*result)(void*, const Slice&, const Slice&)) {
++  std::unique_ptr<Iterator> block(BlockReader(this, options, index->value()));
++  block->Seek(k);
++  if (block->Valid()) (*result)(arg, block->key(), block->value());
++  Status s = block->status();
++  return s.ok() ? index->status() : s;
+ }
+ 
+ uint64_t Table::ApproximateOffsetOf(const Slice& key) const {
+diff --git a/src/leveldb/util/env_posix.cc b/src/leveldb/util/env_posix.cc
+index 5d12ea15..10c54fe7 100644
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -12,6 +12,7 @@
+ #include <sys/types.h>
+ #include <unistd.h>
+ 
++#include <algorithm>
+ #include <atomic>
+ #include <cerrno>
+ #include <cstddef>
+@@ -243,6 +244,22 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+     return Status::OK();
+   }
+ 
++#if defined(__linux__)
++  void Prefetch(uint64_t offset, size_t n) const override {
++    if (offset >= length_) {
++      return;
++    }
++    static const size_t page_size =
++        static_cast<size_t>(::sysconf(_SC_PAGESIZE));
++    const size_t off = static_cast<size_t>(offset);
++    const size_t start = off - off % page_size;
++    const size_t end = off + std::min(n, length_ - off);
++    // The kernel reads these pages and nothing around them. The page fault
++    // that follows finds them in the page cache, so it reads nothing more.
++    ::posix_madvise(mmap_base_ + start, end - start, POSIX_MADV_WILLNEED);
++  }
++#endif
++
+   virtual std::string GetName() const override { return filename_; }
+ 
+  private:
+diff --git a/src/leveldb/util/env_posix_test.cc b/src/leveldb/util/env_posix_test.cc
+index 9675d739..d3a68f1d 100644
+--- a/src/leveldb/util/env_posix_test.cc
++++ b/src/leveldb/util/env_posix_test.cc
+@@ -213,6 +213,33 @@ TEST(EnvPosixTest, TestOpenOnRead) {
+ 
+ #if HAVE_O_CLOEXEC
+ 
++TEST(EnvPosixTest, TestMmapPrefetch) {
++  std::string test_dir;
++  ASSERT_OK(env_->GetTestDirectory(&test_dir));
++  std::string test_file = test_dir + "/mmap_prefetch.txt";
++
++  const std::string data(10000, 'x');
++  ASSERT_OK(WriteStringToFile(env_, data, test_file));
++
++  leveldb::RandomAccessFile* file = nullptr;
++  ASSERT_OK(env_->NewRandomAccessFile(test_file, &file));
++
++  // In range, unaligned, running past the end and starting past the end.
++  file->Prefetch(0, 4096);
++  file->Prefetch(5000, 100);
++  file->Prefetch(9000, 100000);
++  file->Prefetch(data.size(), 4096);
++  file->Prefetch(data.size() + 100000, 4096);
++
++  char scratch[100];
++  Slice result;
++  ASSERT_OK(file->Read(5000, sizeof(scratch), &result, scratch));
++  ASSERT_EQ(data.substr(5000, sizeof(scratch)), result.ToString());
++
++  delete file;
++  ASSERT_OK(env_->DeleteFile(test_file));
++}
++
+ TEST(EnvPosixTest, TestCloseOnExecSequentialFile) {
+   std::unordered_set<int> open_fds;
+   GetOpenFileDescriptors(&open_fds);
+diff --git a/src/test/coinsviewoverlay_tests.cpp b/src/test/coinsviewoverlay_tests.cpp
+index 19a63b6b..f65ae5fa 100644
+--- a/src/test/coinsviewoverlay_tests.cpp
++++ b/src/test/coinsviewoverlay_tests.cpp
+@@ -104,6 +104,61 @@ void CheckCache(const CBlock& block, const CCoinsViewCache& cache)
+ 
+ BOOST_AUTO_TEST_SUITE(coinsviewoverlay_tests)
+ 
++BOOST_AUTO_TEST_CASE(grouped_peek_preserves_cache_layers)
++{
++    const auto block{CreateBlock()};
++    CCoinsViewDB db{{.path = "", .cache_bytes = 1_MiB, .memory_only = true}, {}};
++    PopulateView(block, db);
++    CCoinsViewErrorCatcher checked{&db};
++    CCoinsViewCache lower{&checked};
++    CCoinsViewCache upper{&lower};
++    const auto& spent{block.vtx[2]->vin.front().prevout};
++    const auto& fresh{block.vtx[3]->vin.front().prevout};
++    BOOST_REQUIRE(lower.SpendCoin(spent));
++    Coin replacement;
++    replacement.out.nValue = 42;
++    upper.AddCoin(fresh, std::move(replacement), /*possible_overwrite=*/true);
++    const size_t above{upper.GetCacheSize()}, below{lower.GetCacheSize()};
++
++    std::vector<std::optional<Coin>> values(block.vtx.size() + 2, Coin{});
++    std::vector<CCoinsView::CoinQuery> queries;
++    for (size_t i = 0; i < block.vtx.size(); ++i) {
++        queries.push_back({&block.vtx[i]->vin.front().prevout, &values[i]});
++    }
++    queries.push_back({&spent, &values[block.vtx.size()]});
++    queries.push_back({&fresh, &values.back()});
++    const auto original{queries};
++    upper.PeekCoins({});
++    upper.PeekCoins(queries);
++    for (const auto& q : original) {
++        auto expected{upper.PeekCoin(*q.outpoint)};
++        BOOST_REQUIRE_EQUAL(expected.has_value(), q.result->has_value());
++        if (expected) BOOST_CHECK_EQUAL(expected->out.nValue, q.result->value().out.nValue);
++    }
++    BOOST_CHECK(!values[block.vtx.size()]);
++    BOOST_CHECK_EQUAL(values.back()->out.nValue, 42);
++    BOOST_CHECK_EQUAL(upper.GetCacheSize(), above);
++    BOOST_CHECK_EQUAL(lower.GetCacheSize(), below);
++}
++
++BOOST_AUTO_TEST_CASE(abandon_grouped_fetch_and_reuse)
++{
++    const auto block{CreateBlock()};
++    CCoinsViewDB db{{.path = "", .cache_bytes = 1_MiB, .memory_only = true}, {}};
++    PopulateView(block, db);
++    CCoinsViewCache main_cache{&db};
++    CoinsViewOverlay view{&main_cache, MakeStartedThreadPool()};
++    for (int pass = 0; pass < 60; ++pass) {
++        const auto guard{view.StartFetching(block)};
++        if (pass % 3 != 0) {
++            BOOST_CHECK(view.HaveCoin(block.vtx[1]->vin[0].prevout));
++        }
++        if (pass % 3 == 2) CheckCache(block, view);
++    }
++    BOOST_CHECK_EQUAL(view.GetCacheSize(), 0U);
++    BOOST_CHECK_EQUAL(main_cache.GetCacheSize(), 0U);
++}
++
+ BOOST_AUTO_TEST_CASE(fetch_inputs_from_db)
+ {
+     const auto block{CreateBlock()};
+diff --git a/src/txdb.cpp b/src/txdb.cpp
+index 16d3c112..25e10d98 100644
+--- a/src/txdb.cpp
++++ b/src/txdb.cpp
+@@ -18,6 +18,8 @@
+ #include <util/threadnames.h>
+ #include <util/vector.h>
+ 
++#include <algorithm>
++#include <array>
+ #include <chrono>
+ #include <cstdlib>
+ #include <exception>
+@@ -112,6 +114,37 @@ std::optional<Coin> CCoinsViewDB::PeekCoin(const COutPoint& outpoint) const
+     return GetCoin(outpoint);
+ }
+ 
++void CCoinsViewDB::PeekCoins(std::span<CoinQuery> queries) const
++{
++    while (!queries.empty()) {
++        auto group{queries.first(std::min(queries.size(), CDBWrapper::READ_GROUP))};
++        std::array<CDBWrapper::ReadEntry, CDBWrapper::READ_GROUP> entries;
++        for (size_t i = 0; i < group.size(); ++i) {
++            entries[i].key.reserve(DBWRAPPER_PREALLOC_KEY_SIZE);
++            entries[i].key << CoinEntry(group[i].outpoint);
++        }
++        try {
++            m_db->ReadBatch(std::span{entries}.first(group.size()));
++        } catch (const std::exception& e) {
++            throw dbwrapper_error{strprintf("Coin DB read failure: %s", e.what())};
++        }
++        for (size_t i = 0; i < group.size(); ++i) {
++            auto& coin{*group[i].result};
++            if (!entries[i].value) {
++                coin.reset();
++                continue;
++            }
++            try {
++                SpanReader{MakeWritableByteSpan(*entries[i].value)} >> coin.emplace();
++            } catch (const std::exception& e) {
++                throw dbwrapper_error{strprintf("Coin deserialization failure: %s", e.what())};
++            }
++            Assert(!coin->IsSpent());
++        }
++        queries = queries.subspan(group.size());
++    }
++}
++
+ bool CCoinsViewDB::HaveCoin(const COutPoint& outpoint) const
+ {
+     return m_db->Exists(CoinEntry(&outpoint));
+diff --git a/src/txdb.h b/src/txdb.h
+index 3a78ee49..eee2efeb 100644
+--- a/src/txdb.h
++++ b/src/txdb.h
+@@ -48,6 +48,7 @@ public:
+ 
+     std::optional<Coin> GetCoin(const COutPoint& outpoint) const override;
+     std::optional<Coin> PeekCoin(const COutPoint& outpoint) const override;
++    void PeekCoins(std::span<CoinQuery> queries) const override;
+     bool HaveCoin(const COutPoint& outpoint) const override;
+     uint256 GetBestBlock() const override;
+     std::vector<uint256> GetHeadBlocks() const override;

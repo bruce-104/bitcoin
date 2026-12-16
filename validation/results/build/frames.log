@@ -1,0 +1,8 @@
+inspected coins.cpp
+inspected txdb.cpp
+inspected dbwrapper.cpp
+inspected leveldb/db/db_impl.cc
+inspected leveldb/db/version_set.cc
+inspected leveldb/db/table_cache.cc
+inspected leveldb/table/table.cc
+inspected leveldb/util/env_posix.cc
