@@ -1,0 +1,112 @@
+2026-12-16 00:31:29.870373+00:00 width-1-2048
+lab/narrow/results/width-1-2048.log SETTINGS 2048 1048576 1280
+2026-12-16 00:32:00.161778+00:00 width-1-512
+lab/narrow/results/width-1-512.log SETTINGS 512 262144 1280
+Verified 12 guest boots and 32 complete table trials
+narrow/queries: OK
+narrow/tables.img: OK
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          32G   26G  4.6G  85% /workspace
+RPC sparse Wed Dec 16 00:32:34 UTC 2026
+STAGE sparse-lookup-cold-nmaster 2026-12-16 00:32:35.596774+00:00
+BEGIN sparse-lookup-cold-nmaster 0.0011066671564380084
+BEGIN sparse-lookup-cold-nmaster-repeat 0.9919681101236456
+END sparse-lookup-cold-nmaster 7.9657948940002825 2.34 11269857280
+STAGE sparse-lookup-cold-npoint 2026-12-16 00:32:51.257546+00:00
+BEGIN sparse-lookup-cold-npoint 0.0003698493881099364
+BEGIN sparse-lookup-cold-npoint-repeat 0.1310318401789682
+END sparse-lookup-cold-npoint 5.145146916998783 2.06 1486123008
+STAGE sparse-lookup-cold-ntail 2026-12-16 00:33:03.447784+00:00
+BEGIN sparse-lookup-cold-ntail 9.327263049705308e-05
+BEGIN sparse-lookup-cold-ntail-repeat 0.04090382979581577
+END sparse-lookup-cold-ntail 3.918205512996792 1.8500000000000003 464171008
+RPC back Wed Dec 16 00:33:14 UTC 2026
+STAGE back-lookup-cold-ntail 2026-12-16 00:33:14.700241+00:00
+BEGIN back-lookup-cold-ntail 9.327263049705308e-05
+BEGIN back-lookup-cold-ntail-repeat 0.04090382979581577
+END back-lookup-cold-ntail 3.821636615000898 1.6900000000000006 464171008
+STAGE back-lookup-cold-npoint 2026-12-16 00:33:25.218323+00:00
+BEGIN back-lookup-cold-npoint 0.0003698493881099364
+BEGIN back-lookup-cold-npoint-repeat 0.1310318401789682
+END back-lookup-cold-npoint 4.054655269999785 1.7799999999999998 1486123008
+STAGE back-lookup-cold-nmaster 2026-12-16 00:33:35.617371+00:00
+BEGIN back-lookup-cold-nmaster 0.0011066671564380084
+BEGIN back-lookup-cold-nmaster-repeat 0.9919677499976591
+END back-lookup-cold-nmaster 7.676980704000016 2.0900000000000003 11269857280
+GROUP pressure Wed Dec 16 00:33:50 UTC 2026
+STAGE pressure-36-64-cold-01-npoint 2026-12-16 00:33:50.235068+00:00
+BEGIN pressure-36-64-cold-01-npoint {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 00:34:14 2026
+END pressure-36-64-cold-01-npoint 8.709 2023882752 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 36, 'connect_ms': 6182.1} {'target_normal': 330, 'target_rss_kib': 1405956, 'other_normal': 7, 'other_rss_kib': 125188}
+CPU pressure-36-64-cold-01-npoint 22.0 requests 80782
+STAGE pressure-36-64-cold-01-ntail 2026-12-16 00:34:25.152568+00:00
+BEGIN pressure-36-64-cold-01-ntail {'pages': 2776806, 'resident': 259, 'fraction': 9.327263049705308e-05} Wed Dec 16 00:34:44 2026
+END pressure-36-64-cold-01-ntail 7.83 1058779136 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 36, 'connect_ms': 5604.56} {'target_normal': 330, 'target_rss_kib': 1032348, 'other_normal': 7, 'other_rss_kib': 125188}
+CPU pressure-36-64-cold-01-ntail 19.839999999999996 requests 89061
+STAGE pressure-36-64-cold-01-nmaster 2026-12-16 00:34:54.497856+00:00
+BEGIN pressure-36-64-cold-01-nmaster {'pages': 2776806, 'resident': 3073, 'fraction': 0.0011066671564380084} Wed Dec 16 00:35:08 2026
+END pressure-36-64-cold-01-nmaster 75.306 200239796224 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 36, 'connect_ms': 72872.37} {'target_normal': 330, 'target_rss_kib': 393292, 'other_normal': 7, 'other_rss_kib': 4}
+CPU pressure-36-64-cold-01-nmaster 110.37 requests 733938
+HASH pressure-36-64-cold-01-ntail 74.93965070800186 {'height': 965036, 'bestblock': '00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7', 'txouts': 165732866, 'bogosize': 12980695503, 'hash_serialized_3': 'e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3', 'total_amount': 20078010.50887175, 'transactions': 114687760, 'disk_size': 11383717503}
+HASH pressure-36-64-cold-01-nmaster 74.94108102199971 {'height': 965036, 'bestblock': '00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7', 'txouts': 165732866, 'bogosize': 12980695503, 'hash_serialized_3': 'e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3', 'total_amount': 20078010.50887175, 'transactions': 114687760, 'disk_size': 11383717503}
+HASH pressure-36-64-cold-01-npoint 74.94091848699827 {'height': 965036, 'bestblock': '00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7', 'txouts': 165732866, 'bogosize': 12980695503, 'hash_serialized_3': 'e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3', 'total_amount': 20078010.50887175, 'transactions': 114687760, 'disk_size': 11383717503}
+GROUP reverse Wed Dec 16 00:37:48 UTC 2026
+STAGE reverse-36-64-cold-01-nmaster 2026-12-16 00:37:49.387713+00:00
+BEGIN reverse-36-64-cold-01-nmaster {'pages': 2776806, 'resident': 3073, 'fraction': 0.0011066671564380084} Wed Dec 16 00:38:17 2026
+END reverse-36-64-cold-01-nmaster 57.757 196971905024 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 36, 'connect_ms': 55039.02} {'target_normal': 330, 'target_rss_kib': 404172, 'other_normal': 7, 'other_rss_kib': 4}
+CPU reverse-36-64-cold-01-nmaster 114.85999999999999 requests 785688
+STAGE reverse-36-64-cold-01-ntail 2026-12-16 00:39:17.666591+00:00
+BEGIN reverse-36-64-cold-01-ntail {'pages': 2776806, 'resident': 259, 'fraction': 9.327263049705308e-05} Wed Dec 16 00:39:51 2026
+END reverse-36-64-cold-01-ntail 10.363 1058787328 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 36, 'connect_ms': 7200.29} {'target_normal': 330, 'target_rss_kib': 1032096, 'other_normal': 7, 'other_rss_kib': 125124}
+CPU reverse-36-64-cold-01-ntail 26.619999999999997 requests 89510
+STAGE reverse-36-64-cold-01-npoint 2026-12-16 00:40:04.581868+00:00
+BEGIN reverse-36-64-cold-01-npoint {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 00:40:38 2026
+END reverse-36-64-cold-01-npoint 8.797 2023886848 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 36, 'connect_ms': 6290.34} {'target_normal': 330, 'target_rss_kib': 1405248, 'other_normal': 7, 'other_rss_kib': 125188}
+CPU reverse-36-64-cold-01-npoint 21.94 requests 81358
+HASH reverse-36-64-cold-01-ntail 80.88966978199824 {'height': 965036, 'bestblock': '00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7', 'txouts': 165732866, 'bogosize': 12980695503, 'hash_serialized_3': 'e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3', 'total_amount': 20078010.50887175, 'transactions': 114687760, 'disk_size': 11383717503}
+HASH reverse-36-64-cold-01-npoint 80.89037128599739 {'height': 965036, 'bestblock': '00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7', 'txouts': 165732866, 'bogosize': 12980695503, 'hash_serialized_3': 'e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3', 'total_amount': 20078010.50887175, 'transactions': 114687760, 'disk_size': 11383717503}
+HASH reverse-36-64-cold-01-nmaster 80.88917549399775 {'height': 965036, 'bestblock': '00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7', 'txouts': 165732866, 'bogosize': 12980695503, 'hash_serialized_3': 'e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3', 'total_amount': 20078010.50887175, 'transactions': 114687760, 'disk_size': 11383717503}
+GROUP first Wed Dec 16 00:42:21 UTC 2026
+STAGE first-288-default-cold-01-ntail 2026-12-16 00:42:24.924623+00:00
+BEGIN first-288-default-cold-01-ntail {'pages': 2776806, 'resident': 259, 'fraction': 9.327263049705308e-05} Wed Dec 16 00:42:33 2026
+END first-288-default-cold-01-ntail 64.1 4368429056 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 47146.06} {'target_normal': 330, 'target_rss_kib': 4266836, 'other_normal': 7, 'other_rss_kib': 125164}
+SCAN first-288-default-cold-01-ntail {'pages': 2776806, 'resident': 1066748, 'fraction': 0.384163675820349}
+SCANNED first-288-default-cold-01-ntail 84.763 7008014336 341184 340444 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 1, 'generated_bytes': 0, 'flush_bytes': 34205927, 'tips': 0, 'connect_ms': 0}
+CPU first-288-default-cold-01-ntail 165.32999999999998 requests 540148
+STAGE first-288-default-cold-01-nmaster 2026-12-16 00:45:12.739329+00:00
+BEGIN first-288-default-cold-01-nmaster {'pages': 2776806, 'resident': 3073, 'fraction': 0.0011066671564380084} Wed Dec 16 00:45:23 2026
+END first-288-default-cold-01-nmaster 57.908 11390337024 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 44624.8} {'target_normal': 330, 'target_rss_kib': 10686176, 'other_normal': 7, 'other_rss_kib': 119048}
+SCAN first-288-default-cold-01-nmaster {'pages': 2776806, 'resident': 2750328, 'fraction': 0.9904645841301121}
+SCANNED first-288-default-cold-01-nmaster 75.639 108756992 6071 5778 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 1, 'generated_bytes': 0, 'flush_bytes': 34205927, 'tips': 0, 'connect_ms': 0}
+CPU first-288-default-cold-01-nmaster 142.14000000000001 requests 6542
+STAGE first-288-default-cold-01-npoint 2026-12-16 00:47:42.121187+00:00
+BEGIN first-288-default-cold-01-npoint {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 00:47:50 2026
+END first-288-default-cold-01-npoint 62.587 5023997952 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 47177.88} {'target_normal': 330, 'target_rss_kib': 4881004, 'other_normal': 7, 'other_rss_kib': 125188}
+SCAN first-288-default-cold-01-npoint {'pages': 2776806, 'resident': 1227580, 'fraction': 0.4420834584771136}
+SCANNED first-288-default-cold-01-npoint 85.786 6353346560 309401 308552 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 1, 'generated_bytes': 0, 'flush_bytes': 34205927, 'tips': 0, 'connect_ms': 0}
+CPU first-288-default-cold-01-npoint 158.88000000000002 requests 489609
+HASH first-288-default-cold-01-nmaster 76.54091894900193 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+HASH first-288-default-cold-01-ntail 77.59829484700094 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+HASH first-288-default-cold-01-npoint 77.59910190699884 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+GROUP second Wed Dec 16 00:51:49 UTC 2026
+STAGE second-288-default-cold-01-npoint 2026-12-16 00:51:54.290930+00:00
+BEGIN second-288-default-cold-01-npoint {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 00:52:02 2026
+END second-288-default-cold-01-npoint 65.264 5023969280 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 47864.74} {'target_normal': 330, 'target_rss_kib': 4880448, 'other_normal': 7, 'other_rss_kib': 125120}
+SCAN second-288-default-cold-01-npoint {'pages': 2776806, 'resident': 1227575, 'fraction': 0.44208165784718123}
+SCANNED second-288-default-cold-01-npoint 90.441 6345830400 309380 308554 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 1, 'generated_bytes': 0, 'flush_bytes': 34205927, 'tips': 0, 'connect_ms': 0}
+CPU second-288-default-cold-01-npoint 168.73999999999998 requests 489549
+STAGE second-288-default-cold-01-nmaster 2026-12-16 00:54:45.236843+00:00
+BEGIN second-288-default-cold-01-nmaster {'pages': 2776806, 'resident': 3073, 'fraction': 0.0011066671564380084} Wed Dec 16 00:54:53 2026
+END second-288-default-cold-01-nmaster 55.066 11361210368 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 42794.07} {'target_normal': 330, 'target_rss_kib': 10812692, 'other_normal': 7, 'other_rss_kib': 124932}
+SCAN second-288-default-cold-01-nmaster {'pages': 2776806, 'resident': 2776779, 'fraction': 0.9999902765983651}
+SCANNED second-288-default-cold-01-nmaster 79.623 286720 70 27 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 1, 'generated_bytes': 0, 'flush_bytes': 34205927, 'tips': 0, 'connect_ms': 0}
+CPU second-288-default-cold-01-nmaster 133.32 requests 4928
+STAGE second-288-default-cold-01-ntail 2026-12-16 00:57:13.635470+00:00
+BEGIN second-288-default-cold-01-ntail {'pages': 2776806, 'resident': 259, 'fraction': 9.327263049705308e-05} Wed Dec 16 00:57:23 2026
+END second-288-default-cold-01-ntail 65.413 4368420864 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 49462.92} {'target_normal': 330, 'target_rss_kib': 4266832, 'other_normal': 7, 'other_rss_kib': 125168}
+SCAN second-288-default-cold-01-ntail {'pages': 2776806, 'resident': 1066751, 'fraction': 0.3841647561983084}
+SCANNED second-288-default-cold-01-ntail 86.165 7004450816 341251 340444 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 1, 'generated_bytes': 0, 'flush_bytes': 34205927, 'tips': 0, 'connect_ms': 0}
+CPU second-288-default-cold-01-ntail 159.35 requests 539973
+HASH second-288-default-cold-01-ntail 72.89779760999954 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+HASH second-288-default-cold-01-npoint 72.84892879099789 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+HASH second-288-default-cold-01-nmaster 72.25745812400055 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+FINISH Wed Dec 16 01:01:19 UTC 2026

@@ -1,0 +1,119 @@
+2026-12-16T00:54:46.138304Z [leveldb] LevelDB using max_open_files=1000 (default=1000)
+2026-12-16T00:54:46.138461Z [leveldb] Recovering log #11
+2026-12-16T00:54:46.138469Z [leveldb] Level-0 table #17: started
+2026-12-16T00:54:46.139599Z [leveldb] Level-0 table #17: 235 bytes OK
+2026-12-16T00:54:46.140595Z [leveldb] Delete type=2 #10
+2026-12-16T00:54:46.140601Z [leveldb] Delete type=2 #5
+2026-12-16T00:54:46.140603Z [leveldb] Delete type=2 #6
+2026-12-16T00:54:46.140605Z [leveldb] Delete type=0 #11
+2026-12-16T00:54:46.140607Z [leveldb] Delete type=2 #9
+2026-12-16T00:54:46.140609Z [leveldb] Delete type=3 #8
+2026-12-16T00:54:51.658841Z [leveldb] LevelDB using max_open_files=1000 (default=1000)
+2026-12-16T00:54:51.659615Z [leveldb] Recovering log #16
+2026-12-16T00:54:51.659628Z [leveldb] Level-0 table #18: started
+2026-12-16T00:54:51.660549Z [leveldb] Level-0 table #18: 597 bytes OK
+2026-12-16T00:54:51.661731Z [leveldb] Delete type=3 #15
+2026-12-16T00:54:51.661737Z [leveldb] Delete type=0 #16
+2026-12-16T00:54:51.661927Z [leveldb] Compacting 4@0 + 0@1 files
+2026-12-16T00:54:51.662822Z [leveldb] Generated table #20@0: 2 keys, 242 bytes
+2026-12-16T00:54:51.662827Z [leveldb] Compacted 4@0 + 0@1 files => 242 bytes
+2026-12-16T00:54:51.663108Z [leveldb] LevelDB using max_open_files=1000 (default=1000)
+2026-12-16T00:54:51.663257Z [leveldb] compacted to: files[ 0 1 0 0 0 0 0 ]
+2026-12-16T00:54:51.663303Z [leveldb] Delete type=2 #10
+2026-12-16T00:54:51.663346Z [leveldb] Delete type=2 #5
+2026-12-16T00:54:51.663360Z [leveldb] Delete type=2 #13
+2026-12-16T00:54:51.663373Z [leveldb] Delete type=2 #18
+2026-12-16T00:54:51.663659Z [leveldb] Recovering log #1717
+2026-12-16T00:54:51.663670Z [leveldb] Level-0 table #1726: started
+2026-12-16T00:54:51.664173Z [leveldb] Level-0 table #1726: 451 bytes OK
+2026-12-16T00:54:51.665432Z [leveldb] Delete type=0 #1717
+2026-12-16T00:54:51.665450Z [leveldb] Delete type=3 #1716
+2026-12-16T00:54:52.562294Z [leveldb] LevelDB using max_open_files=1000 (default=1000)
+2026-12-16T00:54:52.562833Z [leveldb] Recovering log #19
+2026-12-16T00:54:52.564891Z [leveldb] Delete type=0 #19
+2026-12-16T00:54:52.564899Z [leveldb] Delete type=3 #17
+2026-12-16T00:54:52.571196Z [leveldb] WriteBatch memory usage: db=index, before=0.0MiB, after=0.0MiB
+2026-12-16T00:54:52.571239Z [leveldb] WriteBatch memory usage: db=chainstate, before=0.0MiB, after=0.0MiB
+2026-12-16T00:54:52.571525Z [leveldb] LevelDB using max_open_files=1000 (default=1000)
+2026-12-16T00:54:52.571963Z [leveldb] Recovering log #1727
+2026-12-16T00:54:52.573528Z [leveldb] Delete type=0 #1727
+2026-12-16T00:54:52.573536Z [leveldb] Delete type=3 #1725
+2026-12-16T00:55:48.375500Z [leveldb] WriteBatch memory usage: db=index, before=0.0MiB, after=0.0MiB
+2026-12-16T00:55:49.578826Z [leveldb] WriteBatch memory usage: db=chainstate_snapshot, before=0.0MiB, after=53.1MiB
+2026-12-16T00:55:49.747122Z [leveldb] Level-0 table #1731: started
+2026-12-16T00:55:50.077112Z [leveldb] Level-0 table #1731: 34205927 bytes OK
+2026-12-16T00:55:50.078740Z [leveldb] Delete type=0 #1729
+2026-12-16T00:55:50.448772Z [leveldb] WriteBatch memory usage: db=chainstate_snapshot, before=53.1MiB, after=43.2MiB
+2026-12-16T00:57:08.209168Z [leveldb] WriteBatch memory usage: db=index, before=0.0MiB, after=0.0MiB
+2026-12-16T00:57:08.209439Z [leveldb] WriteBatch memory usage: db=chainstate, before=0.0MiB, after=0.0MiB
+2026-12-16T00:57:08.210416Z [leveldb] WriteBatch memory usage: db=index, before=0.0MiB, after=0.0MiB
+2026-12-16T00:57:08.210766Z [leveldb] WriteBatch memory usage: db=chainstate_snapshot, before=43.2MiB, after=43.2MiB
+2026-12-16T00:57:08.210812Z [leveldb] Level-0 table #1733: started
+2026-12-16T00:57:08.374420Z [leveldb] WriteBatch memory usage: db=index, before=0.0MiB, after=0.0MiB
+2026-12-16T00:57:08.374450Z [leveldb] WriteBatch memory usage: db=chainstate, before=0.0MiB, after=0.0MiB
+2026-12-16T00:57:08.376064Z [leveldb] WriteBatch memory usage: db=index, before=0.0MiB, after=0.0MiB
+2026-12-16T00:57:08.376092Z [leveldb] WriteBatch memory usage: db=chainstate_snapshot, before=43.2MiB, after=43.2MiB
+2026-12-16T00:57:08.434447Z [leveldb] Level-0 table #1733: 28573899 bytes OK
+2026-12-16T00:59:57.847383Z [leveldb] LevelDB using max_open_files=1000 (default=1000)
+2026-12-16T00:59:57.847627Z [leveldb] Recovering log #18
+2026-12-16T00:59:57.848013Z [leveldb] Level-0 table #20: started
+2026-12-16T00:59:57.849533Z [leveldb] Level-0 table #20: 42012 bytes OK
+2026-12-16T00:59:57.851346Z [leveldb] Delete type=0 #18
+2026-12-16T00:59:57.851354Z [leveldb] Delete type=3 #16
+2026-12-16T01:00:03.239535Z [leveldb] LevelDB using max_open_files=1000 (default=1000)
+2026-12-16T01:00:03.239792Z [leveldb] Recovering log #22
+2026-12-16T01:00:03.239804Z [leveldb] Level-0 table #24: started
+2026-12-16T01:00:03.240602Z [leveldb] Level-0 table #24: 597 bytes OK
+2026-12-16T01:00:03.241701Z [leveldb] Delete type=3 #21
+2026-12-16T01:00:03.241707Z [leveldb] Delete type=0 #22
+2026-12-16T01:00:03.242636Z [leveldb] LevelDB using max_open_files=1000 (default=1000)
+2026-12-16T01:00:03.243313Z [leveldb] Recovering log #1730
+2026-12-16T01:00:04.206835Z [leveldb] Level-0 table #1733: started
+2026-12-16T01:00:04.457175Z [leveldb] Level-0 table #1733: 28573899 bytes OK
+2026-12-16T01:00:04.462214Z [leveldb] Recovering log #1732
+2026-12-16T01:00:04.462249Z [leveldb] Level-0 table #1734: started
+2026-12-16T01:00:04.462867Z [leveldb] Level-0 table #1734: 451 bytes OK
+2026-12-16T01:00:04.464473Z [leveldb] Delete type=3 #1728
+2026-12-16T01:00:04.464492Z [leveldb] Delete type=0 #1732
+2026-12-16T01:00:04.464505Z [leveldb] Delete type=0 #1730
+2026-12-16T01:00:04.471549Z [leveldb] Compacting 4@0 + 0@1 files
+2026-12-16T01:00:05.098786Z [leveldb] Generated table #1736@0: 698993 keys, 34798659 bytes
+2026-12-16T01:00:05.304279Z [leveldb] Generated table #1737@0: 550501 keys, 27432737 bytes
+2026-12-16T01:00:05.304296Z [leveldb] Compacted 4@0 + 0@1 files => 62231396 bytes
+2026-12-16T01:00:05.304745Z [leveldb] compacted to: files[ 0 2 4 30 297 0 0 ]
+2026-12-16T01:00:05.306211Z [leveldb] Delete type=2 #1731
+2026-12-16T01:00:05.306235Z [leveldb] Delete type=2 #1734
+2026-12-16T01:00:05.306255Z [leveldb] Delete type=2 #1726
+2026-12-16T01:00:05.306848Z [leveldb] Delete type=2 #1733
+2026-12-16T01:00:05.314208Z [leveldb] Compacting 1@1 + 1@2 files
+2026-12-16T01:00:05.364721Z [leveldb] LevelDB using max_open_files=1000 (default=1000)
+2026-12-16T01:00:05.364859Z [leveldb] Recovering log #25
+2026-12-16T01:00:05.366246Z [leveldb] Delete type=3 #23
+2026-12-16T01:00:05.366254Z [leveldb] Delete type=0 #25
+2026-12-16T01:00:05.367670Z [leveldb] WriteBatch memory usage: db=index, before=0.0MiB, after=0.0MiB
+2026-12-16T01:00:05.367730Z [leveldb] WriteBatch memory usage: db=chainstate, before=0.0MiB, after=0.0MiB
+2026-12-16T01:00:05.367836Z [leveldb] compacted to: files[ 0 2 4 30 297 0 0 ]
+2026-12-16T01:00:05.368327Z [leveldb] LevelDB using max_open_files=1000 (default=1000)
+2026-12-16T01:00:05.368707Z [leveldb] Recovering log #1735
+2026-12-16T01:00:05.369932Z [leveldb] Delete type=3 #1732
+2026-12-16T01:00:05.369946Z [leveldb] Delete type=0 #1735
+2026-12-16T01:00:05.369956Z [leveldb] Delete type=2 #1738
+2026-12-16T01:00:05.371197Z [leveldb] Compacting 1@1 + 1@2 files
+2026-12-16T01:00:05.622604Z [leveldb] Generated table #1740@1: 698993 keys, 34798659 bytes
+2026-12-16T01:00:05.622662Z [leveldb] Compacted 1@1 + 1@2 files => 34798659 bytes
+2026-12-16T01:00:05.623342Z [leveldb] compacted to: files[ 0 1 4 30 297 0 0 ]
+2026-12-16T01:00:05.623501Z [leveldb] Compacting 1@1 + 3@2 files
+2026-12-16T01:00:05.767031Z [leveldb] Generated table #1741@1: 466623 keys, 23256196 bytes
+2026-12-16T01:00:05.778014Z [leveldb] Generated table #1742@1: 38145 keys, 1899085 bytes
+2026-12-16T01:00:05.788513Z [leveldb] Generated table #1743@1: 38434 keys, 1914164 bytes
+2026-12-16T01:00:05.944828Z [leveldb] Generated table #1744@1: 502799 keys, 34561831 bytes
+2026-12-16T01:00:05.975820Z [leveldb] WriteBatch memory usage: db=index, before=0.0MiB, after=0.0MiB
+2026-12-16T01:00:05.975884Z [leveldb] WriteBatch memory usage: db=chainstate_snapshot, before=0.0MiB, after=0.0MiB
+2026-12-16T01:00:06.098197Z [leveldb] Generated table #1745@1: 503651 keys, 34562846 bytes
+2026-12-16T01:00:06.105784Z [leveldb] Generated table #1746@1: 26206 keys, 1819981 bytes
+2026-12-16T01:00:06.105796Z [leveldb] Compacted 1@1 + 3@2 files => 98014103 bytes
+2026-12-16T01:00:06.106242Z [leveldb] compacted to: files[ 0 0 7 30 297 0 0 ]
+2026-12-16T01:00:06.107254Z [leveldb] Delete type=2 #1736
+2026-12-16T01:00:06.107284Z [leveldb] Delete type=2 #1718
+2026-12-16T01:00:06.109614Z [leveldb] Moved #1744 to level-3 34561831 bytes OK: files[ 0 0 6 31 297 0 0 ]
+2026-12-16T01:00:06.109976Z [leveldb] Moved #1562 to level-4 34569891 bytes OK: files[ 0 0 6 30 298 0 0 ]

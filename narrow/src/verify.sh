@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 sha256sum --quiet -c SHA256SUMS
 bash ../positional/src/verify.sh
-for name in test_records guest_check check summary tables model residency guest_tables viewer; do
+for name in test_records guest_check check summary tables restart model residency guest_tables viewer; do
     python3 "src/$name.py"
 done
 python3 - <<'PY'

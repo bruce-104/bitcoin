@@ -19,7 +19,7 @@ import os,subprocess as sp,tempfile,zipfile,hashlib
 from pathlib import Path
 with zipfile.ZipFile(os.environ['ARCH'],'a',compression=zipfile.ZIP_DEFLATED) as f:
     f.write('narrow-lab.bundle')
-    f.writestr('START-HERE.txt','Begin with lab/narrow/README.md for the latest investigation. Open lab/narrow/report.html to compare runs offline.\nThe first study is in lab/README.md. Run bash lab/narrow/src/verify.sh offline.\nFull lab history is in narrow-lab.bundle. To restore it use git clone -b research/narrow narrow-lab.bundle restored-lab.\nThe small Bitcoin Git bundle in lab/narrow/patches requires the pinned parent.\nNo blockchain data, personal wallet or executables are in this package.\n')
+    f.writestr('START-HERE.txt','Begin with lab/narrow/README.md for the latest investigation. Open lab/narrow/report.html to compare runs offline.\nThe first study is in lab/README.md. Run bash lab/narrow/src/verify.sh offline.\nFull lab history is in narrow-lab.bundle. To restore it use git clone -b research/narrow narrow-lab.bundle restored-lab.\nThe small Bitcoin Git bundle in lab/narrow/patches requires the pinned parent.\nNo raw block files, chainstate, personal wallet or compiled programs are in this package.\n')
 with tempfile.TemporaryDirectory(dir='tmp') as tmp:
     with zipfile.ZipFile(os.environ['ARCH']) as z:
         assert not z.testzip()
