@@ -2,6 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const page=fs.readFileSync(path.join(__dirname,'..','report.html'),'utf8');
 const data=JSON.parse(page.split('const groups=')[1].split(';')[0]);
+assert.equal(page.split('id="scans">')[1].split('</tbody>')[0].match(/<tr>/g).length,4);
 const controls={};
 for(const id of ['work','ref','metric','bars','raw','heading','note']){
   assert(page.includes('id="'+id+'"'));

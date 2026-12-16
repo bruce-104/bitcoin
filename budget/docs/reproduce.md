@@ -52,6 +52,7 @@ bash "$study/src/series.sh" >budget/series.log 2>&1
 cp budget/series.log "$study/results/completion.log"
 python3 "$study/src/mixed.py" >budget/mixed.log
 python3 "$study/src/trace.py" >budget/trace.log
+python3 "$study/src/trace.py" --repeat >budget/repeat.log
 python3 lab/src/manifest.py data/steady >"$study/results/fixture-final.log"
 cmp "$study/results/fixture-before.log" "$study/results/fixture-final.log"
 for step in check summary periods trace_check mixed_check tables viewer; do

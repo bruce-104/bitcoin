@@ -19,6 +19,13 @@ fields=[
 for key,name in [('cold','288 blocks · 4 lookup workers · par 4'),('limited','288 blocks · 4 lookup workers · par 4 · 256 file limit'),('pressure','36 blocks · 8 lookup workers · 8 GiB pressure · par 3')]:
     groups[name]=[[r['arm'],r['tag'],{label:float(r[k])/s for label,k,s in fields}] for r in runs if r['mode']==key]
     assert len(groups[name])==8
+labels={'vmaster':'Master','vgroup':'Group 32','vfile':'Group FD','bcap':'Bounded FD'}
+scans=[]
+for arm,name in labels.items():
+    r,=[r for r in runs if r['arm']==arm and r['scan_wall_s']]
+    cells=[(r['scan_wall_s'],1,3),(r['scan_cpu_s'],1,3),(r['scan_read_bytes'],1e9,4),
+           (r['scan_device_reads'],1,0),(r['combined_wall_s'],1,3),(r['combined_read_bytes'],1e9,4)]
+    scans.append('<tr><td>'+name+'</td>'+''.join(f'<td>{float(v)/scale:,.{digits}f}</td>' for v,scale,digits in cells)+'</tr>')
 template=(base/'src/view.html').read_text()
-(base/'report.html').write_text(template.replace('__DATA__',json.dumps(groups,separators=(',',':'))))
+(base/'report.html').write_text(template.replace('__SCANS__',''.join(scans)).replace('__DATA__',json.dumps(groups,separators=(',',':'))))
 print('Rendered offline viewer for',len(runs),'full-node runs.')

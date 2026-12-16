@@ -28,6 +28,10 @@ a{color:#005d6b}strong{font-weight:650}.ref{background:#f0f6f4}.foot{font-size:.
 <table><thead><tr><th>Build</th><th class="viz">Median · marks show all runs</th><th>Median</th><th>Difference</th><th>Change</th></tr></thead><tbody id="bars"></tbody></table>
 <p class="foot">All bars start at zero. Differences compare medians with the reference. A dash means the reference was zero. There are two runs per build and workload, with the second order reversed.</p></section>
 <section><h2>Validation measurements and selected metric</h2><table><thead><tr><th>Build</th><th>Group</th><th>Process GB</th><th>Requests</th><th>Wall s</th><th>CPU s</th><th>Selected measure</th></tr></thead><tbody id="raw"></tbody></table></section>
+<section><h2>Full UTXO scan after validation</h2>
+<p>Each build ran one live scan after its first 288 blocks at the normal descriptor limit. These observations stay fixed when you change the validation controls above. Combined totals include that same validation run and its scan.</p>
+<table><thead><tr><th>Build</th><th>Scan s</th><th>Scan CPU s</th><th>Scan GB</th><th>Scan requests</th><th>Combined s</th><th>Combined GB</th></tr></thead><tbody id="scans">__SCANS__</tbody></table>
+</section>
 <p class="foot">Requests are completed reads on a virtual device. Physical traffic is unknown. GB and MB use decimal units. Peak RSS is cumulative. The bundled archive includes the <a href="README.md">decision</a>, <a href="docs/tables.md">native comparisons</a> and <a href="docs/method.md">methods</a>.</p>
 <script>
 const groups=__DATA__;

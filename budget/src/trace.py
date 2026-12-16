@@ -1,7 +1,7 @@
 """Read-only offset replay. The existing base directory is never opened as a DB."""
 from types import SimpleNamespace
 from pathlib import Path
-import datetime,os,resource,fcntl,gzip,json,subprocess as sp,tempfile,time
+import datetime,sys,os,resource,fcntl,gzip,json,subprocess as sp,tempfile,time
 from measure import cache,diff,sample
 from replay import save,sha
 root=Path(__file__).resolve().parents[1]
@@ -31,7 +31,12 @@ with (data/'experiment.lock').open('a') as lock,tempfile.TemporaryDirectory(dir=
     out.mkdir(exist_ok=True)
     plan=[('vgroup',16384,0),('bcap',256,12),('bcap',640,32),('bcap',16384,64),('vfile',16384,330)]
     workers=4
-    for trial,order in enumerate((plan,plan[::-1]),1):
+    assert sys.argv[1:] in ([],['--repeat'])
+    # Repeat the noisy first pair with two other orderings and their reversals.
+    a=plan[2:]+plan[:2]
+    b=plan[1:]+plan[:1]
+    orders=(a,a[::-1],b,b[::-1]) if sys.argv[1:] else (plan,plan[::-1])
+    for trial,order in enumerate(orders,3 if sys.argv[1:] else 1):
         for arm,limit,cap in order:
             path=out/f'{trial}-{cap}.json'
             assert not path.exists()
