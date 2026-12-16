@@ -1,5 +1,5 @@
 """Check the non-timing controls independently of runs.csv."""
-import csv, gzip, hashlib, json, re, struct, sys
+import csv, gzip, json, re, struct, sys
 from pathlib import Path
 project=Path(__file__).resolve().parents[1]
 lab=project.parent
@@ -10,6 +10,9 @@ from measure import diff,labels
 from positional_counters import extra
 labels=labels+extra
 def read(f):return json.loads(f.read_text())
+# Match the earlier independent mapping log, including the exact untouched SST.
+prior=lab/'pages/results/diagnostic/exact-288-default-cold-01-meter/maps.tsv.gz'
+expected={Path(s.split('\t')[0]).name for s in gzip.open(prior,'rt') if s.split('\t')[2]=='1'}
 summary=[]
 n=288
 for tag in ('pmaster','ppoint','rcopy','rkeep'):
@@ -47,7 +50,8 @@ for tag in ('pmaster','ppoint','rcopy','rkeep'):
     final=dict(zip(labels,struct.unpack_from('='+str(len(labels))+'Q',(folder/'counters').read_bytes())))
     assert all(final[k]>=d['after'][k]>=d['before'][k] for k in labels)
     assert final['errors']==final['advised']==final['hint_errors']==final['random_errors']==0
-    assert maps==final['mappings'] and len(found)==len(actual)==331
+    assert maps==final['mappings'] and len(actual)==331
+    assert found==expected and actual.keys()-expected=={'001718.ldb'} and actual['001718.ldb']==207
     assert q['db_gets']>=q['db_hits']>0 and q['point_blocks']>=q['hint_calls']
     assert q['hint_aligned_B']>=q['hint_B'] and q['point_B']>=q['copied_B']+q['hit_B']
     assert q['map_bytes']+q['pread_bytes']==q['table_bytes']>0
