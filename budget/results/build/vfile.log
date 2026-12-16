@@ -1,0 +1,32 @@
+2c9b8ce6b81a937dd8335d32234802d8a5431bbe 2026-12-16 13:21:08 +0000 research: use limited descriptor hints for grouped reads on multi-page Linux mappings
+42	0	src/coins.cpp
+35	34	src/coins.h
+24	0	src/dbwrapper.cpp
+8	0	src/dbwrapper.h
+61	0	src/leveldb/db/db_impl.cc
+1	0	src/leveldb/db/db_impl.h
+48	3	src/leveldb/db/db_test.cc
+23	0	src/leveldb/db/table_cache.cc
+9	0	src/leveldb/db/table_cache.h
+40	6	src/leveldb/db/version_set.cc
+9	1	src/leveldb/db/version_set.h
+17	0	src/leveldb/include/leveldb/db.h
+7	0	src/leveldb/include/leveldb/env.h
+6	0	src/leveldb/include/leveldb/table.h
+31	23	src/leveldb/table/table.cc
+54	6	src/leveldb/util/env_posix.cc
+27	0	src/leveldb/util/env_posix_test.cc
+84	0	src/test/coinsviewoverlay_tests.cpp
+33	0	src/txdb.cpp
+1	0	src/txdb.h
+ninja: Entering directory `pages-build'
+[1/8] Generating bitcoin-build-info.h
+[2/8] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[3/8] Linking CXX static library lib/libbitcoin_clientversion.a
+[4/8] Linking CXX executable bin/bitcoin-cli
+[5/8] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[6/8] Linking CXX static library src/libleveldb.a
+[7/8] Linking CXX executable bin/bitcoind
+[8/8] Linking CXX executable bin/test_bitcoin
+4c100c12a6adebd5f993111fbec3bd8814e79c76057043be2fadcd8594ed39e0  vfile/bin/bitcoind
+4c5cd681a8f228899e5fe996b9f505a700b71347ef45d7f879fd0c9b75eaa603  vfile/libleveldb.a

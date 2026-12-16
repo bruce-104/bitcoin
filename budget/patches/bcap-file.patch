@@ -1,0 +1,48 @@
+diff --git a/src/leveldb/util/env_posix.cc b/src/leveldb/util/env_posix.cc
+index d1dde761..a1c23abf 100644
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -102,6 +102,17 @@ class Limiter {
+   std::atomic<int> acquires_allowed_;
+ };
+ 
++#if defined(__linux__)
++int MaxOpenFiles();
++
++// Advisory descriptors also count against the shared read-only limit. Keep
++// at least three quarters of that limit available for ordinary file readers.
++Limiter& HintDescriptors() {
++  static Limiter hints(std::min(64, MaxOpenFiles() / 4));
++  return hints;
++}
++#endif
++
+ // Implements sequential read access in a file using read().
+ //
+ // Instances of this class are thread-friendly but not thread-safe, as required
+@@ -231,10 +242,13 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+     // A table that fits in one page is already covered by its footer read.
+     static const long page_size = ::sysconf(_SC_PAGESIZE);
+     if (page_size > 0 && length_ > static_cast<size_t>(page_size) &&
+-        fd_limiter->Acquire()) {
+-      fd_ = fd;
+-      fd_limiter_ = fd_limiter;
+-      return;
++        HintDescriptors().Acquire()) {
++      if (fd_limiter->Acquire()) {
++        fd_ = fd;
++        fd_limiter_ = fd_limiter;
++        return;
++      }
++      HintDescriptors().Release();
+     }
+ #else
+     (void)fd_limiter;
+@@ -249,6 +263,7 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+     if (fd_ >= 0) {
+       ::close(fd_);
+       fd_limiter_->Release();
++      HintDescriptors().Release();
+     }
+ #endif
+   }

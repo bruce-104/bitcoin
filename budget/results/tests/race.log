@@ -1,0 +1,3 @@
+PASS limit 64 shared 12 cap 3, 160 rollbacks, 50 concurrent rounds, 150 FD hints, all descriptors released
+PASS limit 256 shared 51 cap 12, 160 rollbacks, 50 concurrent rounds, 600 FD hints, all descriptors released
+PASS limit 16384 shared 3276 cap 64, 160 rollbacks, 50 concurrent rounds, 3200 FD hints, all descriptors released

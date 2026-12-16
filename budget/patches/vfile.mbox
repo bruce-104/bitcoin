@@ -1,0 +1,97 @@
+From 2c9b8ce6b81a937dd8335d32234802d8a5431bbe Mon Sep 17 00:00:00 2001
+From: Read-ahead lab <lab@localhost>
+Date: Wed, 16 Dec 2026 13:21:08 +0000
+Subject: [PATCH] research: use limited descriptor hints for grouped reads on
+ multi-page Linux mappings
+
+---
+ src/leveldb/util/env_posix.cc | 43 ++++++++++++++++++++++++++++++-----
+ 1 file changed, 37 insertions(+), 6 deletions(-)
+
+diff --git a/src/leveldb/util/env_posix.cc b/src/leveldb/util/env_posix.cc
+index 10c54fe7..d1dde761 100644
+--- a/src/leveldb/util/env_posix.cc
++++ b/src/leveldb/util/env_posix.cc
+@@ -222,15 +222,35 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+   // acquired the right to use one mmap region, which will be released when this
+   // instance is destroyed.
+   PosixMmapReadableFile(std::string filename, char* mmap_base, size_t length,
+-                        Limiter* mmap_limiter)
++                        Limiter* mmap_limiter, int fd, Limiter* fd_limiter)
+       : mmap_base_(mmap_base),
+         length_(length),
+         mmap_limiter_(mmap_limiter),
+-        filename_(std::move(filename)) {}
++        filename_(std::move(filename)) {
++#if defined(__linux__)
++    // A table that fits in one page is already covered by its footer read.
++    static const long page_size = ::sysconf(_SC_PAGESIZE);
++    if (page_size > 0 && length_ > static_cast<size_t>(page_size) &&
++        fd_limiter->Acquire()) {
++      fd_ = fd;
++      fd_limiter_ = fd_limiter;
++      return;
++    }
++#else
++    (void)fd_limiter;
++#endif
++    ::close(fd);
++  }
+ 
+   ~PosixMmapReadableFile() override {
+     ::munmap(static_cast<void*>(mmap_base_), length_);
+     mmap_limiter_->Release();
++#if defined(__linux__)
++    if (fd_ >= 0) {
++      ::close(fd_);
++      fd_limiter_->Release();
++    }
++#endif
+   }
+ 
+   Status Read(uint64_t offset, size_t n, Slice* result,
+@@ -249,6 +269,13 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+     if (offset >= length_) {
+       return;
+     }
++    if (n == 0) return;
++    if (fd_ >= 0 && ::posix_fadvise(fd_, static_cast<off_t>(offset),
++          static_cast<off_t>(std::min(n, length_ - static_cast<size_t>(offset))),
++          POSIX_FADV_WILLNEED) == 0) {
++      return;
++    }
++    // No available descriptor or a failed hint. Use the mapped range instead.
+     static const size_t page_size =
+         static_cast<size_t>(::sysconf(_SC_PAGESIZE));
+     const size_t off = static_cast<size_t>(offset);
+@@ -266,6 +293,10 @@ class PosixMmapReadableFile final : public RandomAccessFile {
+   char* const mmap_base_;
+   const size_t length_;
+   Limiter* const mmap_limiter_;
++#if defined(__linux__)
++  int fd_ = -1;
++  Limiter* fd_limiter_ = nullptr;
++#endif
+   const std::string filename_;
+ };
+ 
+@@ -560,15 +591,15 @@ class PosixEnv : public Env {
+       if (mmap_base != MAP_FAILED) {
+         *result = new PosixMmapReadableFile(filename,
+                                             reinterpret_cast<char*>(mmap_base),
+-                                            file_size, &mmap_limiter_);
++                                            file_size, &mmap_limiter_, fd,
++                                            &fd_limiter_);
++        return Status::OK();  // The mapping has taken ownership of fd.
+       } else {
+         status = PosixError(filename, errno);
+       }
+     }
+     ::close(fd);
+-    if (!status.ok()) {
+-      mmap_limiter_.Release();
+-    }
++    mmap_limiter_.Release();
+     return status;
+   }
+ 
