@@ -1,0 +1,31 @@
+Wed Dec 16 00:31:14 UTC 2026
+Linux e60625d32675 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+17179869184
+400000 100000
+NAME  TYPE  SIZE ROTA   RA
+vda   disk   32G    1 8192
+pmem0 disk 14.8G    0  128
+4096
+8192
+4096
+ src/wallet/sqlite.cpp | 406 ++++++++++++++++++++++++++------------------------
+ src/wallet/sqlite.h   |  38 +++--
+ 2 files changed, 232 insertions(+), 212 deletions(-)
+pmaster
+bacb245d25dc23e0c28bb5e2b5361c3283b21315
+nmaster
+bacb245d25dc23e0c28bb5e2b5361c3283b21315
+ppoint
+2ac65fe73e8b0360e6f311058b9ef936a23b67a4
+npoint
+2ac65fe73e8b0360e6f311058b9ef936a23b67a4
+ntail
+0351318de6fbcdbe2dd2b533f06a3a9ccf34b98b
+65b5cbedd907457fc8ae0af7a7d91093c1d038ee2350ac84eeda9278e29bcb07  stock/bin/bitcoind
+bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870  narrow/repo/InRelease
+be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412  narrow/repo/Packages.xz
+g++ (Debian 14.2.0-19) 14.2.0
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+Copyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers
+7089f549fc8a2d5cecc37e69ce5777e4dabf061a	refs/heads/master
+f1fa37152556c29802428942ad4c3ab240009844	refs/pull/70/head

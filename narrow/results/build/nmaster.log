@@ -1,0 +1,130 @@
+7089f549fc8a2d5cecc37e69ce5777e4dabf061a 2026-12-16 00:00:10 +0100 Merge bitcoin/bitcoin#33033: wallet, sqlite: Encapsulate SQLite statements in a RAII class
+-- Checking for required C++ features
+-- Checking for required C++ features - done
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+
+Configuring secp256k1 subtree...
+-- Could NOT find Valgrind (missing: Valgrind_INCLUDE_DIR Valgrind_WORKS) 
+
+
+secp256k1 configure summary
+===========================
+Build artifacts:
+  library type ........................ Static
+Optional modules:
+  ECDH ................................ OFF
+  ECDSA pubkey recovery ............... ON
+  extrakeys ........................... ON
+  schnorrsig .......................... ON
+  musig ............................... ON
+  ElligatorSwift ...................... ON
+  Silent Payments ..................... ON
+Parameters:
+  ecmult window size .................. 15
+  ecmult gen table size ............... 86 KiB
+Optional features:
+  assembly ............................ x86_64
+  external callbacks .................. OFF
+Optional binaries:
+  benchmark ........................... OFF
+  noverify_tests ...................... ON
+  tests ............................... ON
+  exhaustive tests .................... ON
+  ctime_tests ......................... OFF
+  examples ............................ OFF
+
+Cross compiling ....................... FALSE
+API visibility attributes ............. OFF
+Valgrind .............................. OFF
+Preprocessor defined macros ........... ECMULT_WINDOW_SIZE=15 COMB_BLOCKS=43 COMB_TEETH=6 USE_ASM_X86_64=1
+C compiler ............................ GNU 14.2.0, /usr/bin/cc
+CFLAGS ................................ 
+Compile options ....................... -Wall -pedantic -Wcast-align -Wcast-align=strict -Wextra -Wnested-externs -Wno-long-long -Wno-overlength-strings -Wno-unused-function -Wshadow -Wstrict-prototypes -Wundef
+Build type:
+ - CMAKE_BUILD_TYPE ................... Release
+ - CFLAGS ............................. -O2 -g 
+ - LDFLAGS for executables ............ 
+ - LDFLAGS for shared libraries ....... 
+
+
+
+Configure summary
+=================
+Executables:
+  bitcoin ............................. ON
+  bitcoind ............................ ON
+  bitcoin-node (multiprocess) ......... OFF
+  bitcoin-qt (GUI) .................... OFF
+  bitcoin-gui (GUI, multiprocess) ..... OFF
+  bitcoin-cli ......................... ON
+  bitcoin-tx .......................... ON
+  bitcoin-util ........................ ON
+  bitcoin-wallet ...................... OFF
+  bitcoin-chainstate (experimental) ... OFF
+  libbitcoinkernel (experimental) ..... OFF
+  kernel-test (experimental) .......... OFF
+Optional features:
+  wallet support ...................... OFF
+  external signer ..................... ON
+  ZeroMQ .............................. OFF
+  IPC ................................. OFF
+  Embedded ASMap ...................... ON
+  USDT tracing ........................ OFF
+  QR code (GUI) ....................... OFF
+  DBus (GUI) .......................... OFF
+Tests:
+  test_bitcoin ........................ ON
+  test_bitcoin-qt ..................... OFF
+  bench_bitcoin ....................... OFF
+  fuzz binary ......................... OFF
+
+Cross compiling ....................... FALSE
+C++ compiler .......................... GNU 14.2.0, /usr/bin/c++
+CMAKE_BUILD_TYPE ...................... Release
+Preprocessor defined macros ........... 
+C++ compiler flags .................... -O2 -g0 -std=c++20 -fPIC -fno-extended-identifiers -fmacro-prefix-map=/workspace/work/pages-core/src=. -fstack-reuse=none -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -Wstack-protector -fstack-protector-all -fcf-protection=full -fstack-clash-protection -Wall -Wextra -Wformat -Wformat-security -Wvla -Wredundant-decls -Wunused-const-variable -Wunused-macros -Wdate-time -Wduplicated-branches -Wduplicated-cond -Wlogical-op -Woverloaded-virtual -Wsuggest-override -Wimplicit-fallthrough -Wbidi-chars=any -Wundef -Wmissing-noreturn -Wno-unused-parameter
+Linker flags .......................... -O2 -g0 -fstack-reuse=none -fstack-protector-all -fcf-protection=full -fstack-clash-protection -Wl,-z,relro -Wl,-z,now -Wl,-z,separate-code -fPIE -pie
+
+NOTE: The summary above may not exactly match the final applied build flags
+      if any additional CMAKE_* or environment variables have been modified.
+      To see the exact flags applied, build with the --verbose option.
+
+Treat compiler warnings as errors ..... OFF
+Use ccache for compiling .............. OFF
+
+
+-- Configuring done (0.8s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/work/pages-build
+ninja: Entering directory `pages-build'
+[1/29] Generating bitcoin-build-info.h
+[2/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/filename.cc.o
+[3/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/builder.cc.o
+[4/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_iter.cc.o
+[5/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/log_reader.cc.o
+[6/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/log_writer.cc.o
+[7/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/memtable.cc.o
+[8/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/table_cache.cc.o
+[9/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_impl.cc.o
+[10/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/block.cc.o
+[11/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/format.cc.o
+[12/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/repair.cc.o
+[13/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/two_level_iterator.cc.o
+[14/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table.cc.o
+[15/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table_builder.cc.o
+[16/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/version_set.cc.o
+[17/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env.cc.o
+[18/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/logging.cc.o
+[19/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/options.cc.o
+[20/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[21/29] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/helpers/memenv/memenv.cc.o
+[22/29] Linking CXX static library src/libleveldb.a
+[23/29] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[24/29] Linking CXX static library lib/libbitcoin_clientversion.a
+[25/29] Linking CXX executable bin/bitcoin-cli
+[26/29] Building CXX object src/CMakeFiles/bitcoin_node.dir/dbwrapper.cpp.o
+[27/29] Linking CXX static library lib/libbitcoin_node.a
+[28/29] Linking CXX executable bin/bitcoind
+[29/29] Linking CXX executable bin/test_bitcoin
+5e8012e0fe39928471819bcfa0db0b13cfffbb48431e975cb1d00801b4c6adba  nmaster/bin/bitcoind
+f72a460fcee26f6fbd9fb01bb3b8461f8ddd9e7ad174969d6f97bb116832d35e  nmaster/libleveldb.a

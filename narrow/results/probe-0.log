@@ -1,0 +1,9 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+Booting from ROM..c[?7l[2JSYSTEM 6.12.117+deb13-cloud-amd64
+SETTINGS 128 0 1280
+INITIAL 6 0 42 5 0 0 0 0 0 4 5 0 0 0 0 0 0
+1043        127         1579        292         608         925
+1143        1362        1680        390         708         lost+found
+1246        1462        199         507         825
+FINISHED
+[    2.460729] reboot: Power down

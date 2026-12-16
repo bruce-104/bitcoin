@@ -1,0 +1,29 @@
+From 48a53d0b2fd76a6c0983058f535104b5bc6bad1e Mon Sep 17 00:00:00 2001
+From: Read-ahead lab <lab@localhost>
+Date: Wed, 16 Dec 2026 00:25:22 +0000
+Subject: [PATCH] research: bound the initial mapped read of large filtered
+ tables
+
+---
+ src/leveldb/table/table.cc | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/leveldb/table/table.cc b/src/leveldb/table/table.cc
+index b4c98a3..cbcf626 100644
+--- a/src/leveldb/table/table.cc
++++ b/src/leveldb/table/table.cc
+@@ -42,6 +42,14 @@ Status Table::Open(const Options& options, RandomAccessFile* file,
+     return Status::Corruption("file is too short to be an sstable");
+   }
+ 
++  // The footer, index and filter of a large filtered SST are read together
++  // on open. Bound the first fault by hinting a suffix of at most 1 MiB.
++  // The ordinary reads below still handle other metadata sizes.
++  if (options.filter_policy != nullptr && size >= (1U << 20)) {
++    const size_t tail = size >= (32U << 20) ? (1U << 20) : size / 32;
++    file->Prefetch(size - tail, tail);
++  }
++
+   char footer_space[Footer::kEncodedLength];
+   Slice footer_input;
+   Status s = file->Read(size - Footer::kEncodedLength, Footer::kEncodedLength,

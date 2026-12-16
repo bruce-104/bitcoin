@@ -1,0 +1,27 @@
+2026-12-16 00:26:51.789378+00:00 main-0-128
+lab/narrow/results/main-0-128.log SETTINGS 128 0 1280
+2026-12-16 00:27:23.511776+00:00 main-0-8192
+lab/narrow/results/main-0-8192.log SETTINGS 8192 4194304 4096
+2026-12-16 00:27:52.996418+00:00 main-1-8192
+lab/narrow/results/main-1-8192.log SETTINGS 8192 4194304 4096
+2026-12-16 00:28:23.745260+00:00 main-1-128
+lab/narrow/results/main-1-128.log SETTINGS 128 0 1280
+2026-12-16 00:28:55.970208+00:00 width-0-512
+lab/narrow/results/width-0-512.log SETTINGS 512 262144 1280
+2026-12-16 00:29:26.882522+00:00 width-0-2048
+lab/narrow/results/width-0-2048.log SETTINGS 2048 1048576 1280
+2026-12-16 00:29:57.184812+00:00 width-1-2048
+Traceback (most recent call last):
+  File "/workspace/work/lab/narrow/src/run.py", line 20, in <module>
+    run(f'{tag}-{g}-{opt//512 if opt else 128}',opt,jobs)
+  File "/workspace/work/lab/narrow/src/run.py", line 11, in run
+    boot(opt,log)
+  File "/workspace/work/lab/narrow/src/guest.py", line 41, in boot
+    assert 'FINISHED' in s and 'SETTINGS ' in s and 'FAILED' not in s,s[-500:]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 15925 762529 13958444 9742
+STEP half 10656 44072735 2485433417306121883 10656 66071202 0 72261632 29699 681290 0 10130 8 74852 715575 1305169 14972918 17642
+STEP all 17480 72299166 14243151606365570492 17480 108381443 0 105738240 34437 746674 0 15267 8 107496 1112956 1871790 16139959 25815
+STEP repeat 34960 144598332 1773964061370112248 34960 216762886 0 105738240 34437 746674 0 15267 8 107496 1970836 1871790 16999471 25815
+qemu-system-x86_64: terminating on signal 15 from pid 61659 (/bin/bash)
+

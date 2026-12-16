@@ -1,0 +1,114 @@
+[
+ {
+  "id": 127,
+  "cohort": 0,
+  "path": "chainstate_snapshot/000127.ldb",
+  "bytes": 34561753,
+  "sha256": "6e113441084f32ecdbdc2a4a92fa4cee1ac50fa8fd1cd32a358598ab13b0f30f"
+ },
+ {
+  "id": 199,
+  "cohort": 1,
+  "path": "chainstate_snapshot/000199.ldb",
+  "bytes": 34562544,
+  "sha256": "ab9a5a47d5bb09e7ceca67c0597c1b7d9ee25e02015a3eb7b916c732e742e1d7"
+ },
+ {
+  "id": 292,
+  "cohort": 0,
+  "path": "chainstate_snapshot/000292.ldb",
+  "bytes": 34567672,
+  "sha256": "747e7d4b4b2630f11c068600dfb780bf84d97dfff255d8109a8800b8f4e064f7"
+ },
+ {
+  "id": 390,
+  "cohort": 1,
+  "path": "chainstate_snapshot/000390.ldb",
+  "bytes": 34562918,
+  "sha256": "854f8b5ee3acf50c66948ead033d04702209a7afe96744b43d7161f81b7a366b"
+ },
+ {
+  "id": 507,
+  "cohort": 0,
+  "path": "chainstate_snapshot/000507.ldb",
+  "bytes": 34567411,
+  "sha256": "decf26d6e4cb741c10670e91816d77faf945c2328983f82901c6737f8418a9d0"
+ },
+ {
+  "id": 608,
+  "cohort": 1,
+  "path": "chainstate_snapshot/000608.ldb",
+  "bytes": 34560991,
+  "sha256": "2212e5e94f8e2cd24db2c307a93c86c71442e3f4fbbc012a1aff0de8a882ed62"
+ },
+ {
+  "id": 708,
+  "cohort": 0,
+  "path": "chainstate_snapshot/000708.ldb",
+  "bytes": 34557634,
+  "sha256": "d25fd4868283b639f7c9ca047bb96d999ee6f47b6ab9901ae6ec3be960791419"
+ },
+ {
+  "id": 825,
+  "cohort": 1,
+  "path": "chainstate_snapshot/000825.ldb",
+  "bytes": 34571305,
+  "sha256": "0b23d50f29636c3ce6f630a3cfdf15d6ed5119b1c5ea91bf627ea4b2221fb950"
+ },
+ {
+  "id": 925,
+  "cohort": 0,
+  "path": "chainstate_snapshot/000925.ldb",
+  "bytes": 34567686,
+  "sha256": "6892ab7f260883414233bf136a3ada926dc09e1186764a6d744400405bc607da"
+ },
+ {
+  "id": 1043,
+  "cohort": 1,
+  "path": "chainstate_snapshot/001043.ldb",
+  "bytes": 34564621,
+  "sha256": "bdb1008da65680bf4ca3f00e56a39b160eb11fa923d6353c5a9dc45eabdcfe7b"
+ },
+ {
+  "id": 1143,
+  "cohort": 0,
+  "path": "chainstate_snapshot/001143.ldb",
+  "bytes": 34559462,
+  "sha256": "026266d196e504226ebc1844a60a9bd49c80fb1b9a4d9f643b3683ad41d2e56b"
+ },
+ {
+  "id": 1246,
+  "cohort": 1,
+  "path": "chainstate_snapshot/001246.ldb",
+  "bytes": 34563000,
+  "sha256": "97d315237eb78585dbb02a8cfdb0ff464743cebf1e486017b28cc2d51fbd8c07"
+ },
+ {
+  "id": 1362,
+  "cohort": 0,
+  "path": "chainstate_snapshot/001362.ldb",
+  "bytes": 34559753,
+  "sha256": "d45f74e930135085acabe273340a5d73053cb2366d44532e09e5dfe5772e4110"
+ },
+ {
+  "id": 1462,
+  "cohort": 1,
+  "path": "chainstate_snapshot/001462.ldb",
+  "bytes": 34568314,
+  "sha256": "5f94e7b2ce80926b891739773170f2d12b984ddec191e01cb7baa7b96bac52a4"
+ },
+ {
+  "id": 1579,
+  "cohort": 0,
+  "path": "chainstate_snapshot/001579.ldb",
+  "bytes": 34562019,
+  "sha256": "a8f8e24c17a24e9ab2877df9e8350a24cfe80a24cc51a011f4c487cfba7bcfc5"
+ },
+ {
+  "id": 1680,
+  "cohort": 1,
+  "path": "chainstate_snapshot/001680.ldb",
+  "bytes": 34560588,
+  "sha256": "c5025ca12f62d3a6ce9ac535b89ebb9e15ae5c29e43dbfc46a8dc04128b60f10"
+ }
+]
