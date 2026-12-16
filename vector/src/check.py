@@ -36,7 +36,7 @@ def duration(s):return datetime.datetime.fromisoformat(s)
 def verify_fixture():
     file=lab/'results/steady-fixture.json'
     manifest=load(file)
-    for when in ('before','after'):
+    for when in ('before','after','final'):
         log=out/f'fixture-{when}.log'
         if partial and not log.exists():continue
         assert log.read_text().split()==[sha(file),str(len(manifest)),'files',str(sum(v['bytes'] for v in manifest.values())),'bytes']

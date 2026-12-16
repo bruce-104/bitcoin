@@ -18,7 +18,7 @@ def header(vals):
     row(['---']+['---:']*(len(vals)-1))
 metrics=[('Wall','wall_s',1,3),('Connect','connect_s',1,3),('Input checks','verify_s',1,3),('CPU','cpu_s',1,3),('Kernel','system_s',1,3),('Read GB','read_bytes',1e9,4),('Requests','device_reads',1,0),('Peak MiB','peak_MiB',1,1)]
 roles=[('Prevout CPU','prevout_cpu_s',1,3),('Of which kernel','prevout_kernel_s',1,3),('Script CPU','scripts_cpu_s',1,3),('HTTP CPU','http_cpu_s',1,3),('Voluntary prevout switches','role_prevout_voluntary',1,0),('Major','major',1,0),('Minor','minor',1,0),('File cache %','post',.01,2),('FDs','after_fd',1,0),('Snapshot FDs','snapshot_fd',1,0)]
-interval=[('Launch','startup_s',1,3),('Stop','stop_s',1,3),('Measured sum','measured_phases_s',1,3),('CPU through validation','through_validation_cpu_s',1,2),('GB through validation','through_validation_bytes',1e9,4),('Requests through stop','through_stop_device_reads',1,0),('DB Δ MB','db_change_B',1e6,3),('Compactions','all_compactions_finished',1,0),('Batch flushes','all_batch_flushes',1,0)]
+interval=[('Launch','startup_s',1,3),('Stop','stop_s',1,3),('Start + validation','start_plus_validation_s',1,3),('CPU through validation','through_validation_cpu_s',1,2),('GB through validation','through_validation_bytes',1e9,4),('Requests through stop','through_stop_device_reads',1,0),('DB Δ MB','db_change_B',1e6,3),('Compactions','all_compactions_finished',1,0),('Batch flushes','all_batch_flushes',1,0)]
 def fmt(x,p):return f'{x:,.{p}f}'
 for mode,title in modes.items():
     group=[r for r in runs if r['mode']==mode]
@@ -41,7 +41,7 @@ for mode,title in modes.items():
     header(['Reference','Candidate','Measure','Before','After','Δ','Δ %','Paired range'])
     for a in arms:
         for b in arms[:arms.index(a)]:
-            for label,k,s,p in metrics+roles[:2]+[roles[4],interval[2]]:
+            for label,k,s,p in metrics+roles[:5]+roles[-2:]:
                 def vals(arm):return {r['tag']:float(r[k])/s for r in group if r['arm']==arm}
                 x,y=vals(b),vals(a)
                 assert x.keys()==y.keys()

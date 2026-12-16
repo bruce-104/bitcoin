@@ -30,7 +30,11 @@ with (data/'experiment.lock').open('a') as lock,tempfile.TemporaryDirectory(dir=
     out=results/'trace'
     out.mkdir(exist_ok=True)
     plan=[(4,'vgroup'),(4,'vfile'),(1,'vfile'),(1,'vgroup')]
-    for trial,order in enumerate((plan,plan[::-1]),1):
+    # A separate four-worker replication after the full-node series.
+    assert sys.argv[1:] in ([],['--repeat'])
+    short=plan[:2]
+    orders=[short,short[::-1],short[::-1],short] if sys.argv[1:] else [plan,plan[::-1]]
+    for trial,order in enumerate(orders,3 if sys.argv[1:] else 1):
         for workers,arm in order:
             path=out/f'{trial}-{workers}-{arm}.json'
             assert not path.exists()
@@ -48,7 +52,7 @@ with (data/'experiment.lock').open('a') as lock,tempfile.TemporaryDirectory(dir=
                 d['after_tail']=cache(files)
                 d['fds']=len(list(Path('/proc',str(p.pid),'fd').iterdir()))
                 obj=SimpleNamespace(p=p)
-                phases=['hot','nohint'] if trial==1 else ['nohint','hot']
+                phases=['hot','nohint'] if trial%2 else ['nohint','hot']
                 for phase in ['cold',*phases]:
                     before=sample(obj,None)
                     start=time.monotonic()

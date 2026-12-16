@@ -1,0 +1,87 @@
+GROUP one Wed Dec 16 13:25:21 UTC 2026
+STAGE one-288-default-cold-01-vmaster 2026-12-16 13:25:27.272202+00:00
+BEGIN one-288-default-cold-01-vmaster {'pages': 2776806, 'resident': 3073, 'fraction': 0.0011066671564380084} Wed Dec 16 13:25:38 2026
+END one-288-default-cold-01-vmaster 54.108 11361210368 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 40152.8} {'target_normal': 330, 'target_rss_kib': 10809140, 'other_normal': 7, 'other_rss_kib': 125188}
+SCAN one-288-default-cold-01-vmaster {'pages': 2776806, 'resident': 2776777, 'fraction': 0.9999895563463922}
+SCANNED one-288-default-cold-01-vmaster 77.727 13639680 897 29 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 1, 'generated_bytes': 0, 'flush_bytes': 34205927, 'tips': 0, 'connect_ms': 0}
+CPU one-288-default-cold-01-vmaster 148.67 requests 5150
+STAGE one-288-default-cold-01-vgroup 2026-12-16 13:27:52.878927+00:00
+BEGIN one-288-default-cold-01-vgroup {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 13:28:06 2026
+END one-288-default-cold-01-vgroup 58.372 5023977472 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 42673.68} {'target_normal': 330, 'target_rss_kib': 4881524, 'other_normal': 7, 'other_rss_kib': 124624}
+SCAN one-288-default-cold-01-vgroup {'pages': 2776806, 'resident': 1227576, 'fraction': 0.4420820179731677}
+SCANNED one-288-default-cold-01-vgroup 84.562 6346211328 309374 308554 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 1, 'generated_bytes': 0, 'flush_bytes': 34205927, 'tips': 0, 'connect_ms': 0}
+CPU one-288-default-cold-01-vgroup 175.07 requests 489736
+STAGE one-288-default-cold-01-vfile 2026-12-16 13:30:32.903822+00:00
+BEGIN one-288-default-cold-01-vfile {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 13:30:44 2026
+END one-288-default-cold-01-vfile 56.713 5023993856 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 41242.06} {'target_normal': 330, 'target_rss_kib': 4881184, 'other_normal': 7, 'other_rss_kib': 125172}
+SCAN one-288-default-cold-01-vfile {'pages': 2776806, 'resident': 1227580, 'fraction': 0.4420834584771136}
+SCANNED one-288-default-cold-01-vfile 86.962 6345818112 309381 308551 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 1, 'generated_bytes': 0, 'flush_bytes': 34205927, 'tips': 0, 'connect_ms': 0}
+CPU one-288-default-cold-01-vfile 167.82999999999998 requests 489563
+HASH one-288-default-cold-01-vfile 58.737966209999286 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+HASH one-288-default-cold-01-vgroup 60.19086641799731 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+HASH one-288-default-cold-01-vmaster 60.096175689999654 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+GROUP two Wed Dec 16 13:34:19 UTC 2026
+STAGE two-288-default-cold-01-vgroup 2026-12-16 13:34:22.697928+00:00
+BEGIN two-288-default-cold-01-vgroup {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 13:34:33 2026
+END two-288-default-cold-01-vgroup 56.469 5023969280 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 41179.97} {'target_normal': 330, 'target_rss_kib': 4880984, 'other_normal': 7, 'other_rss_kib': 125172}
+CPU two-288-default-cold-01-vgroup 168.35 requests 489846
+STAGE two-288-default-cold-01-vfile 2026-12-16 13:35:34.402803+00:00
+BEGIN two-288-default-cold-01-vfile {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 13:35:44 2026
+END two-288-default-cold-01-vfile 53.139 5023973376 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 38721.38} {'target_normal': 330, 'target_rss_kib': 4880880, 'other_normal': 7, 'other_rss_kib': 125172}
+CPU two-288-default-cold-01-vfile 159.65 requests 489850
+STAGE two-288-default-cold-01-vmaster 2026-12-16 13:36:42.761811+00:00
+BEGIN two-288-default-cold-01-vmaster {'pages': 2776806, 'resident': 3073, 'fraction': 0.0011066671564380084} Wed Dec 16 13:36:51 2026
+END two-288-default-cold-01-vmaster 54.797 11361251328 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 39946.73} {'target_normal': 330, 'target_rss_kib': 10812664, 'other_normal': 7, 'other_rss_kib': 125188}
+CPU two-288-default-cold-01-vmaster 149.16 requests 5073
+HASH two-288-default-cold-01-vgroup 66.78927159600062 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+HASH two-288-default-cold-01-vfile 67.05916329200045 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+HASH two-288-default-cold-01-vmaster 66.91854869700182 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+GROUP three Wed Dec 16 13:39:06 UTC 2026
+STAGE three-288-default-cold-01-vfile 2026-12-16 13:39:07.289138+00:00
+BEGIN three-288-default-cold-01-vfile {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 13:39:18 2026
+END three-288-default-cold-01-vfile 59.121 5023981568 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 43705.08} {'target_normal': 330, 'target_rss_kib': 4882116, 'other_normal': 7, 'other_rss_kib': 125172}
+CPU three-288-default-cold-01-vfile 178.85999999999999 requests 489632
+STAGE three-288-default-cold-01-vmaster 2026-12-16 13:40:23.510903+00:00
+BEGIN three-288-default-cold-01-vmaster {'pages': 2776806, 'resident': 3073, 'fraction': 0.0011066671564380084} Wed Dec 16 13:40:33 2026
+END three-288-default-cold-01-vmaster 57.331 11361239040 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 43209.12} {'target_normal': 330, 'target_rss_kib': 10812188, 'other_normal': 7, 'other_rss_kib': 125172}
+CPU three-288-default-cold-01-vmaster 161.59 requests 4870
+STAGE three-288-default-cold-01-vgroup 2026-12-16 13:41:35.775282+00:00
+BEGIN three-288-default-cold-01-vgroup {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 13:41:46 2026
+END three-288-default-cold-01-vgroup 56.908 5024325632 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 288, 'connect_ms': 40903.69} {'target_normal': 330, 'target_rss_kib': 4881812, 'other_normal': 7, 'other_rss_kib': 125188}
+CPU three-288-default-cold-01-vgroup 169.71 requests 489481
+HASH three-288-default-cold-01-vfile 68.75560136900094 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+HASH three-288-default-cold-01-vmaster 68.7684656579986 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+HASH three-288-default-cold-01-vgroup 68.7702698380017 {'height': 965288, 'bestblock': '00000000000000000000091aa1717781c678617341250404a59a280fa168bc27', 'txouts': 165542149, 'bogosize': 12966910649, 'hash_serialized_3': '38db8b9eb1d22dd64d4aa512ac3d27239967696bf70d44ef3d86304305587907', 'total_amount': 20078798.00862205, 'transactions': 114542433, 'disk_size': 11434856424}
+GROUP four Wed Dec 16 13:44:05 UTC 2026
+STAGE four-36-64-cold-01-vmaster 2026-12-16 13:44:05.240251+00:00
+BEGIN four-36-64-cold-01-vmaster {'pages': 2776806, 'resident': 3073, 'fraction': 0.0011066671564380084} Wed Dec 16 13:44:26 2026
+END four-36-64-cold-01-vmaster 55.785 196336214016 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 36, 'connect_ms': 53625.7} {'target_normal': 330, 'target_rss_kib': 408588, 'other_normal': 7, 'other_rss_kib': 4}
+CPU four-36-64-cold-01-vmaster 104.55 requests 795957
+STAGE four-36-64-cold-01-vfile 2026-12-16 13:45:24.099806+00:00
+BEGIN four-36-64-cold-01-vfile {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 13:45:42 2026
+END four-36-64-cold-01-vfile 10.132 2023903232 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 36, 'connect_ms': 7361.68} {'target_normal': 330, 'target_rss_kib': 1406064, 'other_normal': 7, 'other_rss_kib': 125188}
+CPU four-36-64-cold-01-vfile 24.729999999999997 requests 81697
+STAGE four-36-64-cold-01-vgroup 2026-12-16 13:45:54.772370+00:00
+BEGIN four-36-64-cold-01-vgroup {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 13:46:20 2026
+END four-36-64-cold-01-vgroup 8.507 2023899136 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 36, 'connect_ms': 5947.02} {'target_normal': 330, 'target_rss_kib': 1407752, 'other_normal': 7, 'other_rss_kib': 125188}
+CPU four-36-64-cold-01-vgroup 20.869999999999997 requests 81533
+HASH four-36-64-cold-01-vfile 80.5531022920004 {'height': 965036, 'bestblock': '00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7', 'txouts': 165732866, 'bogosize': 12980695503, 'hash_serialized_3': 'e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3', 'total_amount': 20078010.50887175, 'transactions': 114687760, 'disk_size': 11383717503}
+HASH four-36-64-cold-01-vmaster 80.50239447000058 {'height': 965036, 'bestblock': '00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7', 'txouts': 165732866, 'bogosize': 12980695503, 'hash_serialized_3': 'e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3', 'total_amount': 20078010.50887175, 'transactions': 114687760, 'disk_size': 11383717503}
+HASH four-36-64-cold-01-vgroup 80.55339256599837 {'height': 965036, 'bestblock': '00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7', 'txouts': 165732866, 'bogosize': 12980695503, 'hash_serialized_3': 'e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3', 'total_amount': 20078010.50887175, 'transactions': 114687760, 'disk_size': 11383717503}
+GROUP five Wed Dec 16 13:48:02 UTC 2026
+STAGE five-36-64-cold-01-vgroup 2026-12-16 13:48:02.952583+00:00
+BEGIN five-36-64-cold-01-vgroup {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 13:48:27 2026
+END five-36-64-cold-01-vgroup 9.866 2023890944 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 36, 'connect_ms': 7615.81} {'target_normal': 330, 'target_rss_kib': 1407204, 'other_normal': 7, 'other_rss_kib': 125188}
+CPU five-36-64-cold-01-vgroup 25.560000000000002 requests 82049
+STAGE five-36-64-cold-01-vfile 2026-12-16 13:48:39.860301+00:00
+BEGIN five-36-64-cold-01-vfile {'pages': 2776806, 'resident': 1027, 'fraction': 0.0003698493881099364} Wed Dec 16 13:49:07 2026
+END five-36-64-cold-01-vfile 8.767 2023886848 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 36, 'connect_ms': 6348.74} {'target_normal': 330, 'target_rss_kib': 1408560, 'other_normal': 7, 'other_rss_kib': 125188}
+CPU five-36-64-cold-01-vfile 21.79 requests 81060
+STAGE five-36-64-cold-01-vmaster 2026-12-16 13:49:17.845269+00:00
+BEGIN five-36-64-cold-01-vmaster {'pages': 2776806, 'resident': 3073, 'fraction': 0.0011066671564380084} Wed Dec 16 13:49:30 2026
+END five-36-64-cold-01-vmaster 61.452 198037143552 {'compactions_started': 0, 'compactions_finished': 0, 'trivial_moves': 0, 'batch_flushes': 0, 'generated_bytes': 0, 'flush_bytes': 0, 'tips': 36, 'connect_ms': 58782.19} {'target_normal': 330, 'target_rss_kib': 377252, 'other_normal': 7, 'other_rss_kib': 4}
+CPU five-36-64-cold-01-vmaster 119.24 requests 757487
+HASH five-36-64-cold-01-vmaster 79.75651972000196 {'height': 965036, 'bestblock': '00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7', 'txouts': 165732866, 'bogosize': 12980695503, 'hash_serialized_3': 'e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3', 'total_amount': 20078010.50887175, 'transactions': 114687760, 'disk_size': 11383717503}
+HASH five-36-64-cold-01-vgroup 79.75745263699719 {'height': 965036, 'bestblock': '00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7', 'txouts': 165732866, 'bogosize': 12980695503, 'hash_serialized_3': 'e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3', 'total_amount': 20078010.50887175, 'transactions': 114687760, 'disk_size': 11383717503}
+HASH five-36-64-cold-01-vfile 79.77341434300251 {'height': 965036, 'bestblock': '00000000000000000001d99759e89382c0541bbf97847d72adf1265e7276abf7', 'txouts': 165732866, 'bogosize': 12980695503, 'hash_serialized_3': 'e2aaaeeabb54ed22db14e77648720c7e73113b8878fec49be83691eaf9563da3', 'total_amount': 20078010.50887175, 'transactions': 114687760, 'disk_size': 11383717503}
+FINISH Wed Dec 16 13:52:21 UTC 2026
