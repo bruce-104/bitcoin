@@ -1,0 +1,37 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/work/position-ldb
+ninja: Entering directory `position-ldb'
+[1/7] Building CXX object CMakeFiles/leveldb.dir/util/env_posix.cc.o
+[2/7] Linking CXX static library libleveldb.a
+[3/7] Linking CXX executable fault_injection_test
+[4/7] Linking CXX executable db_test
+[5/7] Linking CXX executable recovery_test
+[6/7] Linking CXX executable table_test
+[7/7] Linking CXX executable env_posix_test
+Internal ctest changing into directory: /workspace/work/position-ldb
+Test project /workspace/work/position-ldb
+    Start  2: fault_injection_test
+1/5 Test  #2: fault_injection_test .............   Passed    0.44 sec
+    Start 11: db_test
+2/5 Test #11: db_test ..........................   Passed   55.37 sec
+    Start 15: recovery_test
+3/5 Test #15: recovery_test ....................   Passed    0.07 sec
+    Start 22: table_test
+4/5 Test #22: table_test .......................   Passed    0.65 sec
+    Start 30: env_posix_test
+5/5 Test #30: env_posix_test ...................***Failed    0.02 sec
+==== Test EnvPosixTest.TestOpenOnRead
+==== Test EnvPosixTest.TestMmapPrefetch
+==== Test EnvPosixTest.TestCloseOnExecSequentialFile
+==== Test EnvPosixTest.TestCloseOnExecRandomAccessFile
+/workspace/work/pages-core/src/leveldb/util/env_posix_test.cc:121: failed: 1 == 4 Expected exactly one newly opened file descriptor during test setup
+
+
+80% tests passed, 1 tests failed out of 5
+
+Total Test time (real) =  56.56 sec
+
+The following tests FAILED:
+	 30 - env_posix_test (Failed)
+Errors while running CTest

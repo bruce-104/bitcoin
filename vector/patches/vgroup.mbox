@@ -1,0 +1,173 @@
+From 9f3e1638f04fb3a3d8714b237cb3bd357b396022 Mon Sep 17 00:00:00 2001
+From: Read-ahead lab <lab@localhost>
+Date: Wed, 16 Dec 2026 08:04:04 +0000
+Subject: [PATCH] research: stage 32 prevout reads together and publish each
+ group with one release
+
+---
+ src/coins.cpp                       | 14 +++++---------
+ src/coins.h                         | 24 ++++++++++++++++--------
+ src/dbwrapper.h                     |  2 +-
+ src/leveldb/db/db_impl.cc           |  2 +-
+ src/test/coinsviewoverlay_tests.cpp | 29 +++++++++++++++++++++++++++++
+ 5 files changed, 52 insertions(+), 19 deletions(-)
+
+diff --git a/src/coins.cpp b/src/coins.cpp
+index 1d694777..f666fb9e 100644
+--- a/src/coins.cpp
++++ b/src/coins.cpp
+@@ -390,11 +390,6 @@ void CCoinsViewCache::SanityCheck() const
+ 
+ bool CoinsViewOverlay::ProcessInput() noexcept
+ {
+-#if defined(__linux__)
+-    constexpr uint32_t WIDTH{12};
+-#else
+-    constexpr uint32_t WIDTH{1};
+-#endif
+     const auto first{m_input_head.fetch_add(WIDTH, std::memory_order_relaxed)};
+     if (first >= m_inputs.size()) return false;
+     auto inputs{std::span{m_inputs}.subspan(first, std::min<size_t>(WIDTH, m_inputs.size() - first))};
+@@ -407,10 +402,11 @@ bool CoinsViewOverlay::ProcessInput() noexcept
+         }
+         base->PeekCoins(std::span{queries}.first(inputs.size()));
+     }
+-    for (auto& input : inputs) {
+-        Assert(!input.ready.test_and_set(std::memory_order_release));
+-        input.ready.notify_one();
+-    }
++    // The consumer advances strictly in order. Publish the entire group
++    // through its first entry, including a short final group.
++    auto& ready{inputs.front().ready};
++    Assert(!ready.test_and_set(std::memory_order_release));
++    ready.notify_one();
+     return true;
+ }
+ 
+diff --git a/src/coins.h b/src/coins.h
+index 107762aa..15f6cf27 100644
+--- a/src/coins.h
++++ b/src/coins.h
+@@ -621,14 +621,14 @@ public:
+  * is stopped.
+  *
+  * A worker atomically claims a bounded contiguous group, reads the coins without
+- * modifying the base view, then publishes each result in input order. Different
++ * modifying the base view, then publishes the group via its first entry. Different
+  * workers may finish out of order. The ready flag pairs release with acquire.
+  * Concurrent read access to all base views is required.
+  *
+  * The main thread is the only consumer of the fetched coins. FetchCoinFromBase is called when a coin is requested on
+  * the main thread and is not already in the cache. It checks whether the next unconsumed entry in m_inputs has the
+- * requested outpoint. On a match, m_input_tail is advanced and the entry's ready flag is waited on with an acquire
+- * memory order until a worker has finished fetching it. The coin is then moved out and returned.
++ * requested outpoint. On the first match of each group it waits for the worker to publish all results.
++ * Each match advances m_input_tail by one. The coin is moved out and returned.
+  *
+  * StopFetching() is called in Flush() and in Reset() (the per-block teardown) so workers stop before the block they
+  * reference goes away. It stops fetching by moving m_input_head to the end of m_inputs (so workers quickly exit),
+@@ -663,6 +663,11 @@ public:
+ class CoinsViewOverlay : public CCoinsViewCache
+ {
+ private:
++#if defined(__linux__)
++    static constexpr uint32_t WIDTH{32};
++#else
++    static constexpr uint32_t WIDTH{1};
++#endif
+     //! The latest input not yet being fetched. Workers atomically increment this when fetching.
+     std::atomic_uint32_t m_input_head{0};
+     //! The latest input not yet accessed by a consumer. Only the main thread increments this.
+@@ -670,7 +675,7 @@ private:
+ 
+     //! The inputs of the block which is being fetched.
+     struct InputToFetch {
+-        //! Workers set this after setting the coin. The main thread tests this before reading the coin.
++        //! Only the first entry in each group signals completion to the main thread.
+         std::atomic_flag ready{};
+         //! The outpoint of the input to fetch.
+         const COutPoint& outpoint;
+@@ -719,10 +724,13 @@ private:
+         // This assumes ConnectBlock accesses all inputs in the same order as
+         // they are added to m_inputs in StartFetching.
+         if (m_input_tail < m_inputs.size() && m_inputs[m_input_tail].outpoint == outpoint) {
+-            // We advance the tail since the input is cached and not accessed through this method again.
+-            auto& input{m_inputs[m_input_tail++]};
+-            // Wait until the coin is ready to be read. We need acquire so we match the worker thread's release.
+-            input.ready.wait(/*old=*/false, std::memory_order_acquire);
++            // Only this thread advances the tail, one matching entry at a
++            // time. The first acquire covers all subsequent coins in the group.
++            auto& input{m_inputs[m_input_tail]};
++            if (m_input_tail % WIDTH == 0) {
++                input.ready.wait(/*old=*/false, std::memory_order_acquire);
++            }
++            ++m_input_tail;
+             // We can move the coin since we won't access this input again.
+             return std::move(input.coin);
+         }
+diff --git a/src/dbwrapper.h b/src/dbwrapper.h
+index f0e728a5..5a767bfc 100644
+--- a/src/dbwrapper.h
++++ b/src/dbwrapper.h
+@@ -234,7 +234,7 @@ public:
+         DataStream key;
+         std::optional<std::string> value;
+     };
+-    static constexpr size_t READ_GROUP{16};
++    static constexpr size_t READ_GROUP{32};
+     //! Fill deobfuscated values. Only a missing key gives nullopt.
+     void ReadBatch(std::span<ReadEntry> entries) const;
+ 
+diff --git a/src/leveldb/db/db_impl.cc b/src/leveldb/db/db_impl.cc
+index c3626b2c..585d142f 100644
+--- a/src/leveldb/db/db_impl.cc
++++ b/src/leveldb/db/db_impl.cc
+@@ -1178,7 +1178,7 @@ void DBImpl::GetMany(const ReadOptions& options, ReadRequest* requests,
+     bool on_disk = false;
+   };
+   while (count) {
+-    constexpr size_t kMax = 16;
++    constexpr size_t kMax = 32;
+     Slot slots[kMax];
+     const size_t n = std::min(count, kMax);
+     mutex_.Unlock();
+diff --git a/src/test/coinsviewoverlay_tests.cpp b/src/test/coinsviewoverlay_tests.cpp
+index f65ae5fa..ea5e74c1 100644
+--- a/src/test/coinsviewoverlay_tests.cpp
++++ b/src/test/coinsviewoverlay_tests.cpp
+@@ -159,6 +159,35 @@ BOOST_AUTO_TEST_CASE(abandon_grouped_fetch_and_reuse)
+     BOOST_CHECK_EQUAL(main_cache.GetCacheSize(), 0U);
+ }
+ 
++BOOST_AUTO_TEST_CASE(group_publication_boundaries)
++{
++    CCoinsViewDB db{{.path = "", .cache_bytes = 1_MiB, .memory_only = true}, {}};
++    CCoinsViewCache base{&db};
++    CoinsViewOverlay view{&base, MakeStartedThreadPool()};
++    for (const int count : {1, 2, 31, 32, 33, 63, 64, 65, 257}) {
++        CBlock block;
++        CMutableTransaction coinbase;
++        coinbase.vin.emplace_back();
++        block.vtx.push_back(MakeTransactionRef(coinbase));
++        CMutableTransaction tx;
++        for (int i = 0; i < count; ++i) {
++            tx.vin.emplace_back(Txid::FromUint256(uint256(i + 1)), 0);
++        }
++        block.vtx.push_back(MakeTransactionRef(tx));
++        PopulateView(block, db);
++        for (int pass = 0; pass < 8; ++pass) {
++            const auto guard{view.StartFetching(block)};
++            // Alternate early teardown and crossing each publication boundary.
++            const int limit{pass % 2 ? count : count / 2};
++            for (int i = 0; i < limit; ++i) {
++                const auto& prevout{tx.vin[i].prevout};
++                BOOST_CHECK_EQUAL(view.AccessCoin(prevout).out.nValue, 1);
++                BOOST_CHECK(!base.HaveCoinInCache(prevout));
++            }
++        }
++    }
++}
++
+ BOOST_AUTO_TEST_CASE(fetch_inputs_from_db)
+ {
+     const auto block{CreateBlock()};

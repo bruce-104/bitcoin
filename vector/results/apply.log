@@ -1,0 +1,14 @@
+4832a03363ca1b796589556ec9ffce155dcddda3 Merge bitcoin/bitcoin#37240: iwyu: Fix warnings in `src/policy/fees` and treat them as errors
+ ci/test/03_test_script.sh                  | 2 +-
+ src/policy/fees/block_policy_estimator.cpp | 5 ++---
+ src/policy/fees/block_policy_estimator.h   | 5 ++---
+ src/policy/fees/estimator_args.cpp         | 1 +
+ src/policy/fees/estimator_man.cpp          | 2 ++
+ src/policy/fees/estimator_man.h            | 9 ++++++---
+ src/policy/fees/mempool_estimator.cpp      | 8 ++++++++
+ src/policy/fees/mempool_estimator.h        | 9 ++++++---
+ src/test/feerounder_tests.cpp              | 1 +
+ src/test/fuzz/fees.cpp                     | 1 +
+ 10 files changed, 30 insertions(+), 13 deletions(-)
+vgroup applied on 4832a03363ca1b796589556ec9ffce155dcddda3, tree d2f7080f4082f6b3724c669a623f3570fe7e5e50
+vfile applied on 4832a03363ca1b796589556ec9ffce155dcddda3, tree c31fd347f3d3da345bf5afbc24615ed1142a869b

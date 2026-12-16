@@ -1,0 +1,140 @@
+Temporary test directory at /workspace/work/tmp/testrun₿🏃20261216_132111_e2qc8m4s
+1/10 - feature_assumeutxo.py passed, Duration: 14 s
+4/10 - feature_utxo_set_hash.py passed, Duration: 1 s
+6/10 - rpc_blockchain.py --v1transport passed, Duration: 13 s
+7/10 - feature_block.py passed, Duration: 40 s
+8/10 - rpc_scantxoutset.py passed, Duration: 4 s
+9/10 - rpc_blockchain.py --v2transport passed, Duration: 11 s
+2/10 - feature_reindex.py failed (exit code 1), Duration: 1 s
+
+stdout:
+2026-12-16T13:21:27.541616Z TestFramework (INFO): PRNG seed is: 6550467976235995288
+2026-12-16T13:21:27.594963Z TestFramework (INFO): Initializing test directory /workspace/work/tmp/testrun₿🏃20261216_132111_e2qc8m4s/feature_reindex_7
+2026-12-16T13:21:27.756585Z TestFramework (ERROR): Unexpected exception:
+Traceback (most recent call last):
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 145, in main
+    self.setup()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 280, in setup
+    self.setup_network()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 367, in setup_network
+    self.setup_nodes()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 389, in setup_nodes
+    self.start_nodes()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 526, in start_nodes
+    node.wait_for_rpc_connection(wait_for_full_init=wait_for_full_init)
+  File "/workspace/work/pages-core/test/functional/test_framework/test_node.py", line 375, in wait_for_rpc_connection
+    raise FailedToStartError(self._node_msg(
+test_framework.test_node.FailedToStartError: [node 0] bitcoind exited with status 1 during initialization. Error: Unable to start HTTP server. See debug log for details.
+************************
+
+2026-12-16T13:21:27.814809Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-16T13:21:27.814969Z TestFramework (WARNING): Not cleaning up dir /workspace/work/tmp/testrun₿🏃20261216_132111_e2qc8m4s/feature_reindex_7
+2026-12-16T13:21:27.815020Z TestFramework (ERROR): Test failed. Test logging available at /workspace/work/tmp/testrun₿🏃20261216_132111_e2qc8m4s/feature_reindex_7/test_framework.log
+2026-12-16T13:21:27.815164Z TestFramework (ERROR): 
+2026-12-16T13:21:27.815253Z TestFramework (ERROR): Hint: Call /workspace/work/pages-core/test/functional/combine_logs.py '/workspace/work/tmp/testrun₿🏃20261216_132111_e2qc8m4s/feature_reindex_7' to consolidate all logs
+2026-12-16T13:21:27.815284Z TestFramework (ERROR): 
+2026-12-16T13:21:27.815307Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-16T13:21:27.815351Z TestFramework (ERROR): https://github.com/bitcoin/bitcoin/issues
+2026-12-16T13:21:27.815380Z TestFramework (ERROR): 
+
+
+stderr:
+[node 0] Cleaning up leftover process
+
+
+3/10 - rpc_dumptxoutset.py failed (exit code 1), Duration: 1 s
+
+stdout:
+2026-12-16T13:21:28.823420Z TestFramework (INFO): PRNG seed is: 684156135912295376
+2026-12-16T13:21:28.828500Z TestFramework (INFO): Initializing test directory /workspace/work/tmp/testrun₿🏃20261216_132111_e2qc8m4s/rpc_dumptxoutset_6
+2026-12-16T13:21:29.001207Z TestFramework (ERROR): Unexpected exception:
+Traceback (most recent call last):
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 145, in main
+    self.setup()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 280, in setup
+    self.setup_network()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 367, in setup_network
+    self.setup_nodes()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 389, in setup_nodes
+    self.start_nodes()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 526, in start_nodes
+    node.wait_for_rpc_connection(wait_for_full_init=wait_for_full_init)
+  File "/workspace/work/pages-core/test/functional/test_framework/test_node.py", line 375, in wait_for_rpc_connection
+    raise FailedToStartError(self._node_msg(
+test_framework.test_node.FailedToStartError: [node 0] bitcoind exited with status 1 during initialization. Error: Unable to start HTTP server. See debug log for details.
+************************
+
+2026-12-16T13:21:29.052649Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-16T13:21:29.052768Z TestFramework (WARNING): Not cleaning up dir /workspace/work/tmp/testrun₿🏃20261216_132111_e2qc8m4s/rpc_dumptxoutset_6
+2026-12-16T13:21:29.052807Z TestFramework (ERROR): Test failed. Test logging available at /workspace/work/tmp/testrun₿🏃20261216_132111_e2qc8m4s/rpc_dumptxoutset_6/test_framework.log
+2026-12-16T13:21:29.052892Z TestFramework (ERROR): 
+2026-12-16T13:21:29.052970Z TestFramework (ERROR): Hint: Call /workspace/work/pages-core/test/functional/combine_logs.py '/workspace/work/tmp/testrun₿🏃20261216_132111_e2qc8m4s/rpc_dumptxoutset_6' to consolidate all logs
+2026-12-16T13:21:29.052998Z TestFramework (ERROR): 
+2026-12-16T13:21:29.053017Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-16T13:21:29.053055Z TestFramework (ERROR): https://github.com/bitcoin/bitcoin/issues
+2026-12-16T13:21:29.053100Z TestFramework (ERROR): 
+
+
+stderr:
+[node 0] Cleaning up leftover process
+
+
+5/10 - feature_utxo_abort_on_error.py failed (exit code 1), Duration: 0 s
+
+stdout:
+2026-12-16T13:21:31.934856Z TestFramework (INFO): PRNG seed is: 1346705496859031692
+2026-12-16T13:21:31.937111Z TestFramework (INFO): Initializing test directory /workspace/work/tmp/testrun₿🏃20261216_132111_e2qc8m4s/feature_utxo_abort_on_error_4
+2026-12-16T13:21:32.107500Z TestFramework (ERROR): Unexpected exception:
+Traceback (most recent call last):
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 145, in main
+    self.setup()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 280, in setup
+    self.setup_network()
+  File "/workspace/work/pages-build/test/functional/feature_utxo_abort_on_error.py", line 40, in setup_network
+    self.setup_nodes() # Start with nodes disconnected
+    ^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 389, in setup_nodes
+    self.start_nodes()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 526, in start_nodes
+    node.wait_for_rpc_connection(wait_for_full_init=wait_for_full_init)
+  File "/workspace/work/pages-core/test/functional/test_framework/test_node.py", line 375, in wait_for_rpc_connection
+    raise FailedToStartError(self._node_msg(
+test_framework.test_node.FailedToStartError: [node 0] bitcoind exited with status 1 during initialization. Error: Unable to start HTTP server. See debug log for details.
+************************
+
+2026-12-16T13:21:32.159820Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-16T13:21:32.159949Z TestFramework (WARNING): Not cleaning up dir /workspace/work/tmp/testrun₿🏃20261216_132111_e2qc8m4s/feature_utxo_abort_on_error_4
+2026-12-16T13:21:32.160000Z TestFramework (ERROR): Test failed. Test logging available at /workspace/work/tmp/testrun₿🏃20261216_132111_e2qc8m4s/feature_utxo_abort_on_error_4/test_framework.log
+2026-12-16T13:21:32.160151Z TestFramework (ERROR): 
+2026-12-16T13:21:32.160235Z TestFramework (ERROR): Hint: Call /workspace/work/pages-core/test/functional/combine_logs.py '/workspace/work/tmp/testrun₿🏃20261216_132111_e2qc8m4s/feature_utxo_abort_on_error_4' to consolidate all logs
+2026-12-16T13:21:32.160264Z TestFramework (ERROR): 
+2026-12-16T13:21:32.160283Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-16T13:21:32.160322Z TestFramework (ERROR): https://github.com/bitcoin/bitcoin/issues
+2026-12-16T13:21:32.160375Z TestFramework (ERROR): 
+
+
+stderr:
+[node 1] Cleaning up leftover process
+[node 0] Cleaning up leftover process
+
+
+Remaining jobs: [rpc_blockchain.py --v2transport, rpc_invalidateblock.py]
+Remaining jobs: [rpc_invalidateblock.py]10/10 - rpc_invalidateblock.py passed, Duration: 1 s
+
+
+TEST                            | STATUS    | DURATION
+
+feature_assumeutxo.py           | ✓ Passed  | 14 s
+feature_block.py                | ✓ Passed  | 40 s
+feature_utxo_set_hash.py        | ✓ Passed  | 1 s
+rpc_blockchain.py --v1transport | ✓ Passed  | 13 s
+rpc_blockchain.py --v2transport | ✓ Passed  | 11 s
+rpc_invalidateblock.py          | ✓ Passed  | 1 s
+rpc_scantxoutset.py             | ✓ Passed  | 4 s
+feature_reindex.py              | ✖ Failed  | 1 s
+feature_utxo_abort_on_error.py  | ✖ Failed  | 0 s
+rpc_dumptxoutset.py             | ✖ Failed  | 1 s
+
+ALL                             | ✖ Failed  | 86 s (accumulated) 
+Runtime: 45 s
+

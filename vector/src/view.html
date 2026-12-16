@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read-ahead in Bitcoin Core | Validation cost</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f4f4ef;color:#182b33;max-width:1120px;padding:4vw;font:16px/1.55 system-ui,sans-serif}
+header{border-top:5px solid #153844;padding:1.5rem 0 .5rem}h1{margin:.25em 0;font-size:clamp(28px,4vw,54px);line-height:1.13;letter-spacing:-.04em}
+h2{font-size:1.18rem;margin:.5em 0}p{max-width:76ch;color:#425961}small,label{font-weight:650;color:#33616a}
+section{padding:1.35rem;background:white;border:1px solid #d8dedc;border-radius:12px;margin:.9rem 0;overflow:auto}
+.controls{display:flex;flex-wrap:wrap;gap:.8em}label{display:grid;flex:auto;gap:.4em;font-size:.86rem}
+select{padding:.65em;border:1px solid #869b9f;color:#142d35;background:white;border-radius:.4em;font:inherit;max-width:78vw}
+table{border-collapse:collapse;width:100%;font-size:.9em;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:.75em .55em;border-bottom:1px solid #dce3e3;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:#344d55}
+.viz{min-width:135px;width:35%}.rail{background:#eef1f2;position:relative;height:15px;border-radius:3px}i{display:block;height:100%;border-radius:3px}b{position:absolute;top:-3px;height:21px;border-left:2px solid #162c36}
+a{color:#005d6b}strong{font-weight:650}.ref{background:#f0f6f4}.foot{font-size:.87em}
+</style>
+<header><small>BITCOIN CORE &nbsp; / &nbsp; LEVELDB &nbsp; / &nbsp; 8e69dc82</small>
+<h1>Validation time and CPU cost</h1>
+<p>All builds validate identical mainnet blocks. Group 32 hints mapped addresses. Group FD asks for the same bytes through file descriptors. Both stage up to 32 database reads. Select a metric to see all runs and their median.</p></header>
+<div class="controls">
+<label>Workload<select id="work"></select></label>
+<label>Measure<select id="metric"></select></label>
+<label>Reference<select id="ref"></select></label>
+</div>
+<p id="note"></p>
+<section aria-live="polite"><h2 id="heading"></h2>
+<table><thead><tr><th>Build</th><th class="viz">Median · marks show all runs</th><th>Median</th><th>Difference</th><th>Change</th></tr></thead><tbody id="bars"></tbody></table>
+<p class="foot">All bars start at zero. Differences compare medians with the reference. A dash means the reference was zero. There are three long runs and two pressure runs per build.</p></section>
+<section><h2>Validation measurements and selected metric</h2><table><thead><tr><th>Build</th><th>Group</th><th>Process GB</th><th>Requests</th><th>Wall s</th><th>CPU s</th><th>Selected measure</th></tr></thead><tbody id="raw"></tbody></table></section>
+<p class="foot">Requests are completed reads on a virtual device. Physical traffic is unknown. GB and MB use decimal units. Peak RSS is cumulative. The bundled archive includes the <a href="README.md">decision</a>, <a href="docs/tables.md">native comparisons</a> and <a href="docs/method.md">methods</a>.</p>
+<script>
+const groups=__DATA__;
+const all={vmaster:'Master',vgroup:'Group 32',vfile:'Group FD'};
+let names;
+const colors={vmaster:'#657883',vgroup:'#c3622d',vfile:'#007b76'};
+const get=id=>document.getElementById(id);
+const work=get('work'),metric=get('metric'),ref=get('ref');
+function options(menu,values){menu.replaceChildren(...Object.entries(values).map(([v,n])=>new Option(n,v)))}
+options(work,Object.fromEntries(Object.keys(groups).map(k=>[k,k])));
+
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:4});
+const signed=n=>(n>0?'+':'')+fmt(n);
+function update(){
+ const rows=groups[work.value], key=metric.value;
+ const value=r=>r[2][key];
+ const runs=a=>rows.filter(r=>r[0]===a).map(value);
+ const median=a=>{const x=runs(a).sort((a,b)=>a-b);return x.length===3?x[1]:(x[0]+x[1])/2;};
+ const bound=Math.max(...rows.map(value))||1, control=median(ref.value);
+ get('heading').textContent=key;
+ get('note').textContent='Validation covers the local block submissions. Connection and input checks are nested elapsed timers within Core. CPU covers all node threads. The short runs use a 64 MiB database cache. The long runs use the default cache. The first long order includes a separate full UTXO hash after validation.';
+ get('bars').innerHTML=Object.entries(names).map(([a,label])=>{
+   const m=median(a),pct=control?signed((m/control-1)*100)+'%':'—';
+   const markers=runs(a).map(x=>`<b style="left:${100*x/bound}%"></b>`).join('');
+   return `<tr class="${a===ref.value?'ref':''}"><td>${label}</td><td><div class="rail"><i style="width:${100*m/bound}%;background:${colors[a]}"></i>${markers}</div></td><td>${fmt(m)}</td><td>${signed(m-control)}</td><td>${pct}</td></tr>`;
+ }).join('');
+ get('raw').innerHTML=rows.map(([a,g,r])=>`<tr><td>${names[a]}</td><td>${g}</td>${['Process read GB','Device read requests','Wall seconds','CPU seconds',key].map(k=>'<td>'+fmt(r[k])+'</td>').join('')}</tr>`).join('');
+}
+work.onchange=()=>{
+ const prior=ref.value;
+ names=Object.fromEntries(Object.entries(all).filter(([arm])=>groups[work.value].some(r=>r[0]===arm)));
+ options(ref,names);
+ ref.value=names[prior]?prior:'vgroup';
+ const keys=Object.keys(groups[work.value][0][2]),previous=metric.value;
+ options(metric,Object.fromEntries(keys.map(k=>[k,k])));
+ if(keys.includes(previous))metric.value=previous;
+ update();
+};
+ref.onchange=metric.onchange=update;
+work.onchange();
+</script>
+</html>

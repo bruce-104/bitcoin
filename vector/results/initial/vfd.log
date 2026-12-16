@@ -1,0 +1,131 @@
+37db47d45fe3a36a29553da0ea21caf0e0b8a137 2026-12-16 13:16:31 +0000 research: submit grouped point hints through limited Linux file descriptors
+42	0	src/coins.cpp
+35	34	src/coins.h
+24	0	src/dbwrapper.cpp
+8	0	src/dbwrapper.h
+61	0	src/leveldb/db/db_impl.cc
+1	0	src/leveldb/db/db_impl.h
+48	3	src/leveldb/db/db_test.cc
+23	0	src/leveldb/db/table_cache.cc
+9	0	src/leveldb/db/table_cache.h
+40	6	src/leveldb/db/version_set.cc
+9	1	src/leveldb/db/version_set.h
+17	0	src/leveldb/include/leveldb/db.h
+7	0	src/leveldb/include/leveldb/env.h
+6	0	src/leveldb/include/leveldb/table.h
+31	23	src/leveldb/table/table.cc
+51	6	src/leveldb/util/env_posix.cc
+27	0	src/leveldb/util/env_posix_test.cc
+84	0	src/test/coinsviewoverlay_tests.cpp
+33	0	src/txdb.cpp
+1	0	src/txdb.h
+ninja: Entering directory `pages-build'
+[1/107] Generating bitcoin-build-info.h
+[2/107] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[3/107] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[4/107] Building CXX object src/test/util/CMakeFiles/test_util.dir/coins.cpp.o
+[5/107] Building CXX object src/test/util/CMakeFiles/test_util.dir/blockfilter.cpp.o
+[6/107] Building CXX object src/CMakeFiles/bitcoin_common.dir/coins.cpp.o
+[7/107] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/bip352.cpp.o
+[8/107] Building CXX object src/CMakeFiles/bitcoin_common.dir/policy/policy.cpp.o
+[9/107] Building CXX object src/CMakeFiles/bitcoin_common.dir/core_io.cpp.o
+[10/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/blockfilter.cpp.o
+[11/107] Building CXX object src/CMakeFiles/bitcoin_common.dir/rpc/rawtransaction_util.cpp.o
+[12/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/blockencodings.cpp.o
+[13/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/consensus/tx_verify.cpp.o
+[14/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/index/base.cpp.o
+[15/107] Building CXX object src/CMakeFiles/bitcoin_common.dir/script/sign.cpp.o
+[16/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/index/coinstatsindex.cpp.o
+[17/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/index/txindex.cpp.o
+[18/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/kernel/coinstats.cpp.o
+[19/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/index/txospenderindex.cpp.o
+[20/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/blockmanager_args.cpp.o
+[21/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/block_template_manager.cpp.o
+[22/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/chainstate.cpp.o
+[23/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/chainstatemanager_args.cpp.o
+[24/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/blockstorage.cpp.o
+[25/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/net_processing.cpp.o
+[26/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/coins_view_args.cpp.o
+[27/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/coin.cpp.o
+[28/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/init.cpp.o
+[29/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/context.cpp.o
+[30/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/mempool_persist_args.cpp.o
+[31/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/mempool_persist.cpp.o
+[32/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/interfaces.cpp.o
+[33/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/mini_miner.cpp.o
+[34/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/miner.cpp.o
+[35/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/psbt.cpp.o
+[36/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/policy/ephemeral_policy.cpp.o
+[37/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/utxo_snapshot.cpp.o
+[38/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/transaction.cpp.o
+[39/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/txdownloadman_impl.cpp.o
+[40/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/policy/rbf.cpp.o
+[41/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/policy/truc_policy.cpp.o
+[42/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/policy/fees/mempool_estimator.cpp.o
+[43/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/fees.cpp.o
+[44/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/rest.cpp.o
+[45/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/mempool.cpp.o
+[46/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/mining.cpp.o
+[47/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/blockchain.cpp.o
+[48/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/server_util.cpp.o
+[49/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/txoutproof.cpp.o
+[50/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/txdb.cpp.o
+[51/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/net.cpp.o
+[52/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/rawtransaction.cpp.o
+[53/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/txmempool.cpp.o
+[54/107] Building CXX object src/test/util/CMakeFiles/test_util.dir/mining.cpp.o
+[55/107] Building CXX object src/test/util/CMakeFiles/test_util.dir/transaction_utils.cpp.o
+[56/107] Building CXX object src/test/util/CMakeFiles/test_util.dir/txmempool.cpp.o
+[57/107] Linking CXX static library src/libleveldb.a
+[58/107] Linking CXX static library lib/libbitcoin_clientversion.a
+[59/107] Linking CXX static library lib/libbitcoin_common.a
+[60/107] Building CXX object src/test/util/CMakeFiles/test_util.dir/setup_common.cpp.o
+[61/107] Building CXX object src/CMakeFiles/bitcoin_node.dir/validation.cpp.o
+[62/107] Linking CXX static library lib/libbitcoin_node.a
+[63/107] Building CXX object src/test/util/CMakeFiles/test_util.dir/validation.cpp.o
+[64/107] Linking CXX static library lib/libtest_util.a
+[65/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/baseindex_tests.cpp.o
+[66/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/blockchain_tests.cpp.o
+[67/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/bip352_tests.cpp.o
+[68/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/blockencodings_tests.cpp.o
+[69/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/blockfilter_tests.cpp.o
+[70/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/blockfilter_index_tests.cpp.o
+[71/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/blockmanager_tests.cpp.o
+[72/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/blockpolicyestimator_tests.cpp.o
+[73/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/coinscachepair_tests.cpp.o
+[74/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/chainstate_write_tests.cpp.o
+[75/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/coinstatsindex_tests.cpp.o
+[76/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/coins_tests.cpp.o
+[77/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/coinsviewoverlay_tests.cpp.o
+[78/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/denialofservice_tests.cpp.o
+[79/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/headers_sync_chainwork_tests.cpp.o
+[80/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/interfaces_tests.cpp.o
+[81/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/mempool_tests.cpp.o
+[82/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/mempool_fee_estimator_tests.cpp.o
+[83/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/miniminer_tests.cpp.o
+[84/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/miner_tests.cpp.o
+[85/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/peerman_tests.cpp.o
+[86/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/rbf_tests.cpp.o
+[87/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/net_tests.cpp.o
+[88/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/script_p2sh_tests.cpp.o
+[89/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/rpc_tests.cpp.o
+[90/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/sigopcount_tests.cpp.o
+[91/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/testnet4_miner_tests.cpp.o
+[92/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txospenderindex_tests.cpp.o
+[93/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txindex_tests.cpp.o
+[94/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txdownload_tests.cpp.o
+[95/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/transaction_tests.cpp.o
+[96/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txvalidation_tests.cpp.o
+[97/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txvalidationcache_tests.cpp.o
+[98/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txpackage_tests.cpp.o
+[99/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/validation_block_tests.cpp.o
+[100/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/validation_chainstate_tests.cpp.o
+[101/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/validation_flush_tests.cpp.o
+[102/107] Linking CXX executable bin/bitcoind
+[103/107] Linking CXX executable bin/bitcoin-cli
+[104/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/validation_chainstatemanager_tests.cpp.o
+[105/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/validation_tests.cpp.o
+[106/107] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/versionbits_tests.cpp.o
+[107/107] Linking CXX executable bin/test_bitcoin
+acfd06e4a77fa99f558e3c421e5f516e9574342a7b15f89756ca24124154cbd5  vfd/bin/bitcoind
+9a5293b48696016f6a3cd2d938fc9db795f68e56145e62dcc70c2c7200fe02a6  vfd/libleveldb.a

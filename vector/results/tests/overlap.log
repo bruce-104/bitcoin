@@ -1,0 +1,11 @@
+2026-12-16T13:21:34.177948Z [init] [httpserver.cpp:1376] [InitHTTPServer] [warning] Binding RPC on address [::1]:16036 failed: Unable to bind to [::1]:16036 on this computer. Bitcoin Core is probably already running.
+2026-12-16T13:21:34.177952Z [init] [httpserver.cpp:1368] [InitHTTPServer] Binding RPC on address 127.0.0.1 port 16036
+2026-12-16T13:21:34.177980Z [init] [httpserver.cpp:1376] [InitHTTPServer] [warning] Binding RPC on address 127.0.0.1:16036 failed: Unable to bind to 127.0.0.1:16036 on this computer. Bitcoin Core is probably already running.
+2026-12-16T13:21:34.178006Z [init] [httpserver.cpp:1386] [InitHTTPServer] [error] Unable to bind any endpoint for RPC server
+2026-12-16T13:21:34.178010Z [init] [noui.cpp:26] [noui_ThreadSafeMessageBox] [error] Unable to start HTTP server. See debug log for details.
+2026-12-16T13:21:34.178042Z [init] [httpserver.cpp:1408] [InterruptHTTPServer] [http] Interrupting HTTP server
+2026-12-16T13:21:34.179795Z [shutoff] [httpserver.cpp:1420] [StopHTTPServer] [http] Stopping HTTP server
+2026-12-16T13:21:34.179884Z [shutoff] [httpserver.cpp:1450] [StopHTTPServer] [http] Stopped HTTP server
+2026-12-16T13:21:27.733735Z [init] [httpserver.cpp:1386] [InitHTTPServer] [error] Unable to bind any endpoint for RPC server
+2026-12-16T13:21:32.074203Z [init] [httpserver.cpp:1386] [InitHTTPServer] [error] Unable to bind any endpoint for RPC server
+2026-12-16T13:21:28.953965Z [init] [httpserver.cpp:1386] [InitHTTPServer] [error] Unable to bind any endpoint for RPC server

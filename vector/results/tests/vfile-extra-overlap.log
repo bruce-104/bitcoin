@@ -1,0 +1,64 @@
+Temporary test directory at /workspace/work/tmp/testrun₿🏃20261216_132125_wslu8mb8
+1/8 - p2p_ibd_txrelay.py passed, Duration: 1 s
+2/8 - p2p_ping_ibd.py passed, Duration: 5 s
+3/8 - p2p_ibd_stalling.py --v1transport passed, Duration: 7 s
+5/8 - feature_reindex_init.py passed, Duration: 2 s
+6/8 - feature_reindex_readonly.py passed, Duration: 1 s
+7/8 - p2p_ibd_stalling.py --v2transport passed, Duration: 14 s
+8/8 - feature_assumevalid.py passed, Duration: 7 s
+WARNING! There is already a bitcoind process running on this system. Tests may fail unexpectedly due to resource contention!
+4/8 - mempool_reorg.py failed (exit code 1), Duration: 0 s
+
+stdout:
+2026-12-16T13:21:33.921275Z TestFramework (INFO): PRNG seed is: 8785640986669529552
+2026-12-16T13:21:33.973664Z TestFramework (INFO): Initializing test directory /workspace/work/tmp/testrun₿🏃20261216_132125_wslu8mb8/mempool_reorg_3
+2026-12-16T13:21:34.213054Z TestFramework (ERROR): Unexpected exception:
+Traceback (most recent call last):
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 145, in main
+    self.setup()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 280, in setup
+    self.setup_network()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 367, in setup_network
+    self.setup_nodes()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 389, in setup_nodes
+    self.start_nodes()
+  File "/workspace/work/pages-core/test/functional/test_framework/test_framework.py", line 526, in start_nodes
+    node.wait_for_rpc_connection(wait_for_full_init=wait_for_full_init)
+  File "/workspace/work/pages-core/test/functional/test_framework/test_node.py", line 375, in wait_for_rpc_connection
+    raise FailedToStartError(self._node_msg(
+test_framework.test_node.FailedToStartError: [node 0] bitcoind exited with status 1 during initialization. Error: Unable to start HTTP server. See debug log for details.
+************************
+
+2026-12-16T13:21:34.267305Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-16T13:21:34.267465Z TestFramework (WARNING): Not cleaning up dir /workspace/work/tmp/testrun₿🏃20261216_132125_wslu8mb8/mempool_reorg_3
+2026-12-16T13:21:34.267521Z TestFramework (ERROR): Test failed. Test logging available at /workspace/work/tmp/testrun₿🏃20261216_132125_wslu8mb8/mempool_reorg_3/test_framework.log
+2026-12-16T13:21:34.267649Z TestFramework (ERROR): 
+2026-12-16T13:21:34.267758Z TestFramework (ERROR): Hint: Call /workspace/work/pages-core/test/functional/combine_logs.py '/workspace/work/tmp/testrun₿🏃20261216_132125_wslu8mb8/mempool_reorg_3' to consolidate all logs
+2026-12-16T13:21:34.267808Z TestFramework (ERROR): 
+2026-12-16T13:21:34.267840Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-16T13:21:34.267892Z TestFramework (ERROR): https://github.com/bitcoin/bitcoin/issues
+2026-12-16T13:21:34.267925Z TestFramework (ERROR): 
+
+
+stderr:
+[node 0] Cleaning up leftover process
+
+
+Remaining jobs: [feature_assumevalid.py, feature_reindex_readonly.py, p2p_ibd_stalling.py --v2transport]
+Remaining jobs: [feature_assumevalid.py, p2p_ibd_stalling.py --v2transport]
+Remaining jobs: [feature_assumevalid.py]
+
+TEST                              | STATUS    | DURATION
+
+feature_assumevalid.py            | ✓ Passed  | 7 s
+feature_reindex_init.py           | ✓ Passed  | 2 s
+feature_reindex_readonly.py       | ✓ Passed  | 1 s
+p2p_ibd_stalling.py --v1transport | ✓ Passed  | 7 s
+p2p_ibd_stalling.py --v2transport | ✓ Passed  | 14 s
+p2p_ibd_txrelay.py                | ✓ Passed  | 1 s
+p2p_ping_ibd.py                   | ✓ Passed  | 5 s
+mempool_reorg.py                  | ✖ Failed  | 0 s
+
+ALL                               | ✖ Failed  | 37 s (accumulated) 
+Runtime: 15 s
+
