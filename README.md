@@ -1,10 +1,60 @@
-# Bitcoin Core LevelDB read-ahead lab
+# Bitcoin Core LevelDB read-ahead research
+
+**Research paused. Experimental results only.** In a Linux VM under memory pressure, selective prefetching cut block replay time by 84%. With a larger cache and no added pressure, the same build took 10% longer than unmodified Bitcoin Core. These results do not justify a change to Bitcoin Core defaults.
+
+[Latest study](budget/README.md) · [Individual runs](budget/docs/tables.md) · [Method](budget/docs/method.md) · [Reproduction guide](budget/docs/reproduce.md) · [Experimental patches](budget/patches)
+
+## What was tested
+
+When Bitcoin Core looks up an unspent transaction output, the kernel may read much more of the LevelDB table than that lookup needs. This project tested whether requesting specific data blocks could keep useful pages in memory and reduce repeated reads. The experiments also measured the cost of many smaller storage requests, additional CPU work and slower sequential scans.
+
+The final comparison replayed mainnet blocks from a verified height 965,000 starting state. The experimental build grouped up to 32 previous-output lookups and retained at most 64 file descriptors for prefetch hints. The [comparison build](https://github.com/bitcoin/bitcoin/commit/8e69dc824e5c0a3e4ef88056c21e753454676cb2) used unmodified upstream code.
+
+| Workload | Build | Elapsed s | CPU s | Process reads GB | Guest read requests | Peak RSS MiB |
+|---|---|---:|---:|---:|---:|---:|
+| 288 blocks, default database cache | Upstream | 49.49 | 140.71 | 11.361 | 4,442 | 11,448 |
+| 288 blocks, default database cache | Bounded FD | 54.66 | 165.33 | 5.024 | 489,376 | 5,663 |
+| 36 blocks, 64 MiB cache, 8 GiB added pressure | Upstream | 60.95 | 117.17 | 196.944 | 767,175 | 1,109 |
+| 36 blocks, 64 MiB cache, 8 GiB added pressure | Bounded FD | 9.60 | 24.40 | 2.024 | 81,060 | 2,093 |
+
+Each row reports the median of two runs with the build order reversed. Compare builds within a workload. The workloads also differ in block count, cache size and worker settings. The large gains under pressure were already present with mapped hints. The descriptor cap mainly limited competition for open files.
+
+**What the headline misses**
+
+- With the default cache, process reads fell 55.8% but CPU rose 17.5% and guest requests increased about 110-fold. A subsequent full UTXO scan took 20.2% longer in one observation and erased nearly all the byte savings.
+- Under pressure, CPU fell 79.2% and process reads fell 99.0%. Peak process RSS rose 88.7% as more mapped pages stayed resident.
+- The guest used unusually wide 8 MiB read-ahead. Physical media traffic and full initial block download time remain unknown. Results may differ substantially on other systems.
+- All 24 final full-node replays matched the expected tip and UTXO result after independent restarts. The [test records](budget/results/tests) include 856 Core unit cases, 18 functional cases and five LevelDB suites. The experimental code has not been adopted by Bitcoin Core.
+
+## Inspect the evidence
+
+The repository contains the research history, patches, test harnesses, recorded measurements and offline reports. The chainstate, raw block files, wallets and compiled programs are excluded. Bitcoin Core and LevelDB notices are preserved in [CORE-COPYING](patches/CORE-COPYING) and [LEVELDB-LICENSE](patches/LEVELDB-LICENSE).
+
+From the repository root in a writable checkout, run the following to check the saved evidence offline. Use Bash, GNU utilities and Python 3.12 with assertions enabled. The second command optionally checks the interactive report with Node.js.
+
+```sh
+bash budget/src/verify.sh
+node budget/src/test_viewer.cjs
+```
+
+To compare the measurements interactively, open [budget/report.html](budget/report.html) from a local checkout. The [run ledger](budget/results/runs.csv), [paired differences](budget/results/paired.csv) and [raw replay records](budget/results/replays) are also available separately.
+
+| Research question | Studies |
+|---|---|
+| When should Linux read ahead? | [Original replication](docs/replication.md), [selective suppression](followup/README.md), [point costs](pointcost/README.md) |
+| Can the work overlap? | [Pipeline](pipeline/README.md), [ordered reads](fifo/README.md), [grouped validation](validation/README.md), [larger groups](stride/README.md) |
+| Where do extra reads come from? | [First table reads](pages/README.md), [mapping sizes](narrow/README.md), [positional reads](positional/README.md), [scan behaviour](scans/README.md) |
+| Is file advice worth keeping descriptors open? | [File descriptor hints](vector/README.md), [bounded descriptors](budget/README.md) |
+
+## Original replication report
+
+The following report records the first phase, with different builds and repeat counts. Its figures are separate from the final comparison above.
 
 **Keep the native point-lookup build as a research candidate. Do not recommend a default change yet.** Linux mapped-file read-ahead can multiply guest storage traffic dramatically on this VM. Saving those bytes helps the most when reclaim is continually evicting pages. With enough memory for the tables, avoiding read-ahead can increase the number of waits and the CPU cost. A shorter replay does not imply a shorter full initial block download.
 
 [Assessment, cache comparisons and scan checks](docs/assessment.md) cover the evidence behind this decision.
 
-The measured benefit is conditional. The old 322.93 s default, 35.97 s modified and 37.57 s repeat are user-supplied observations only. The private Library URL returned HTML and the archive was unavailable in the workspace. I could not inspect restart8/README.md, advice.py, meter.c or mainnet.py, or execute that project's audit. I checked for reusable data, rebuilt the experiment from public mainnet inputs and wrote a new offline audit. The old measurements are excluded from all new statistics.
+The measured benefit is conditional. The old 322.93 s default, 35.97 s modified and 37.57 s repeat are user-supplied observations only. The original archive was unavailable for independent audit. The replication uses public mainnet inputs and an independent offline audit. The old measurements are excluded from all new statistics.
 
 ## Mainnet evidence
 
