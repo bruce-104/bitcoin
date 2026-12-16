@@ -1,0 +1,27 @@
+diff --git a/src/coins.h b/src/coins.h
+index 15f6cf27..32cf7970 100644
+--- a/src/coins.h
++++ b/src/coins.h
+@@ -664,7 +664,8 @@ class CoinsViewOverlay : public CCoinsViewCache
+ {
+ private:
+ #if defined(__linux__)
+-    static constexpr uint32_t WIDTH{32};
++    // Compact cache misses across two database batches before issuing reads.
++    static constexpr uint32_t WIDTH{64};
+ #else
+     static constexpr uint32_t WIDTH{1};
+ #endif
+diff --git a/src/test/coinsviewoverlay_tests.cpp b/src/test/coinsviewoverlay_tests.cpp
+index ea5e74c1..32335efb 100644
+--- a/src/test/coinsviewoverlay_tests.cpp
++++ b/src/test/coinsviewoverlay_tests.cpp
+@@ -164,7 +164,7 @@ BOOST_AUTO_TEST_CASE(group_publication_boundaries)
+     CCoinsViewDB db{{.path = "", .cache_bytes = 1_MiB, .memory_only = true}, {}};
+     CCoinsViewCache base{&db};
+     CoinsViewOverlay view{&base, MakeStartedThreadPool()};
+-    for (const int count : {1, 2, 31, 32, 33, 63, 64, 65, 257}) {
++    for (const int count : {1, 2, 31, 32, 33, 63, 64, 65, 127, 128, 129, 257}) {
+         CBlock block;
+         CMutableTransaction coinbase;
+         coinbase.vin.emplace_back();

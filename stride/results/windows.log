@@ -1,0 +1,10 @@
+1 adjacent runs 488656 best within 5.68 GB 488656 5028171776 gap 0
+16 adjacent runs 488496 best within 5.68 GB 485549 5065175040 gap 1024
+32 adjacent runs 488460 best within 5.68 GB 481963 5111672832 gap 1024
+64 adjacent runs 488415 best within 5.68 GB 476095 5188415488 gap 1024
+128 adjacent runs 488373 best within 5.68 GB 466899 5304061952 gap 1024
+256 adjacent runs 488319 best within 5.68 GB 449023 5535473664 gap 1024
+512 adjacent runs 488245 best within 5.68 GB 451675 5498982400 gap 512
+1024 adjacent runs 488108 best within 5.68 GB 451329 5500870656 gap 256
+4096 adjacent runs 487562 best within 5.68 GB 458061 5382299648 gap 64
+0 adjacent runs 487291 best within 5.68 GB 450540 5466853376 gap 64

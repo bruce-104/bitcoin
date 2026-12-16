@@ -1,0 +1,21 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/work/position-ldb
+ninja: Entering directory `position-ldb'
+ninja: no work to do.
+Internal ctest changing into directory: /workspace/work/position-ldb
+Test project /workspace/work/position-ldb
+    Start  2: fault_injection_test
+1/5 Test  #2: fault_injection_test .............   Passed    0.44 sec
+    Start 11: db_test
+2/5 Test #11: db_test ..........................   Passed   56.29 sec
+    Start 15: recovery_test
+3/5 Test #15: recovery_test ....................   Passed    0.04 sec
+    Start 22: table_test
+4/5 Test #22: table_test .......................   Passed    0.55 sec
+    Start 30: env_posix_test
+5/5 Test #30: env_posix_test ...................   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  57.37 sec
