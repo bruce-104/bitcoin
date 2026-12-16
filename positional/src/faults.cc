@@ -98,6 +98,28 @@ int main(int argc,char**argv) {
     assert(env->DeleteFile(small).ok());
   }
   auto a=openfile();
+  if(std::string(argv[2])=="fallback" && maps){
+    assert(fdcount()==baseline && advice==0);
+    char bytes[128];
+    bool allow=true;
+    Slice v,w;
+    assert(a->ReadPoint(0,128,&v,bytes,&allow).ok() && v.size()==128);
+    assert(a->Read(0,128,&w,bytes).ok() && w==v && v.data()!=bytes && allow);
+    Table* raw;
+    assert(Table::Open(opts,a.get(),len,&raw).ok());
+    std::unique_ptr<Table> table(raw);
+    ReadOptions ro;
+    ro.verify_checksums=true;
+    std::unique_ptr<Iterator> it(table->NewIterator(ro));
+    it->SeekToFirst();
+    for(int i=0;i<4096;i++){assert(it->Valid()&&it->key()==key(i)&&it->value()==value(i));it->Next();}
+    assert(!it->Valid()&&it->status().ok());
+    it.reset();table.reset();a.reset();
+    assert(!advice&&!mapped&&!preads&&fdcount()==baseline);
+    assert(env->DeleteFile(path).ok());
+    std::cout<<"PASS fallback ordinary mapped point and walk, no retained descriptor or advice\n";
+    return 0;
+  }
   assert(fdcount()==baseline+1);
   char scratch[128];
   Slice normal;

@@ -22,17 +22,30 @@ tr:hover{background:#f5f9ed}.graph{width:34%;min-width:200px}.track{position:rel
 .point{position:absolute;width:3px;top:1px;bottom:1px;transform:translateX(-50%);border-radius:6px;background:#102e31;box-shadow:0 0 0 1px #fff8}
 .swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}footer{margin:14px 0 40px}
 @media(max-width:740px){.controls{grid-template-columns:1fr 1fr;gap:9px}.controls label:first-child{grid-column:span 2}th,td{padding:9px 11px}.graph{min-width:135px}h2,.note{padding-left:11px}header{padding:20px 0}}
+#cache-study{border-top:5px solid #a45c1e;scroll-margin-top:16px}
+#cache-study .controls{margin:0 20px 16px;grid-template-columns:minmax(180px,280px) 1fr;align-items:center}
+#cache-study .controls p{font-size:14px}header a{color:#fcdc95;text-underline-offset:3px}
+#cache-study h2{padding-top:17px}.key{padding:0 20px 14px;font-size:13px;color:#375b5b}
+@media(max-width:740px){#cache-study .controls{display:block;margin:0 11px 12px}.key{padding-left:11px}}
 </style></head>
 <body><header><div><div class="eyebrow">Bitcoin Core &nbsp; / &nbsp; LevelDB research &nbsp; / &nbsp; f1a8c07a</div>
 <h1>What do exact point reads cost?</h1>
 <p>All three selective readers cut process reads by 56% during cold validation. Positional reads kept more pages out of the node’s RSS but left guest request counts nearly unchanged from Precise.</p>
-</div></header><main>
+<p><a href="#cache-study">Explore the separate cache-size model ↓</a></p></div></header><main>
 <div class="controls"><label>Workload<select id="workload"></select></label><label>Measurement<select id="metric"></select></label><label>Compare with<select id="baseline"></select></label></div>
 <p id="context"></p>
 <section aria-live="polite"><h2 id="title"></h2><div class="scroll"><table><thead><tr><th>Build</th><th class="graph">Zero to largest run</th><th>Median</th><th>Difference</th><th>Change</th><th>Range</th></tr></thead><tbody id="bars"></tbody></table></div>
 <div class="note" id="note"></div></section>
 <section><h2>Median by build</h2><div class="scroll"><table><thead><tr id="columns"></tr></thead><tbody id="matrix"></tbody></table></div></section>
 <section><h2>Individual runs</h2><div class="scroll"><table><thead><tr><th>Run</th><th>Build</th><th>Value</th><th>Same-order reference</th><th>Difference</th><th>Change</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="cache-study">
+<h2>Would a larger block cache help?</h2>
+<p class="note">Separate trace model · 721,013 eligible accesses in 288 blocks. Raising capacity produced more logical hits. The extra hits were on ranges already resident in the recorded trace. A hit on a range with an absent page may overlap a read already in flight.</p>
+<div class="controls"><label>Publish cache entries<select id="grouping"></select></label><p id="cache-reading" aria-live="polite"></p></div>
+<div class="key"><span class="swatch" style="background:#1966a1"></span>All modelled hits &nbsp;&nbsp; <span class="swatch" style="background:#bd6227"></span>Subset with at least one absent page in the original trace</div>
+<div class="scroll"><table><thead><tr><th>Capacity</th><th class="graph">Hit rate · 0 to 25%</th><th>Hit rate</th><th>Hits</th><th>Subset</th><th>Hit range</th></tr></thead><tbody id="cache-grid"></tbody></table></div>
+<div class="note">The highlighted budget approximates Core’s allocation on this snapshot. The ranges vary the mapping of keys to LevelDB’s cache shards. A group delays inserts until all its lookups have been attempted. Page masks are held fixed. This model cannot predict physical reads, thread timing or memory reclaim.</div>
+</section>
 <footer>Master uses stock LevelDB. Precise hints a single data block. Copy reads that block with pread into temporary memory. Keep also permits the ordinary block cache to retain it. All four use mappings for scans when available. The virtual device counts all guest activity. These observations cannot establish physical media traffic or full IBD performance. GB and MB are decimal. Peak RSS is the node high-water mark through the phase. Two runs per build cannot establish small effects.</footer>
 </main>
 <script>
@@ -103,5 +116,19 @@ function display(){
  }).join('');
 }
 pick.onchange=select;base.onchange=metric.onchange=display;select();
+const grid=__CAPACITY__,grouping=$('grouping');
+options(grouping,[['8','After each group of 8'],['1','After each lookup'],['32','After each group of 32'],['1000000','After each Bitcoin block']]);
+function chartCache(){
+ const rows=grid.filter(r=>r[1]===Number(grouping.value));
+ const budgets=[...new Set(rows.map(r=>r[0]))].sort((a,b)=>a-b);
+ const budgetLabel=cap=>cap===3984588?'3.8 MiB':fmt(cap/(1<<20))+' MiB';
+ $('cache-grid').innerHTML=budgets.map(cap=>{
+  const r=rows.filter(v=>v[0]===cap),h=r.map(x=>x[2]),m=median(h),absent=median(r.map(x=>x[3]));
+  const n=r[0][4],rate=100*m/n;
+  if(cap===3984588)$('cache-reading').textContent='At 3.8 MiB this schedule gives '+fmt(m)+' median hits, including '+fmt(absent)+' on ranges with an absent page. The instrumented node recorded 16,396 hits.';
+  return '<tr class="'+(cap===3984588?'selected':'')+'"><th>'+budgetLabel(cap)+'</th><td><div class="track"><span class="bar" style="width:'+4*rate+'%;background:#1966a1"></span><span class="bar" style="width:'+400*absent/n+'%;background:#bd6227"></span></div></td><td>'+rate.toFixed(2)+'%</td><td>'+fmt(m)+'</td><td>'+fmt(absent)+'</td><td>'+fmt(Math.min(...h))+' – '+fmt(Math.max(...h))+'</td></tr>';
+ }).join('');
+}
+grouping.onchange=chartCache;chartCache();
 </script>
 </body></html>

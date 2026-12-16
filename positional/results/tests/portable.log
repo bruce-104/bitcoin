@@ -1,0 +1,10 @@
+PASS fallback unmapped fallback
+PASS fallback ordinary mapped point and walk, no retained descriptor or advice
+PASS fallback unmapped fallback
+PASS fallback ordinary mapped point and walk, no retained descriptor or advice
+PASS fallback unmapped fallback
+PASS fallback ordinary mapped point and walk, no retained descriptor or advice
+PASS fallback unmapped fallback
+PASS fallback ordinary mapped point and walk, no retained descriptor or advice
+PASS fallback unmapped fallback
+PASS fallback ordinary mapped point and walk, no retained descriptor or advice

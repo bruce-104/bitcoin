@@ -24,6 +24,9 @@ for idx,a in enumerate(['rcopy','rkeep']):
     assert not re.search('warning:|error:',(tests.parent/f'build/{a}.log').read_text())
     print(a,'passed 853 Bitcoin unit cases, 18 functional variants and 5 LevelDB suites.')
 print('Checked all 20 focused probe runs.')
+portable=log('portable.log').splitlines()
+assert portable==['PASS fallback unmapped fallback','PASS fallback ordinary mapped point and walk, no retained descriptor or advice']*5
+print('Checked 10 host-side POSIX fallback runs with Linux reader guards disabled.')
 if '--partial' in __import__('sys').argv:quit()
 crash=log('rkeep-crash.log')
 assert 'PRNG seed is: 4712510583798965244' in crash and 'Tests successful' in crash

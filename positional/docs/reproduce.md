@@ -45,14 +45,19 @@ for arm in ppoint rcopy rkeep; do
 done
 bash "$study/src/regression.sh" rkeep rcopy
 bash "$study/src/faults.sh" >"$study/results/tests/faults.log"
+bash "$study/src/portable.sh" >"$study/results/tests/portable.log"
 for d in steady pages; do
     python3 lab/src/manifest.py "data/$d" >"$study/results/$d-before.log"
 done
 bash "$study/src/series.sh"
 bash "$study/src/post.sh"
+bash "$study/src/capacity.sh"
+python3 "$study/src/check_capacity.py"
 python3 "$study/src/check.py"
 python3 "$study/src/summary.py"
 python3 "$study/src/tables.py"
+python3 "$study/src/phases.py"
+python3 "$study/src/findings.py"
 python3 "$study/src/viewer.py"
 node "$study/src/test_viewer.cjs"
 ```

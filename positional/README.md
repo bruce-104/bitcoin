@@ -2,7 +2,7 @@
 
 **Keep [Precise](patches/ppoint-master.patch) as the reference. Reject both positional readers for general use.** They preserved the read savings on this Linux VM. Neither consistently improved both CPU and guest read requests over Precise. Both retained hundreds of extra file descriptors. The cache-enabled reader did improve first-pass RPC time in both orders. That narrower result merits further testing if point RPCs are the primary workload.
 
-[Explore all 32 native runs offline](report.html) · [Cost breakdown and controls](docs/findings.md) · [Individual runs and matched changes](docs/native.md) · [Block intervals](docs/periods.md) · [Checks](docs/checks.md) · [Method](docs/method.md) · [Reproduce](docs/reproduce.md)
+[Explore all 32 native runs offline](report.html) · [Cost breakdown and controls](docs/findings.md) · [Individual runs and matched changes](docs/native.md) · [Block intervals](docs/periods.md) · [Cache-size model](docs/capacity.md) · [Checks](docs/checks.md) · [Method](docs/method.md) · [Reproduce](docs/reproduce.md)
 
 This independent study uses [Bitcoin Core f1a8c07a](https://github.com/bitcoin/bitcoin/commit/f1a8c07a0728a37819f29d5d2fd3d856e948f981) and the exact subtree of [will’s PR 70](https://github.com/bitcoin-core/leveldb-subtree/pull/70), checked at the start of this round. The original personal Library ZIP remained unavailable. These results use independently populated, verified mainnet states from the earlier work in this archive. No other optimisation project is included. All research branches are local. No changes have been submitted upstream.
 
@@ -57,6 +57,11 @@ Copy cut 198.27 GB (98.99%), 687,156 requests (89.48%) and 52.27 seconds (85.31%
 A separate [diagnostic executable](patches/counters.patch) emulated the four policies and counted work on another 288-block pass per policy. All four requested 721,525 data blocks totalling 2,982,501,845 bytes. Copy issued 721,013 positional reads and 512 mapped hints. Keep served 16,396 accesses from the block cache (2.27%) and still inserted 704,617 blocks, amounting to 2.91 GB of cumulative insertions. It issued 512 mapped hints as well. Each policy submitted 62,068,276 bytes of snapshot write batches through shutdown. The diagnostic clocks are excluded from the native comparison.
 
 A file call avoided on a repeated key can save CPU even when no guest read would have occurred. The [earlier trace](../pointcost/docs/trace.md) predicted about 489,000 separate missing page ranges. Copy and Keep changed how the node consumes a selected block. They left the set of pages needed for cold validation nearly identical. The [logical ledger](results/logical.csv) gives the application, table and storage counters separately.
+
+## How much could a larger cache help?
+
+* **Rebuilt database.** A separate test used 10,408,446 genuine coin entries in a new 70-table layout. With an 8 MiB LevelDB cache Keep still issued 15,078 positional reads on the repeated 16,384-key pass. With 96 MiB that fell to zero, and the median repeat CPU cost fell from 99.75 ms to 43.87 ms. Both had zero guest reads on repeat. On the first pass with 8 MiB, master read 718.59 MB in 318 ms against Copy’s 350.71 MB in 1,532 ms. Reading fewer bytes did not guarantee a faster lookup workload. This is a [synthetic layout and access test](docs/findings.md#rebuilt-subset-separate-mechanism-test) outside the node.
+* **Recorded mainnet trace.** In a separate [240-configuration replay](docs/capacity.md), raising the logical block-cache limit from 1 MiB to 4 GiB at a fixed admission delay added hits exclusively on ranges already fully resident in the earlier trace. All 4,871 repeated point requests with missing pages followed another access to the same block within 35 trace positions and the same Bitcoin block. Overlapping reads may already have been in flight. This model holds the old page masks fixed. It provides no hardware timings or predictions of reclaim under a larger cache.
 
 ## Decision and scope
 

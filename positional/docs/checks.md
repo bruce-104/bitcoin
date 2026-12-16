@@ -23,3 +23,7 @@ The [focused executable](../src/faults.cc) links each corrected archive separate
 * File removal during the lifetime of a mapping leaves both the retained descriptor and the mapped fallback usable. Destroying all handles returns the test process to its original descriptor count.
 
 For live records [check.py](../src/check.py) verifies ordered tips, snapshots, phase deltas, cache state, block clocks, source artifacts, full hashes, and independent restart outcomes. [The RPC verifier](../src/readonly_check.py) checks both answer digests and complete UTXO commitments. [The subset verifier](../src/check_layout.py) verifies counter deltas and identical full digests on the separate rebuilt dataset. These are checks of the archived evidence. They cannot independently measure a different host.
+
+## POSIX branch exercise
+
+A [separate build](../src/portable.sh) compiles only the POSIX environment object with the Linux reader guards disabled, on the same Linux host. It checks for the absence of references to the two advice functions, substitutes the object in a private copy of Keep’s library and [runs the reader checks](../results/tests/portable.log) five times each with and without mapping. The mapped test verifies the ordinary read, a complete checksummed walk, no retained descriptor and zero advice calls. The unmapped test verifies that positional reads still work. These ten branch checks do not replace native CI on other operating systems. Both original Linux configurations also passed the expanded harness again.

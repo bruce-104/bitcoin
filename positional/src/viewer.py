@@ -22,5 +22,8 @@ for r in read(out/'runs.csv'):
     rows.append(data)
 assert len({r['id'] for r in rows})==len(rows)==32
 doc=(base/'src/viewer.html').read_text().replace('__RUNS__',json.dumps(rows,separators=(',',':'),allow_nan=False))
+grid=[[int(r[k]) for k in ['capacity_B','publication_batch','hits','hits_on_trace_miss','eligible']] for r in read(out/'capacity.csv')]
+assert len(grid)==240
+doc=doc.replace('__CAPACITY__',json.dumps(grid,separators=(',',':')))
 (base/'report.html').write_text(doc)
 print('Embedded',len(rows),'native observations.')

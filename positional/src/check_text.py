@@ -67,3 +67,22 @@ for r in runs:
     if r['mode']=='lookup':
         assert int(r['repeat_syscr'])==int(r['repeat_device_reads'])==int(r['repeat_read_bytes'])==0
 print('Checked',checked,'rounded native quantities, source diffs, pressure work and repeat counts.')
+
+logical={r['mode']:r for r in rows('logical.csv')}
+for r in logical.values():
+    assert int(r['point_B'])==2982501845 and int(r['point_blocks'])==721525 and int(r['through_stop_batch_B'])==62068276
+keep=logical['rkeep']
+assert int(keep['block_hits'])==16396 and int(keep['point_inserts'])==704617 and int(keep['hint_calls'])==512
+for token in ['721,525','2,982,501,845','16,396','704,617','62,068,276','15,078','10,408,446','4,871']:
+    assert token in readme
+eq('2.27',100*int(keep['block_hits'])/int(keep['point_blocks']))
+eq('2.91',int(keep['inserted_B'])/1e9)
+details={(r['cache_MiB'],r['arm'],r['phase'],r['metric']):float(r['median']) for r in rows('layout/medians.csv')}
+for cap,arm,phase,metric,v in [
+    ('8','rkeep','repeat','preads','15,078'),('96','rkeep','repeat','preads','0'),
+    ('8','rkeep','repeat','cpu_ms','99.75'),('96','rkeep','repeat','cpu_ms','43.87'),
+    ('8','pmaster','first','read_MB','718.59'),('8','rcopy','first','read_MB','350.71'),
+    ('8','pmaster','first','wall_ms','318'),('8','rcopy','first','wall_ms','1,532')]:
+    eq(v,details[cap,arm,phase,metric])
+    assert v in readme
+print('Checked logical and new-layout claims.')
