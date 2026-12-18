@@ -15,6 +15,7 @@
 #include <wallet/rpc/util.h>
 #include <wallet/scan.h>
 #include <wallet/wallet.h>
+#include <optional>
 
 using interfaces::FoundBlock;
 
@@ -175,9 +176,14 @@ static UniValue ListReceived(const CWallet& wallet, const UniValue& params, cons
             UniValue transactions(UniValue::VARR);
             UniValue outpoints(UniValue::VARR);
             if (it != mapTally.end()) {
+                // The tally visits each wallet transaction once, so its outpoints are contiguous.
+                std::optional<Txid> last_txid;
                 for (const COutPoint& outpoint : it->second.outpoints) {
                     std::string txid = outpoint.hash.GetHex();
-                    transactions.push_back(txid);
+                    if (last_txid != outpoint.hash) {
+                        transactions.push_back(txid);
+                        last_txid = outpoint.hash;
+                    }
                     UniValue entry(UniValue::VOBJ);
                     entry.pushKV("txid", std::move(txid));
                     entry.pushKV("vout", outpoint.n);
@@ -234,7 +240,7 @@ RPCMethod listreceivedbyaddress()
                             {RPCResult::Type::STR_AMOUNT, "amount", "The total amount in " + CURRENCY_UNIT + " received by the address"},
                             {RPCResult::Type::NUM, "confirmations", "The number of confirmations of the most recent transaction included"},
                             {RPCResult::Type::STR, "label", "The label of the receiving address. The default label is \"\""},
-                            {RPCResult::Type::ARR, "txids", "One transaction ID per received output. A transaction paying the address multiple times appears multiple times.",
+                            {RPCResult::Type::ARR, "txids", "Unique IDs of transactions paying the address",
                             {
                                 {RPCResult::Type::STR_HEX, "txid", "The transaction ID"},
                             }},

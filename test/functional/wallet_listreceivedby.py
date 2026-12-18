@@ -299,7 +299,7 @@ class ReceivedByTest(BitcoinTestFramework):
         expected = [{"txid": txid, "vout": 0}, {"txid": txid, "vout": 2}]
         received, = receiver.listreceivedbyaddress(address_filter=address)
         assert_equal(received["amount"], 3)
-        assert_equal(received["txids"], [txid, txid])
+        assert_equal(received["txids"], [txid])
         assert_equal(received["outpoints"], expected)
 
         # Spending one output leaves both in the address's receipt history.
@@ -308,6 +308,15 @@ class ReceivedByTest(BitcoinTestFramework):
         assert_equal(receiver.gettxout(txid, 0), None)
         received, = receiver.listreceivedbyaddress(address_filter=address)
         assert_equal(received["outpoints"], expected)
+        assert_equal(received["txids"], [txid])
+
+        other_txid = sender.sendtoaddress(address, 1)
+        self.generate(sender, 1)
+        received, = receiver.listreceivedbyaddress(address_filter=address)
+        assert_equal(received["amount"], 4)
+        assert_equal({outpoint["txid"] for outpoint in received["outpoints"]}, {txid, other_txid})
+        assert_equal([outpoint for outpoint in received["outpoints"] if outpoint["txid"] == txid], expected)
+        assert_equal(received["txids"], list(dict.fromkeys(outpoint["txid"] for outpoint in received["outpoints"])))
 
 
 if __name__ == '__main__':
